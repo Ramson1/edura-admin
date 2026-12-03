@@ -1,0 +1,172 @@
+import { NextResponse } from 'next/server';
+import { requireAdminCaller, serviceClient, generateTempPassword } from '@/src/utils/serverAdminAuth';
+import { saveStaffCredential } from '@/src/utils/staffCredentials';
+
+// POST /api/staff-accounts — admin creates a staff member + portal login.
+// The Supabase auth user is created with the service-role key (never exposed
+// to the browser); the auto-generated default password is returned to the
+// admin UI AND recorded in edura_staff_credentials, which only a developer can
+// read back (see GET /api/staff-credentials). It is forgotten the moment the
+// staff member sets their own password. Body:
+// { name, sex, address, class_assigned, designation, department, subjects[],
+//   phone, profile_pic?, date_of_appointment? }
+export async function POST(request: Request) {
+  try {
+    const caller = await requireAdminCaller(request);
+    if (!caller) {
+      return NextResponse.json({ error: 'Admin access required' }, { status: 401 });
+    }
+
+    const body = await request.json();
+    const { name, sex, address, class_assigned, designation, department, subjects, phone, profile_pic, date_of_appointment, admission_number } = body || {};
+
+    if (!name) {
+      return NextResponse.json({ error: 'NAME is required' }, { status: 400 });
+    }
+    // New staff logins always derive their email from the full name
+    // (e.g. "Mrs. Joy Ben" -> joyben@edura.online, "Obi Kalu" -> obikalu@edura.online).
+    // Strips common titles (Mr., Mrs., Ms., Dr., Prof., Sir) and all spaces/special chars.
+    const deriveEmail = (rawName: string) => {
+      if (!rawName) return "";
+      let base = String(rawName).toLowerCase();
+      // Remove common titles: Mr, Ms, Mrs, Dr, Prof, Sir (with optional dot and trailing space)
+      base = base.replace(/\b(mr|ms|mrs|dr|prof|sir)\.?\s*/i, "");
+      // Remove all spaces, keep only alnum + dots
+      base = base.replace(/\s+/g, "").replace(/[^a-z0-9.]/g, "");
+      return base ? `${base}@edura.online` : "";
+    };
+    const derivedEmail = deriveEmail(name);
+    if (!derivedEmail) {
+      return NextResponse.json({ error: 'EMAIL is required' }, { status: 400 });
+    }
+
+    const admin = serviceClient();
+
+    // Reject duplicate staff emails (both in directory and auth).
+    const { data: existing } = await admin.from('edura_staff').select('id, email').ilike('email', derivedEmail).maybeSingle();
+    if (existing) {
+      return NextResponse.json({ error: 'A staff member with this email already exists' }, { status: 409 });
+    }
+
+    const tempPassword = generateTempPassword('SMS');
+
+    // Supabase Auth can intermittently fail to persist the auth user
+    // ("Database error creating new user"). Retry with backoff so a transient
+    // auth glitch does not block staff creation. createUser may either return an
+    // error object or throw, so each attempt is wrapped in try/catch. Client
+    // errors such as "email already registered" are not retried.
+    type CreateUserData = Awaited<ReturnType<typeof admin.auth.admin.createUser>>['data'];
+    let created: CreateUserData = { user: null };
+    let createErr: { status?: number; message?: string } | null = null;
+    for (let attempt = 0; attempt < 5; attempt++) {
+      try {
+        const res = await admin.auth.admin.createUser({
+          email: derivedEmail,
+          password: tempPassword,
+          email_confirm: true,
+          user_metadata: { full_name: name, role: 'staff' },
+        });
+        created = res.data; createErr = res.error;
+      } catch (thrown) {
+        createErr = thrown as { status?: number; message?: string };
+        created = { user: null };
+      }
+      if (!createErr && created?.user) break;
+      const status = createErr && (createErr as { status?: number }).status;
+      const isClientError = status != null && status >= 400 && status < 500;
+      if (isClientError) break;
+      if (attempt < 4) {
+        await new Promise((r) => setTimeout(r, 600 * (attempt + 1)));
+      }
+    }
+
+    let staffRow;
+    let insertErr;
+    let portalLoginCreated = false;
+
+    if (!createErr && created?.user) {
+      portalLoginCreated = true;
+      const insertRes = await admin
+        .from('edura_staff')
+        .insert({
+          name,
+          sex: sex || null,
+          address: address || null,
+          class_assigned: class_assigned || null,
+          designation: designation || null,
+          department: department || 'Academic',
+          subjects: Array.isArray(subjects) ? subjects : subjects ? [subjects] : [],
+          email: derivedEmail,
+          phone: phone || null,
+          profile_pic: profile_pic || null,
+          // DATE column: only a real YYYY-MM-DD value is written, anything the
+          // admin left blank stays null.
+          date_of_appointment: /^\d{4}-\d{2}-\d{2}$/.test(String(date_of_appointment || '')) ? date_of_appointment : null,
+          admission_number: admission_number || null,
+          auth_user_id: created.user.id,
+          status: 'active',
+        })
+        .select('*')
+        .single();
+      staffRow = insertRes.data; insertErr = insertRes.error;
+      if (insertErr) {
+        // roll back the orphaned auth user so retries are clean
+        try { await admin.auth.admin.deleteUser(created.user.id); } catch { /* best effort */ }
+        return NextResponse.json({ error: 'Failed to save staff record: ' + insertErr.message }, { status: 500 });
+      }
+    } else {
+      // Supabase Auth is persistently unavailable. Still create the staff record
+      // so the staff member exists; the portal login can be added later via the
+      // reset-password/create-login flow once auth recovers.
+      console.error('staff-accounts createUser failed after retries:', {
+        email: derivedEmail,
+        status: createErr?.status,
+        message: createErr?.message,
+        error: createErr,
+      });
+      const insertRes = await admin
+        .from('edura_staff')
+        .insert({
+          name,
+          sex: sex || null,
+          address: address || null,
+          class_assigned: class_assigned || null,
+          designation: designation || null,
+          department: department || 'Academic',
+          subjects: Array.isArray(subjects) ? subjects : subjects ? [subjects] : [],
+          email: derivedEmail,
+          phone: phone || null,
+          profile_pic: profile_pic || null,
+          date_of_appointment: /^\d{4}-\d{2}-\d{2}$/.test(String(date_of_appointment || '')) ? date_of_appointment : null,
+          auth_user_id: null,
+          status: 'active',
+        })
+        .select('*')
+        .single();
+      staffRow = insertRes.data; insertErr = insertRes.error;
+      if (insertErr) {
+        return NextResponse.json({ error: 'Failed to save staff record: ' + insertErr.message }, { status: 500 });
+      }
+    }
+
+    // Record the issued password for the developer-only column. Best effort:
+    // the login already works, so a credential-store hiccup must not fail the
+    // create (the password is still shown in the response).
+    if (portalLoginCreated) {
+      await saveStaffCredential(admin, {
+        staffId: staffRow.id,
+        email: derivedEmail,
+        password: tempPassword,
+        setBy: caller.email,
+      });
+    }
+
+    return NextResponse.json({
+      staff: staffRow,
+      ...(portalLoginCreated ? { tempPassword: tempPassword } : { warning: 'Supabase Auth was unavailable — portal login not created yet. Use "Create portal login" on this staff member once auth recovers.' }),
+    });
+  } catch (error: any) {
+    console.error('staff-accounts POST error:', error);
+    return NextResponse.json({ error: error.message || 'Request failed' }, { status: 500 });
+  }
+}
