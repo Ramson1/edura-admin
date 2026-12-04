@@ -1,7 +1,7 @@
 "use client";
 
 // Enquiries — website enquiry follow-up pipeline (Phase 3b). Every contact /
-// admissions form on springschool-website lands in edura_enquiries; this page is
+// admissions form on edura-website lands in edura_enquiries; this page is
 // where admin/dev triage status, log follow-up notes, set the next callback
 // date and reply directly to the parent by email (via /api/send-email).
 // Only admins/developers may open this page.

@@ -477,7 +477,7 @@ const NewPaymentWithPaystack = () => {
                                 type="button"
                                 className="btn btn-secondary btn-lg elegant-button shadow-button"
                                 disabled
-                                title="Set NEXT_PUBLIC_FLUTTERWAVE_PUBLIC_KEY in springschool/.env to EDURA's own Flutterwave public key"
+                                title="Set NEXT_PUBLIC_FLUTTERWAVE_PUBLIC_KEY in edura-admin/.env to EDURA's own Flutterwave public key"
                             >
                                 Pay Fees (payment gateway not configured)
                             </button>
