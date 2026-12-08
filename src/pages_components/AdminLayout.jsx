@@ -51,8 +51,9 @@ const AdminLayout = ({ children }) => {
         setTeacherAuth(teacherData || []);
         
         // Check if user is authorized (either admin or teacher)
-        const isTeacher = teacherData && teacherData.some(auth => auth.email === currentUser?.user_metadata?.email);
-        const isAdmin = userData && userData.some(auth => auth.email === currentUser?.user_metadata?.email);
+        const currentEmail = currentUser?.user_metadata?.email || currentUser?.email;
+        const isTeacher = teacherData && teacherData.some(auth => auth.email === currentEmail);
+        const isAdmin = userData && userData.some(auth => auth.email === currentEmail);
         
         setIsTeacherUser(isTeacher);
         setIsAdminUser(isAdmin);

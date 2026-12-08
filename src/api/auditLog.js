@@ -3,7 +3,7 @@
 // Developer accounts are intentionally NOT tracked.
 
 export const DEV_EMAILS_EXCLUDED = [
-  'blackboxinfo01@gmail.com',
+  'onyevid@gmail.com',
   'info@edura.online',
 ];
 

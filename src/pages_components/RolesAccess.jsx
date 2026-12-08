@@ -1,7 +1,7 @@
 "use client";
 
 // RolesAccess — access control for the ultimate super_admin (OWNER_EMAIL).
-// Only blackboxinfo01@gmail.com can open this page (gated client-side here AND
+// Only onyevid@gmail.com can open this page (gated client-side here AND
 // server-side in app/api/access-control/route.ts). It lists every other admin
 // and super_admin and lets the owner suspend or restore their dashboard access.
 // Disabling is reversible: the account's login and data stay intact — we only

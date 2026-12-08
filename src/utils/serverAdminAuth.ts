@@ -8,7 +8,7 @@ const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
 const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
 
 // Mirrors DEV_EMAILS in src/utils/authUtils.js (server copy — keep in sync)
-const DEV_EMAILS = ['blackboxinfo01@gmail.com', 'info@edura.online'];
+const DEV_EMAILS = ['onyevid@gmail.com', 'info@edura.online'];
 
 // The ultimate super_admin — the only account allowed to disable/enable other
 // admin or super_admin accounts. Mirrors OWNER_EMAIL in authUtils.js.
@@ -116,7 +116,7 @@ export async function requireAdminCaller(request: Request): Promise<CallerCheck 
 }
 
 // The ultimate super_admin ONLY — used by the access-control route that lets
-// blackboxinfo01@gmail.com disable/enable other admin & super_admin accounts.
+// the owner (onyevid@gmail.com) disable/enable other admin & super_admin accounts.
 // Hard-gated on the exact owner email; no other admin or developer passes.
 export async function requireSuperOwner(request: Request): Promise<{ user: User; email: string } | null> {
   const user = await getCaller(request);

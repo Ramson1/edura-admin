@@ -52,9 +52,10 @@ const ProtectedRoute = ({ children, allowedRoles = ['admin'] }) => {
         if (teacherError) throw teacherError;
         setTeacherAuth(teacherData || []);
         
-        // Check user roles
-        const isTeacher = teacherData && teacherData.some(auth => auth.email === currentUser?.user_metadata?.email);
-        const isAdmin = userData && userData.some(auth => auth.email === currentUser?.user_metadata?.email);
+        // Check user roles (fall back to the auth email when metadata is empty)
+        const currentEmail = currentUser?.user_metadata?.email || currentUser?.email;
+        const isTeacher = teacherData && teacherData.some(auth => auth.email === currentEmail);
+        const isAdmin = userData && userData.some(auth => auth.email === currentEmail);
         
         // Check if user has required role
         const hasRequiredRole = allowedRoles.some(role => {
