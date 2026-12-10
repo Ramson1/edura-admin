@@ -79,10 +79,10 @@ const styles = {
   },
   main: {
     width: "60mm",
-    padding: "2.6mm 3.3mm 2.2mm",
+    padding: "2.4mm 3.3mm 1.8mm",
     display: "flex",
     flexDirection: "column",
-    gap: "1.8mm",
+    gap: "1.55mm",
     position: "relative",
     background: "linear-gradient(180deg, #ffffff 0%, #f8fbff 100%)",
   },
@@ -90,14 +90,14 @@ const styles = {
     display: "flex",
     alignItems: "center",
     gap: "2.4mm",
-    minHeight: "9.2mm",
+    minHeight: "9mm",
     position: "relative",
     zIndex: 1,
   },
   logoTile: {
-    width: "9.2mm",
-    height: "9.2mm",
-    flex: "0 0 9.2mm",
+    width: "9mm",
+    height: "9mm",
+    flex: "0 0 9mm",
     borderRadius: "2.2mm",
     background: "#ffffff",
     border: "0.2mm solid #e3ebf7",
@@ -108,8 +108,8 @@ const styles = {
     overflow: "hidden",
   },
   logo: {
-    height: "7.4mm",
-    width: "7.4mm",
+    height: "7.2mm",
+    width: "7.2mm",
     objectFit: "contain",
   },
   brandText: {
@@ -210,8 +210,8 @@ const styles = {
     overflow: "hidden",
   },
   pinPanel: {
-    height: "13.8mm",
-    flex: "0 0 13.8mm",
+    height: "13.4mm",
+    flex: "0 0 13.4mm",
     display: "flex",
     alignItems: "center",
     gap: "2.4mm",
@@ -436,35 +436,35 @@ const styles = {
     margin: "0.9mm 0 0.8mm",
   },
   photoBrandSub: {
-    fontSize: "1.05mm",
+    fontSize: "1.15mm",
     lineHeight: 1.2,
     fontWeight: 700,
-    letterSpacing: "0.24mm",
+    letterSpacing: "0.22mm",
     color: "#dbeafe",
     textTransform: "uppercase",
   },
   accessBox: {
-    marginTop: "4mm",
+    marginTop: "3.6mm",
     width: "100%",
-    padding: "1.5mm 1.25mm 1.5mm",
+    padding: "1.55mm 1.3mm",
     borderRadius: "1.6mm",
     background: "rgba(1, 24, 58, 0.5)",
     border: "0.18mm solid rgba(255, 255, 255, 0.16)",
     textAlign: "left",
   },
   accessTitle: {
-    marginBottom: "1.1mm",
-    fontSize: "1.05mm",
+    marginBottom: "1.2mm",
+    fontSize: "1.28mm",
     lineHeight: 1,
     fontWeight: 900,
-    letterSpacing: "0.2mm",
+    letterSpacing: "0.18mm",
     color: "#ffd47a",
     textTransform: "uppercase",
   },
   accessSteps: {
     display: "flex",
     flexDirection: "column",
-    gap: "1.5mm",
+    gap: "1.7mm",
   },
   accessStep: {
     display: "flex",
@@ -472,29 +472,29 @@ const styles = {
     gap: "1mm",
   },
   accessNum: {
-    width: "3.1mm",
-    height: "3.1mm",
-    flex: "0 0 3.1mm",
+    width: "3.3mm",
+    height: "3.3mm",
+    flex: "0 0 3.3mm",
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
     borderRadius: "50%",
     background: "#fea919",
     color: "#012465",
-    fontSize: "1.25mm",
+    fontSize: "1.3mm",
     fontWeight: 900,
   },
   accessText: {
     minWidth: 0,
-    fontSize: "1.02mm",
-    lineHeight: 1.25,
+    fontSize: "1.3mm",
+    lineHeight: 1.28,
     fontWeight: 600,
     color: "#e4edf9",
     overflowWrap: "break-word",
   },
   accessUrl: {
     display: "inline-block",
-    fontSize: "0.92mm",
+    fontSize: "1.1mm",
     lineHeight: 1.2,
     fontWeight: 700,
     color: "#ffd47a",
@@ -506,47 +506,48 @@ const styles = {
     borderRadius: "999px",
     border: "0.18mm solid rgba(254, 169, 25, 0.65)",
     color: "#ffd47a",
-    fontSize: "0.9mm",
+    fontSize: "0.98mm",
     lineHeight: 1,
     fontWeight: 800,
     letterSpacing: "0.18mm",
     textTransform: "uppercase",
   },
   footer: {
-    height: "4.8mm",
-    flex: "0 0 4.8mm",
+    height: "6.6mm",
+    flex: "0 0 6.6mm",
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "stretch",
+    justifyContent: "center",
+    gap: "0.9mm",
+    padding: "0.7mm 2.8mm",
+    background: "linear-gradient(90deg, #012465 0%, #004bb5 100%)",
+    borderTop: "0.25mm solid #fea919",
+    color: "#dbeafe",
+    fontSize: "1.28mm",
+    lineHeight: 1.1,
+    letterSpacing: "0.02mm",
+  },
+  footerRow: {
     display: "flex",
     alignItems: "center",
     justifyContent: "space-between",
     gap: "2mm",
-    padding: "0 2.6mm",
-    background: "linear-gradient(90deg, #012465 0%, #004bb5 100%)",
-    borderTop: "0.25mm solid #fea919",
-    color: "#dbeafe",
-    fontSize: "1.02mm",
-    lineHeight: 1,
-    letterSpacing: "0.02mm",
-  },
-  footerContact: {
-    display: "flex",
-    alignItems: "center",
-    gap: "1.1mm",
     minWidth: 0,
-    flex: "1 1 auto",
     whiteSpace: "nowrap",
     overflow: "hidden",
   },
   footerAddress: {
     display: "inline-block",
-    maxWidth: "31mm",
+    maxWidth: "50mm",
     overflow: "hidden",
     textOverflow: "ellipsis",
     whiteSpace: "nowrap",
   },
-  footerSep: {
-    flex: "0 0 auto",
-    color: "#ffd47a",
-    fontWeight: 900,
+  footerSoft: {
+    color: "#dbeafe",
+    fontWeight: 600,
+    whiteSpace: "nowrap",
   },
   footerBrand: {
     display: "inline-flex",
@@ -556,7 +557,7 @@ const styles = {
     fontWeight: 700,
     color: "#ffffff",
     whiteSpace: "nowrap",
-    fontSize: "0.95mm",
+    fontSize: "1.12mm",
   },
   footerDot: {
     width: "1.1mm",
@@ -676,17 +677,17 @@ function ScratchCard({ student, schoolSettings, innerRef }) {
       </div>
 
       <div style={styles.footer}>
-        <div style={styles.footerContact}>
+        <div style={styles.footerRow}>
           <span style={styles.footerAddress} title={address}>{address}</span>
-          <span style={styles.footerSep}>•</span>
-          <span>Tel: {phone}</span>
-          <span style={styles.footerSep}>•</span>
-          <span>{email}</span>
+          <span style={styles.footerBrand}>
+            <span style={styles.footerDot} />
+            Powered by EDURA
+          </span>
         </div>
-        <span style={styles.footerBrand}>
-          <span style={styles.footerDot} />
-          Powered by EDURA
-        </span>
+        <div style={styles.footerRow}>
+          <span style={styles.footerSoft}>Tel: {phone}</span>
+          <span style={styles.footerSoft}>{email}</span>
+        </div>
       </div>
     </div>
   );
