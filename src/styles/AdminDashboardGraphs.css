@@ -1,41 +1,127 @@
+/* =====================================================================
+   Dashboard analytics — brand-themed chart cards.
+   Chart.js colours are supplied from GraphComponent.jsx so canvas content
+   follows the active light/dark theme.
+   ===================================================================== */
+
+.dash-analytics {
+  margin: 22px 0 8px;
+}
+
 .dashboard-graphs-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 32px;
-    padding: 32px 0;
-    background: linear-gradient(135deg, #f8fafc 0%, #e6eefb 100%);
-    border-radius: 24px;
-    box-shadow: 0 8px 32px rgba(44, 62, 80, 0.08);
-  }
-  
-  .dashboard-graph-card {
-    background: #fff;
-    border-radius: 18px;
-    box-shadow: 0 4px 16px rgba(44, 62, 80, 0.10);
-    padding: 28px 18px 18px 18px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-width: 0;
-    min-height: 340px;
-    max-height: 420px; /* Set a max height for the graph card */
-    transition: box-shadow 0.2s;
-    overflow: hidden;
-  }
-  
-  .dashboard-graph-card canvas {
-    max-height: 260px !important; /* Set a max height for the chart itself */
-  }
-  
-  .dashboard-graph-card:hover {
-    box-shadow: 0 8px 32px rgba(44, 62, 80, 0.16);
-  }
-  
-  .dashboard-graph-title {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--admin-link-strong, #013f92);
-    margin-bottom: 18px;
-    letter-spacing: 0.5px;
-    text-align: center;
-  }
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.dash-chart-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 360px;
+  padding: 18px 18px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--card-border, #e1e8f2);
+  background: var(--card-bg, #ffffff);
+  box-shadow: var(--admin-shadow, 0 10px 28px rgba(1, 36, 101, 0.08));
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  overflow: hidden;
+}
+
+.dash-chart-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--admin-shadow-lg, 0 24px 60px rgba(1, 36, 101, 0.14));
+}
+
+.dash-chart-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.dash-chart-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.dash-chart-icon {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--admin-soft, #e8f0fb);
+  color: var(--admin-link, #004bb5);
+  font-size: 1.15rem;
+}
+
+.dash-chart-icon.tone-navy { background: #e6eefb; color: #012465; }
+.dash-chart-icon.tone-blue { background: #e8f0fb; color: #004bb5; }
+.dash-chart-icon.tone-gold { background: #fff4dd; color: #8a5a00; }
+.dash-chart-icon.tone-teal { background: #e6f7f3; color: #0a7a67; }
+
+html[data-theme="dark"] .dash-chart-icon.tone-navy,
+html[data-theme="dark"] .dash-chart-icon.tone-blue,
+html[data-theme="dark"] .dash-chart-icon.tone-teal {
+  background: rgba(76, 141, 245, 0.16);
+  color: #9cc7ff;
+}
+html[data-theme="dark"] .dash-chart-icon.tone-gold {
+  background: rgba(254, 169, 25, 0.14);
+  color: #ffd166;
+}
+
+.dash-chart-heading h5 {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--admin-heading, #012465);
+}
+
+.dash-chart-heading > div > span {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: var(--admin-muted, #64748b);
+}
+
+.dash-chart-value {
+  flex: 0 0 auto;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: var(--admin-soft, #e8f0fb);
+  color: var(--admin-link, #004bb5);
+  font-size: 0.7rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.dash-chart-canvas {
+  position: relative;
+  flex: 1;
+  min-height: 260px;
+  height: 260px;
+}
+
+@media (max-width: 900px) {
+  .dashboard-graphs-container { grid-template-columns: 1fr; }
+  .dash-chart-card { min-height: 330px; }
+}
+
+@media (max-width: 575.98px) {
+  .dash-chart-card { padding: 15px 14px 12px; }
+  .dash-chart-canvas { min-height: 230px; height: 230px; }
+  .dash-chart-value { display: none; }
+}

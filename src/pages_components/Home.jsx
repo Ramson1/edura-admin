@@ -28,6 +28,7 @@ import { endOfMonth } from "../utils/dateUtils";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "../styles/Home.css";
+import "../styles/Dashboard.css";
 
 // ---------- small presentational helpers ----------
 
@@ -71,14 +72,26 @@ const StatCard = ({ icon, label, value, sub, tone = "#013f92", chipBg = "#eef2fd
   </div>
 );
 
-const Panel = ({ title, icon, tone = "#013f92", chipBg = "#eef2fd", action, children, className = "" }) => (
+const Panel = ({
+  title,
+  subtitle,
+  icon,
+  tone = "#004bb5",
+  chipBg = "#e8f0fb",
+  action,
+  children,
+  className = "",
+}) => (
   <div className={`dash-panel ${className}`}>
     <div className="panel-head">
-      <div className="d-flex align-items-center" style={{ gap: 10, minWidth: 0 }}>
+      <div className="panel-head-main">
         <span className="panel-icon" style={{ background: chipBg, color: tone }}>{icon}</span>
-        <span className="panel-title">{title}</span>
+        <div className="panel-head-text">
+          <span className="panel-title">{title}</span>
+          {subtitle && <span className="panel-sub">{subtitle}</span>}
+        </div>
       </div>
-      {action}
+      {action ? <div className="panel-action">{action}</div> : null}
     </div>
     <div className="panel-body">{children}</div>
   </div>
@@ -86,12 +99,17 @@ const Panel = ({ title, icon, tone = "#013f92", chipBg = "#eef2fd", action, chil
 
 const EmptyNote = ({ children }) => <div className="empty-note">{children}</div>;
 
-const MiniRow = ({ name, sub, right, badge, badgeTone = "#1cc88a" }) => (
+const MiniRow = ({ name, sub, right, badge, badgeTone = "#004bb5", progress }) => (
   <div className="mini-item">
     <span className="mini-avatar">{initials(name)}</span>
     <div className="mini-text">
-      <div className="mini-name">{name}</div>
+      <div className="mini-name" title={name}>{name}</div>
       {sub && <div className="mini-sub">{sub}</div>}
+      {progress != null && (
+        <div className="mini-progress" aria-hidden="true">
+          <span style={{ width: `${Math.max(0, Math.min(100, Number(progress) || 0))}%` }} />
+        </div>
+      )}
     </div>
     {badge && (
       <span className="mini-badge" style={{ background: `${badgeTone}1a`, color: badgeTone }}>
@@ -442,6 +460,71 @@ export const Home = () => {
         </div>
       </div>
 
+      {/* Notifications — always the first dashboard module */}
+      <DashboardNotificationCard />
+
+      {/* Parent enquiries follow the notification section */}
+      {!isTeacher && (
+        <Panel
+          className="mb-4 panel-enquiries"
+          title="Parent Enquiries"
+          subtitle="Admissions follow-up"
+          icon={<RiCustomerService2Line size={18} />}
+          tone="#004bb5"
+          chipBg="#e8f0fb"
+          action={
+            <Link href="/enquiries" className="panel-link">
+              Follow-up pipeline <RiArrowRightLine />
+            </Link>
+          }
+        >
+          <div className="enquiry-dashboard">
+            <div className="enquiry-stats">
+              <div className="enquiry-stat new">
+                <span className="enquiry-stat-ic"><RiCustomerService2Line /></span>
+                <div>
+                  <span className="enquiry-stat-k">New enquiries</span>
+                  <strong>{enquiryStats.newCount}</strong>
+                  <span className="enquiry-stat-sub">awaiting reply</span>
+                </div>
+              </div>
+              <div className={`enquiry-stat${enquiryStats.overdue ? " overdue" : ""}`}>
+                <span className="enquiry-stat-ic"><RiHistoryLine /></span>
+                <div>
+                  <span className="enquiry-stat-k">Overdue follow-ups</span>
+                  <strong>{enquiryStats.overdue}</strong>
+                  <span className="enquiry-stat-sub">need attention</span>
+                </div>
+              </div>
+            </div>
+            <div className="enquiry-recent">
+              <div className="enquiry-recent-head">
+                <span className="mini-list-title"><RiHistoryLine /> Latest enquiries</span>
+                <span className="enquiry-recent-count">{enquiryStats.recent.length} recent</span>
+              </div>
+              {enquiryStats.recent.length === 0 ? (
+                <EmptyNote>No new enquiries right now.</EmptyNote>
+              ) : (
+                <div className="enquiry-list">
+                  {enquiryStats.recent.slice(0, 3).map((q, i) => (
+                    <div className="enquiry-row" key={`${q.email}-${i}`}>
+                      <span className="mini-avatar">{initials(q.name)}</span>
+                      <div className="mini-text">
+                        <div className="mini-name">{q.name}</div>
+                        <div className="mini-sub">
+                          {q.enquiry_type || "General enquiry"}{q.email ? ` · ${q.email}` : ""}
+                        </div>
+                      </div>
+                      <span className="mini-right">{q.created_at ? fmtDay(q.created_at) : ""}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </Panel>
+      )}
+
       {/* Stat cards */}
       <Row className="g-3 mb-4">
         <Col xs={12} sm={6} xl>
@@ -450,8 +533,8 @@ export const Home = () => {
             label="Students"
             value={totalStudents}
             sub="Total enrolled"
-            tone="#013f92"
-            chipBg="#e9effc"
+            tone="#012465"
+            chipBg="#e8f0fb"
           />
         </Col>
         <Col xs={12} sm={6} xl>
@@ -460,8 +543,8 @@ export const Home = () => {
             label="Staff"
             value={staffAccountsCount}
             sub="Staff accounts"
-            tone="#36b9cc"
-            chipBg="#e2f7fa"
+            tone="#004bb5"
+            chipBg="#e8f0fb"
           />
         </Col>
         <Col xs={12} sm={6} xl>
@@ -470,8 +553,8 @@ export const Home = () => {
             label="Present Today"
             value={attendance.studentsToday}
             sub={`Students · ${attendance.studentsTerm} this term`}
-            tone="#1cc88a"
-            chipBg="#e5f8ef"
+            tone="#004bb5"
+            chipBg="#e8f0fb"
           />
         </Col>
         {!isTeacher && (
@@ -482,7 +565,7 @@ export const Home = () => {
               value={attendance.staffToday}
               sub={`${attendance.staffTerm} this month`}
               tone="#fea919"
-              chipBg="#fdf3e2"
+              chipBg="#fff4dd"
             />
           </Col>
         )}
@@ -493,54 +576,49 @@ export const Home = () => {
               label="Payments"
               value={succ.length}
               sub="Successful"
-              tone="#a14ee7"
-              chipBg="#f4eafc"
+              tone="#012465"
+              chipBg="#e8f0fb"
             />
           </Col>
         )}
-        <Col xs={12} sm={6} xl>
-          <DashboardNotificationCard />
-        </Col>
       </Row>
 
       {/* Today's attendance – prominent feature panel */}
       <Panel
-        className="mb-4"
+        className="mb-4 panel-attendance"
         title="Today's Attendance"
+        subtitle="Live campus presence"
         icon={<RiCalendarCheckLine size={18} />}
-        tone="#1cc88a"
-        chipBg="#e5f8ef"
+        tone="#004bb5"
+        chipBg="#e8f0fb"
         action={
           <Link href="/attendance" className="panel-link">
             Check in <RiArrowRightLine />
           </Link>
         }
       >
-        <Row className="g-4">
-          <Col lg={4}>
-            <div className="att-summary">
-              <div>
-                <div className="att-big">{attendance.studentsToday}<span className="att-big-total">/{totalStudents}</span></div>
-                <div className="stat-sub">students checked in today</div>
-              </div>
-              <div className="att-progress" title={`${presentPct}% of students present`}>
-                <div className="att-progress-fill" style={{ width: `${presentPct}%` }} />
-              </div>
-              <div className="d-flex justify-content-between w-100">
-                <div>
-                  <div className="att-small">{attendance.studentsTerm}</div>
-                  <div className="mini-sub">check-ins this term</div>
-                </div>
-                {!isTeacher && (
-                  <div className="text-end">
-                    <div className="att-small">{attendance.staffToday}</div>
-                    <div className="mini-sub">staff present today</div>
-                  </div>
-                )}
+        <div className="attendance-dashboard">
+          <div className="attendance-overview">
+            <div
+              className="attendance-ring"
+              style={{ background: `conic-gradient(var(--admin-primary-2) 0 ${presentPct}%, var(--admin-soft) ${presentPct}% 100%)` }}
+              title={`${presentPct}% of students present`}
+            >
+              <div className="attendance-ring-inner">
+                <strong>{presentPct}%</strong>
+                <span>present</span>
               </div>
             </div>
-          </Col>
-          <Col lg={8}>
+            <div className="attendance-copy">
+              <div className="att-big">{attendance.studentsToday}<span className="att-big-total">/{totalStudents}</span></div>
+              <div className="stat-sub">students checked in today</div>
+              <div className="attendance-meta">
+                <span><RiCalendarCheckLine /> {attendance.studentsTerm} this term</span>
+                {!isTeacher && <span><RiTeamLine /> {attendance.staffToday} staff today</span>}
+              </div>
+            </div>
+          </div>
+          <div className="attendance-latest">
             <div className="mini-list-title">
               <RiHistoryLine /> Latest check-ins
             </div>
@@ -554,13 +632,13 @@ export const Home = () => {
                     name={a.student_name}
                     sub={`${a.class}${a.check_in_time ? ` · ${fmtTime(a.check_in_time)}` : ""}`}
                     badge={a.method === "qr" ? "QR" : "Manual"}
-                    badgeTone={a.method === "qr" ? "#013f92" : "#fea919"}
+                    badgeTone={a.method === "qr" ? "#004bb5" : "#fea919"}
                   />
                 ))
               )}
             </div>
-          </Col>
-        </Row>
+          </div>
+        </div>
       </Panel>
 
       {/* Recent activity grid */}
@@ -568,8 +646,9 @@ export const Home = () => {
         <Col lg={4}>
           <Panel
             title="Recent Students"
+            subtitle="Newest admissions"
             icon={<RiGraduationCapLine size={18} />}
-            className="h-100"
+            className="h-100 panel-students"
             action={<Link href="/full_student" className="panel-link">View all <RiArrowRightLine /></Link>}
           >
             <div className="mini-scroll" style={{ maxHeight: 320 }}>
@@ -585,11 +664,12 @@ export const Home = () => {
         </Col>
         <Col lg={4}>
           <Panel
-            title="Recent CBT Exams & Results"
+            title="CBT Results"
+            subtitle="Latest submissions"
             icon={<RiTrophyLine size={18} />}
-            tone="#a14ee7"
-            chipBg="#f4eafc"
-            className="h-100"
+            tone="#004bb5"
+            chipBg="#e8f0fb"
+            className="h-100 panel-results"
           >
             <div className="mini-scroll" style={{ maxHeight: 320 }}>
               {recents.cbtResults.length === 0 ? (
@@ -599,12 +679,9 @@ export const Home = () => {
                   <MiniRow
                     key={`${r.studentName}-${r.subject}-${idx}`}
                     name={r.studentName || "Unknown"}
-                    sub={`${r.subject || "—"}${r.studentClass ? ` · ${r.studentClass}` : ""}${r.term ? ` · ${r.term}` : ""}`}
+                    sub={`${r.subject || "—"}${r.studentClass ? ` · ${r.studentClass}` : ""}${r.term ? ` · ${r.term}` : ""}${r.sessionType ? ` · ${r.sessionType}` : ""}`}
                     right={r.percentage != null ? `${r.percentage}%` : null}
-                    badge={r.sessionType}
-                    badgeTone={
-                      r.sessionType === "essay" ? "#36b9cc" : r.sessionType === "objective" ? "#1cc88a" : "#013f92"
-                    }
+                    progress={r.percentage}
                   />
                 ))
               )}
@@ -613,11 +690,12 @@ export const Home = () => {
         </Col>
         <Col lg={4}>
           <Panel
-            title="Recent CBT Questions"
+            title="CBT Questions"
+            subtitle="Fresh uploads"
             icon={<RiQuestionAnswerLine size={18} />}
             tone="#fea919"
-            chipBg="#fdf3e2"
-            className="h-100"
+            chipBg="#fff4dd"
+            className="h-100 panel-questions"
             action={<Link href="/CBTQuestions" className="panel-link">Manage <RiArrowRightLine /></Link>}
           >
             <div className="mini-scroll" style={{ maxHeight: 320 }}>
@@ -643,10 +721,11 @@ export const Home = () => {
         <Col lg={4}>
           <Panel
             title="Lesson Plans"
+            subtitle="Recent plans"
             icon={<RiDraftLine size={18} />}
-            tone="#013f92"
-            chipBg="#e9effc"
-            className="h-100"
+            tone="#004bb5"
+            chipBg="#e8f0fb"
+            className="h-100 panel-lessons"
             action={<Link href="/lesson_plans" className="panel-link">View all <RiArrowRightLine /></Link>}
           >
             <div className="mini-scroll" style={{ maxHeight: 320 }}>
@@ -659,7 +738,7 @@ export const Home = () => {
                     name={p.topic || p.class || "Untitled plan"}
                     sub={`${p.class || "—"}${p.subject ? ` · ${p.subject}` : ""}`}
                     badge={p.review_status || "pending"}
-                    badgeTone={p.review_status === "approved" ? "#1cc88a" : p.review_status === "revision" ? "#fea919" : "#013f92"}
+                    badgeTone={p.review_status === "approved" ? "#14805e" : p.review_status === "revision" ? "#fea919" : "#004bb5"}
                     right={p.updated_at ? fmtDay(p.updated_at) : null}
                   />
                 ))
@@ -670,10 +749,11 @@ export const Home = () => {
         <Col lg={4}>
           <Panel
             title="E-Notes"
+            subtitle="Shared study material"
             icon={<RiBookOpenLine size={18} />}
-            tone="#1cc88a"
-            chipBg="#e5f8ef"
-            className="h-100"
+            tone="#012465"
+            chipBg="#e8f0fb"
+            className="h-100 panel-notes"
             action={<Link href="/notes" className="panel-link">View all <RiArrowRightLine /></Link>}
           >
             <div className="mini-scroll" style={{ maxHeight: 320 }}>
@@ -695,10 +775,11 @@ export const Home = () => {
         <Col lg={4}>
           <Panel
             title="Assignments"
+            subtitle="Latest class work"
             icon={<RiFileTextLine size={18} />}
             tone="#fea919"
-            chipBg="#fdf3e2"
-            className="h-100"
+            chipBg="#fff4dd"
+            className="h-100 panel-assignments"
             action={<Link href="/assignments" className="panel-link">View all <RiArrowRightLine /></Link>}
           >
             <div className="mini-scroll" style={{ maxHeight: 320 }}>
@@ -711,7 +792,7 @@ export const Home = () => {
                     name={a.title || "Untitled assignment"}
                     sub={`${a.class || "—"}${a.subject ? ` · ${a.subject}` : ""}${a.due_date ? ` · due ${fmtDay(a.due_date)}` : ""}`}
                     badge={a.assignment_type}
-                    badgeTone={a.assignment_type === "project" ? "#a14ee7" : a.assignment_type === "assessment" ? "#e74a3b" : "#fea919"}
+                    badgeTone={a.assignment_type === "project" ? "#004bb5" : a.assignment_type === "assessment" ? "#e74a3b" : "#fea919"}
                   />
                 ))
               )}
@@ -720,59 +801,17 @@ export const Home = () => {
         </Col>
       </Row>
 
-      {/* Admin-only: website enquiries follow-up widget */}
-      {!isTeacher && (
-        <Panel
-          className="mb-4"
-          title="Parent Enquiries"
-          icon={<RiCustomerService2Line size={18} />}
-          tone="#e74a3b"
-          chipBg="#fdecea"
-          action={
-            <Link href="/enquiries" className="panel-link">
-              Follow-up pipeline <RiArrowRightLine />
-            </Link>
-          }
-        >
-          <Row className="g-4">
-            <Col sm={4}>
-              <div className="att-big">{enquiryStats.newCount}</div>
-              <div className="stat-sub">new, awaiting reply</div>
-            </Col>
-            <Col sm={4}>
-              <div className="att-big" style={{ color: enquiryStats.overdue ? "#e74a3b" : undefined }}>
-                {enquiryStats.overdue}
-              </div>
-              <div className="stat-sub">overdue follow-ups</div>
-            </Col>
-            <Col sm={4}>
-              <div className="mini-list-title">
-                <RiHistoryLine /> Latest enquiries
-              </div>
-              {enquiryStats.recent.length === 0 ? (
-                <div className="mini-sub">No new enquiries right now.</div>
-              ) : (
-                enquiryStats.recent.slice(0, 2).map((q, i) => (
-                  <div key={`${q.email}-${i}`} className="mini-sub text-truncate">
-                    {q.name} · {q.enquiry_type || "general"}
-                  </div>
-                ))
-              )}
-            </Col>
-          </Row>
-        </Panel>
-      )}
-
       {/* Admin-only: payments analytics */}
       {!isTeacher && (
         <>
           <GraphComponent paymentData={paymentList} />
           <Panel
-            className="mt-4"
+            className="mt-4 panel-payments"
             title="Recent Payments"
+            subtitle="Latest payment activity"
             icon={<RiMoneyDollarCircleLine size={18} />}
-            tone="#a14ee7"
-            chipBg="#f4eafc"
+            tone="#004bb5"
+            chipBg="#e8f0fb"
             action={
               <div className="dash-search">
                 <RiSearchLine className="dash-search-icon" />
