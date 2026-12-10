@@ -6,13 +6,18 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import {
   RiDownloadLine,
-  RiKeyLine,
+  RiTicket2Line,
   RiRefreshLine,
   RiSearchLine,
   RiShieldCheckLine,
+  RiTeamLine,
+  RiErrorWarningLine,
+  RiCheckboxCircleLine,
 } from "react-icons/ri";
 import { supabase } from "../supabaseClient.js";
 import { fetchAuthRoles, isDev } from "../utils/authUtils";
+import "../styles/AdminPages.css";
+import "../styles/ScratchCards.css";
 
 const SCHOOL_NAME = "EDURA";
 const DEV_SUPPORT_EMAIL = "info@edura.online";
@@ -48,21 +53,21 @@ const styles = {
   card: {
     width: CARD_W,
     height: CARD_H,
-    borderRadius: "2.8mm",
+    borderRadius: "3.2mm",
     overflow: "hidden",
     display: "flex",
     flexDirection: "column",
-    background: "#ffffff",
+    background: "linear-gradient(180deg, #ffffff 0%, #f8fbff 100%)",
     color: "#101828",
-    border: "0.3mm solid #d0d5dd",
-    boxShadow: "0 2mm 5mm rgba(16, 24, 40, 0.16)",
+    border: "0.25mm solid #d7e2f1",
+    boxShadow: "0 2mm 5mm rgba(16, 24, 40, 0.18)",
     fontFamily: "Arial, Helvetica, sans-serif",
     position: "relative",
   },
   topAccent: {
-    height: "1.2mm",
-    flex: "0 0 1.2mm",
-    background: "linear-gradient(90deg, #012465 0%, #004bb5 62%, #f4b400 100%)",
+    height: "1.35mm",
+    flex: "0 0 1.35mm",
+    background: "linear-gradient(90deg, #012465 0%, #004bb5 48%, #fea919 100%)",
   },
   layout: {
     flex: 1,
@@ -71,63 +76,126 @@ const styles = {
   },
   main: {
     width: "60mm",
-    padding: "2.5mm 3.5mm 2mm",
+    padding: "2.4mm 3.2mm 1.8mm",
     display: "flex",
     flexDirection: "column",
-    gap: "1.4mm",
+    gap: "1.25mm",
+    position: "relative",
+    background: "linear-gradient(180deg, #ffffff 0%, #f8fbff 100%)",
   },
   header: {
     display: "flex",
     alignItems: "center",
-    gap: "2.5mm",
-    minHeight: "9mm",
+    gap: "2.4mm",
+    minHeight: "9.2mm",
+    position: "relative",
+    zIndex: 1,
+  },
+  logoTile: {
+    width: "9.2mm",
+    height: "9.2mm",
+    flex: "0 0 9.2mm",
+    borderRadius: "2.2mm",
+    background: "#ffffff",
+    border: "0.2mm solid #e3ebf7",
+    boxShadow: "0 0.6mm 1.4mm rgba(1, 36, 101, 0.12)",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    overflow: "hidden",
   },
   logo: {
-    height: "9mm",
-    width: "auto",
-    flex: "0 0 auto",
+    height: "7.4mm",
+    width: "7.4mm",
     objectFit: "contain",
   },
+  brandText: {
+    minWidth: 0,
+    flex: 1,
+  },
   schoolName: {
-    fontSize: "3.1mm",
-    lineHeight: 1.08,
-    fontWeight: 800,
+    fontSize: "3.3mm",
+    lineHeight: 1.02,
+    fontWeight: 900,
     color: "#012465",
-    letterSpacing: "-0.05mm",
+    letterSpacing: "-0.04mm",
+  },
+  schoolTagline: {
+    marginTop: "0.3mm",
+    fontSize: "1.18mm",
+    lineHeight: 1.1,
+    fontWeight: 700,
+    letterSpacing: "0.26mm",
+    color: "#667085",
+    textTransform: "uppercase",
+  },
+  titleRow: {
+    display: "flex",
+    alignItems: "center",
+    gap: "1.2mm",
+    flexWrap: "wrap",
+    marginTop: "0.9mm",
   },
   cardTitle: {
-    marginTop: "0.8mm",
-    fontSize: "1.85mm",
-    lineHeight: 1.2,
+    display: "inline-flex",
+    alignItems: "center",
+    padding: "0.38mm 1.2mm",
+    borderRadius: "999px",
+    background: "#fff4dd",
+    border: "0.2mm solid #f7d488",
+    color: "#8a5a00",
+    fontSize: "1.4mm",
+    lineHeight: 1,
     fontWeight: 800,
-    letterSpacing: "0.28mm",
-    color: "#b77900",
+    letterSpacing: "0.22mm",
     textTransform: "uppercase",
+  },
+  sessionBadge: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "0.6mm",
+    fontSize: "1.18mm",
+    lineHeight: 1.1,
+    fontWeight: 700,
+    letterSpacing: "0.1mm",
+    color: "#012465",
+    whiteSpace: "nowrap",
+  },
+  sessionDot: {
+    width: "0.9mm",
+    height: "0.9mm",
+    borderRadius: "50%",
+    background: "#fea919",
+    display: "inline-block",
+    flex: "0 0 0.9mm",
   },
   studentRow: {
     display: "grid",
     gridTemplateColumns: "1.65fr 1fr",
-    gap: "2mm",
+    gap: "1.7mm",
+    position: "relative",
+    zIndex: 1,
   },
   infoBlock: {
     minWidth: 0,
-    padding: "1.1mm 1.5mm",
-    background: "#f4f7fc",
-    borderLeft: "0.7mm solid #f4b400",
-    borderRadius: "0 1.2mm 1.2mm 0",
+    padding: "1.05mm 1.4mm 1.15mm",
+    background: "#f5f9ff",
+    border: "0.18mm solid #e3ebf7",
+    borderLeft: "0.85mm solid #fea919",
+    borderRadius: "0 1.4mm 1.4mm 0",
   },
   infoLabel: {
     fontSize: "1.3mm",
     lineHeight: 1.2,
     fontWeight: 700,
-    letterSpacing: "0.18mm",
+    letterSpacing: "0.16mm",
     color: "#667085",
     textTransform: "uppercase",
   },
   infoValue: {
-    marginTop: "0.45mm",
+    marginTop: "0.35mm",
     fontSize: "2.6mm",
-    lineHeight: 1.15,
+    lineHeight: 1.12,
     fontWeight: 800,
     color: "#012465",
     overflowWrap: "break-word",
@@ -135,32 +203,70 @@ const styles = {
     whiteSpace: "normal",
   },
   pinPanel: {
-    height: "13mm",
-    flex: "0 0 13mm",
+    height: "13.4mm",
+    flex: "0 0 13.4mm",
     display: "flex",
     alignItems: "center",
-    gap: "2.7mm",
-    padding: "1.2mm 2.6mm",
-    borderRadius: "1.8mm",
-    background: "linear-gradient(135deg, #012465 0%, #004bb5 100%)",
+    gap: "2.2mm",
+    padding: "1.2mm 2.2mm 1.2mm 2.4mm",
+    borderRadius: "2.3mm",
+    background: "linear-gradient(135deg, #012465 0%, #003a8f 58%, #004bb5 100%)",
+    border: "0.2mm solid rgba(254, 169, 25, 0.5)",
     boxShadow: "0 1.2mm 2.8mm rgba(1, 36, 101, 0.24)",
     position: "relative",
     overflow: "hidden",
+  },
+  pinGlow: {
+    position: "absolute",
+    right: "-4mm",
+    top: "-5mm",
+    width: "16mm",
+    height: "16mm",
+    borderRadius: "50%",
+    background: "rgba(254, 169, 25, 0.12)",
   },
   pinPanelAccent: {
     position: "absolute",
     left: 0,
     top: 0,
     bottom: 0,
-    width: "1.2mm",
-    background: "#f4b400",
+    width: "1.1mm",
+    background: "#fea919",
+  },
+  pinMeta: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "0.5mm",
+    width: "18mm",
+    flex: "0 0 18mm",
+    position: "relative",
+    zIndex: 1,
   },
   pinLabel: {
-    fontSize: "3mm",
+    fontSize: "1.45mm",
     lineHeight: 1,
-    fontWeight: 800,
-    letterSpacing: "0.25mm",
-    color: "#ffd166",
+    fontWeight: 900,
+    letterSpacing: "0.2mm",
+    color: "#ffd47a",
+    textTransform: "uppercase",
+  },
+  pinHint: {
+    fontSize: "1.2mm",
+    lineHeight: 1.2,
+    fontWeight: 700,
+    letterSpacing: "0.12mm",
+    color: "#c7d2fe",
+    textTransform: "uppercase",
+  },
+  pinValueWrap: {
+    flex: 1,
+    minWidth: 0,
+    display: "flex",
+    justifyContent: "flex-end",
+    paddingLeft: "2mm",
+    borderLeft: "0.18mm solid rgba(255, 255, 255, 0.18)",
+    position: "relative",
+    zIndex: 1,
   },
   pinValue: {
     fontFamily: "'Courier New', Courier, monospace",
@@ -170,63 +276,105 @@ const styles = {
     color: "#ffffff",
     textShadow: "0 0.35mm 0.8mm rgba(0, 0, 0, 0.28)",
     whiteSpace: "nowrap",
-  },
-  pinHint: {
-    marginLeft: "auto",
-    maxWidth: "12mm",
-    fontSize: "1.25mm",
-    lineHeight: 1.25,
-    fontWeight: 700,
-    letterSpacing: "0.12mm",
-    color: "#c7d2fe",
     textAlign: "right",
-    textTransform: "uppercase",
+  },
+  pinRing: {
+    position: "absolute",
+    right: "0.4mm",
+    bottom: "-2.4mm",
+    width: "6mm",
+    height: "6mm",
+    borderRadius: "50%",
+    border: "0.3mm solid rgba(255, 255, 255, 0.14)",
   },
   howTo: {
-    padding: "0.2mm 0.3mm 0",
+    position: "relative",
+    zIndex: 1,
+    padding: "0.1mm 0.2mm 0",
+  },
+  howToHead: {
+    display: "flex",
+    alignItems: "baseline",
+    justifyContent: "space-between",
+    gap: "1mm",
   },
   sectionLabel: {
-    fontSize: "1.55mm",
+    fontSize: "1.5mm",
     lineHeight: 1.2,
-    fontWeight: 800,
+    fontWeight: 900,
     letterSpacing: "0.22mm",
     color: "#012465",
     textTransform: "uppercase",
   },
+  howToHint: {
+    fontSize: "1.15mm",
+    lineHeight: 1.2,
+    fontWeight: 700,
+    color: "#98a2b3",
+    letterSpacing: "0.1mm",
+  },
   steps: {
-    marginTop: "0.8mm",
+    marginTop: "0.7mm",
     display: "flex",
     alignItems: "center",
     justifyContent: "space-between",
-    gap: "1mm",
-    fontSize: "1.55mm",
+    gap: "0.9mm",
+    fontSize: "1.3mm",
     lineHeight: 1.25,
     color: "#475467",
   },
   step: {
     display: "flex",
     alignItems: "center",
-    gap: "0.8mm",
+    gap: "0.7mm",
     minWidth: 0,
   },
   stepNumber: {
-    width: "3.3mm",
-    height: "3.3mm",
-    flex: "0 0 3.3mm",
+    width: "3.1mm",
+    height: "3.1mm",
+    flex: "0 0 3.1mm",
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
     borderRadius: "50%",
-    background: "#fff3cf",
-    color: "#9a6700",
-    fontSize: "1.45mm",
-    fontWeight: 800,
+    background: "linear-gradient(135deg, #012465, #004bb5)",
+    color: "#ffffff",
+    fontSize: "1.35mm",
+    fontWeight: 900,
+    boxShadow: "0 0.3mm 0.8mm rgba(1, 36, 101, 0.22)",
+  },
+  stepText: {
+    lineHeight: 1.2,
+    color: "#475467",
+    fontWeight: 600,
+  },
+  stepUrl: {
+    fontSize: "1.22mm",
+    lineHeight: 1.2,
+    fontWeight: 700,
+    color: "#004bb5",
+    wordBreak: "break-all",
   },
   note: {
     marginTop: "auto",
-    fontSize: "1.45mm",
+    display: "flex",
+    alignItems: "flex-start",
+    gap: "0.8mm",
+    paddingTop: "0.5mm",
+    borderTop: "0.18mm solid #e8eef8",
+    fontSize: "1.35mm",
     lineHeight: 1.3,
     color: "#667085",
+    position: "relative",
+    zIndex: 1,
+  },
+  noteDot: {
+    width: "1.05mm",
+    height: "1.05mm",
+    flex: "0 0 1.05mm",
+    borderRadius: "50%",
+    background: "#fea919",
+    marginTop: "0.35mm",
   },
   photoPanel: {
     flex: 1,
@@ -234,6 +382,7 @@ const styles = {
     position: "relative",
     overflow: "hidden",
     background: "#012465",
+    borderLeft: "0.5mm solid rgba(254, 169, 25, 0.85)",
   },
   photo: {
     position: "absolute",
@@ -247,46 +396,109 @@ const styles = {
     position: "absolute",
     inset: 0,
     background:
-      "linear-gradient(180deg, rgba(1, 36, 101, 0.28) 0%, rgba(1, 36, 101, 0.82) 58%, rgba(1, 36, 101, 0.97) 100%)",
+      "linear-gradient(180deg, rgba(1, 36, 101, 0.3) 0%, rgba(1, 36, 101, 0.78) 56%, rgba(1, 36, 101, 0.97) 100%)",
+  },
+  photoOnly: {
+    position: "absolute",
+    inset: 0,
+    background: "linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, transparent 34%)",
   },
   photoContent: {
     position: "absolute",
     inset: 0,
-    padding: "2.8mm 2.4mm 2.2mm",
+    padding: "2.4mm 2mm 2.2mm",
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
     textAlign: "center",
     color: "#ffffff",
   },
+  photoBrand: {
+    fontSize: "1.5mm",
+    lineHeight: 1,
+    fontWeight: 900,
+    letterSpacing: "0.45mm",
+    color: "#ffffff",
+    textTransform: "uppercase",
+  },
+  photoBrandLine: {
+    width: "7mm",
+    height: "0.25mm",
+    borderRadius: "999px",
+    background: "#fea919",
+    margin: "0.9mm 0 0.8mm",
+  },
+  photoBrandSub: {
+    fontSize: "1.05mm",
+    lineHeight: 1.2,
+    fontWeight: 700,
+    letterSpacing: "0.24mm",
+    color: "#dbeafe",
+    textTransform: "uppercase",
+  },
   contact: {
     marginTop: "auto",
     width: "100%",
-    fontSize: "1.35mm",
-    lineHeight: 1.35,
-    color: "#e4e7ec",
+    padding: "1.2mm 1.1mm",
+    borderRadius: "1.5mm",
+    background: "rgba(1, 24, 58, 0.52)",
+    border: "0.18mm solid rgba(255, 255, 255, 0.16)",
+    fontSize: "1.3mm",
+    lineHeight: 1.32,
+    color: "#e4edf9",
     overflow: "hidden",
     display: "-webkit-box",
-    WebkitLineClamp: 5,
+    WebkitLineClamp: 6,
     WebkitBoxOrient: "vertical",
     wordBreak: "break-word",
   },
+  contactLabel: {
+    marginBottom: "0.4mm",
+    fontSize: "1mm",
+    lineHeight: 1.1,
+    fontWeight: 800,
+    letterSpacing: "0.18mm",
+    color: "#ffd47a",
+    textTransform: "uppercase",
+  },
   contactLine: {
-    marginTop: "0.55mm",
+    marginTop: "0.5mm",
   },
   footer: {
-    height: "3.8mm",
-    flex: "0 0 3.8mm",
+    height: "3.9mm",
+    flex: "0 0 3.9mm",
     display: "flex",
     alignItems: "center",
     justifyContent: "space-between",
     gap: "2mm",
     padding: "0 3mm",
-    background: "#012465",
+    background: "linear-gradient(90deg, #012465 0%, #004bb5 100%)",
+    borderTop: "0.25mm solid #fea919",
     color: "#dbeafe",
-    fontSize: "1.25mm",
+    fontSize: "1.2mm",
     lineHeight: 1,
-    letterSpacing: "0.05mm",
+    letterSpacing: "0.06mm",
+  },
+  footerBrand: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "0.8mm",
+    fontWeight: 700,
+    color: "#ffffff",
+    whiteSpace: "nowrap",
+  },
+  footerDot: {
+    width: "1.1mm",
+    height: "1.1mm",
+    flex: "0 0 1.1mm",
+    borderRadius: "50%",
+    background: "#fea919",
+    display: "inline-block",
+  },
+  footerEmail: {
+    fontWeight: 600,
+    color: "#dbeafe",
+    whiteSpace: "nowrap",
   },
 };
 
@@ -303,11 +515,20 @@ function ScratchCard({ student, schoolSettings, innerRef }) {
       <div style={styles.layout}>
         <div style={styles.main}>
           <div style={styles.header}>
-            <img src="/logo.png" alt="EDURA logo" crossOrigin="anonymous" style={styles.logo} />
-            <div style={{ minWidth: 0 }}>
+            <div style={styles.logoTile}>
+              <img src="/logo.png" alt="EDURA logo" crossOrigin="anonymous" style={styles.logo} />
+            </div>
+            <div style={styles.brandText}>
               <div style={styles.schoolName}>{SCHOOL_NAME}</div>
-              <div style={styles.cardTitle}>
-                Result Scratch Card{session ? ` · ${session}` : ""}
+              <div style={styles.schoolTagline}>A smarter education era</div>
+              <div style={styles.titleRow}>
+                <span style={styles.cardTitle}>Result Scratch Card</span>
+                {session && (
+                  <span style={styles.sessionBadge}>
+                    <span style={styles.sessionDot} />
+                    {session}
+                  </span>
+                )}
               </div>
             </div>
           </div>
@@ -328,51 +549,64 @@ function ScratchCard({ student, schoolSettings, innerRef }) {
           </div>
 
           <div style={styles.pinPanel}>
-            <div style={styles.pinPanelAccent} />
-            <div style={styles.pinLabel}>PIN</div>
-            <div
-              style={{
-                ...styles.pinValue,
-                fontSize: pin ? pinSize(pin) : "3.9mm",
-                color: pin ? "#ffffff" : "#fecaca",
-                letterSpacing: pin ? "0.55mm" : "0.18mm",
-              }}
-            >
-              {pin || "NOT ASSIGNED"}
+            <span style={styles.pinGlow} />
+            <span style={styles.pinPanelAccent} />
+            <span style={styles.pinRing} />
+            <div style={styles.pinMeta}>
+              <div style={styles.pinLabel}>Access PIN</div>
+              <div style={styles.pinHint}>Keep private</div>
             </div>
-            <div style={styles.pinHint}>Keep private</div>
+            <div style={styles.pinValueWrap}>
+              <div
+                style={{
+                  ...styles.pinValue,
+                  fontSize: pin ? pinSize(pin) : "3.9mm",
+                  color: pin ? "#ffffff" : "#fecaca",
+                  letterSpacing: pin ? "0.55mm" : "0.18mm",
+                }}
+              >
+                {pin || "NOT ASSIGNED"}
+              </div>
+            </div>
           </div>
 
           <div style={styles.howTo}>
-            <div style={styles.sectionLabel}>How to use</div>
+            <div style={styles.howToHead}>
+              <span style={styles.sectionLabel}>How to use</span>
+              <span style={styles.howToHint}>3 quick steps</span>
+            </div>
             <div style={styles.steps}>
-              <div style={{ ...styles.step, flex: "1 1 58%" }}>
+              <div style={{ ...styles.step, flex: "1 1 46%" }}>
                 <span style={styles.stepNumber}>1</span>
-                <span style={{ fontSize: "1.3mm", lineHeight: 1.2, wordBreak: "break-all" }}>
-                  {STUDENT_PORTAL_URL}
-                </span>
+                <span style={styles.stepUrl}>{STUDENT_PORTAL_URL}</span>
               </div>
               <div style={styles.step}>
                 <span style={styles.stepNumber}>2</span>
-                <span>Select Result</span>
+                <span style={styles.stepText}>Select Result</span>
               </div>
               <div style={styles.step}>
                 <span style={styles.stepNumber}>3</span>
-                <span>Enter PIN</span>
+                <span style={styles.stepText}>Enter PIN</span>
               </div>
             </div>
           </div>
 
           <div style={styles.note}>
-            This card is for the named student only. Do not share your PIN.
+            <span style={styles.noteDot} />
+            <span>This card is for the named student only. Do not share your PIN.</span>
           </div>
         </div>
 
         <div style={styles.photoPanel}>
           <div style={styles.photo} role="img" aria-label="EDURA pupils" />
           <div style={styles.photoOverlay} />
+          <div style={styles.photoOnly} />
           <div style={styles.photoContent}>
+            <div style={styles.photoBrand}>EDURA</div>
+            <div style={styles.photoBrandLine} />
+            <div style={styles.photoBrandSub}>Result Portal</div>
             <div style={styles.contact}>
+              <div style={styles.contactLabel}>Need help?</div>
               {contact.address && <div>{contact.address}</div>}
               {contact.phone && <div style={styles.contactLine}>Tel: {contact.phone}</div>}
               {contact.email && <div style={styles.contactLine}>{contact.email}</div>}
@@ -382,8 +616,11 @@ function ScratchCard({ student, schoolSettings, innerRef }) {
       </div>
 
       <div style={styles.footer}>
-        <span>Powered by EDURA</span>
-        <span>{DEV_SUPPORT_EMAIL}</span>
+        <span style={styles.footerBrand}>
+          <span style={styles.footerDot} />
+          Powered by EDURA
+        </span>
+        <span style={styles.footerEmail}>{DEV_SUPPORT_EMAIL}</span>
       </div>
     </div>
   );
@@ -574,19 +811,35 @@ const ScratchCards = () => {
   }
 
   return (
-    <Container className="py-4" style={{ maxWidth: 1180 }}>
+    <div className="ap-page scratch-page">
       <ToastContainer />
-      <div className="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-3">
-        <div>
-          <h3 className="mb-1 d-flex align-items-center gap-2">
-            <RiKeyLine /> Student Scratch Cards
-          </h3>
-          <div className="text-muted small">
-            {students.length} student{students.length === 1 ? "" : "s"} loaded
-            {missingPinCount > 0 && ` · ${missingPinCount} missing PIN${missingPinCount === 1 ? "" : "s"}`}
+
+      <div className="ap-head">
+        <div className="scratch-head-copy">
+          <h1 className="ap-title">
+            <span className="ap-title-ic"><RiTicket2Line /></span>
+            Student Scratch Cards
+          </h1>
+          <p className="ap-sub">
+            Generate, preview and print result access cards for every student.
+          </p>
+          <div className="ap-pills scratch-pills">
+            <span className="ap-pill">
+              <RiTeamLine /> {students.length} student{students.length === 1 ? "" : "s"} loaded
+            </span>
+            <span className={`ap-pill ${missingPinCount > 0 ? "amber" : "blue"}`}>
+              <RiShieldCheckLine />
+              {missingPinCount > 0
+                ? `${missingPinCount} missing PIN${missingPinCount === 1 ? "" : "s"}`
+                : "All PINs assigned"}
+            </span>
+            <span className="ap-pill blue">
+              <RiCheckboxCircleLine /> {filteredStudents.length} shown
+            </span>
           </div>
         </div>
-        <div className="d-flex gap-2 flex-wrap align-items-center">
+
+        <div className="ap-actions scratch-actions">
           <Button variant="outline-secondary" size="sm" onClick={() => Promise.all([loadSettings(), loadStudents()])} disabled={loadingStudents}>
             {loadingStudents ? <Spinner size="sm" animation="border" /> : <RiRefreshLine />} Refresh
           </Button>
@@ -613,15 +866,16 @@ const ScratchCards = () => {
         </div>
       </div>
 
-      <Card className="mb-3" style={{ borderRadius: "0.9rem", borderColor: "#e4e7ec" }}>
-        <Card.Body>
-          <div className="row g-2 align-items-end">
-            <div className="col-md-5">
-              <Form.Label className="small fw-semibold">Search</Form.Label>
-              <div className="position-relative">
-                <RiSearchLine style={{ position: "absolute", left: 12, top: 10, color: "#667085", zIndex: 2 }} />
+      <div className="ap-card scratch-filters">
+        <div className="ap-card-body">
+          <div className="scratch-filter-grid">
+            <label className="ap-field scratch-search-field">
+              <span className="ap-label">Search</span>
+              <div className="scratch-search">
+                <RiSearchLine className="scratch-search-ic" />
                 <Form.Control
                   size="sm"
+                  className="ap-input scratch-search-input"
                   placeholder="Name, class, admission number or PIN..."
                   value={searchTerm}
                   onChange={(event) => {
@@ -629,14 +883,15 @@ const ScratchCards = () => {
                     setGridPage(0);
                     setSelected({});
                   }}
-                  style={{ paddingLeft: 34 }}
                 />
               </div>
-            </div>
-            <div className="col-md-3">
-              <Form.Label className="small fw-semibold">Class</Form.Label>
+            </label>
+
+            <label className="ap-field">
+              <span className="ap-label">Class</span>
               <Form.Select
                 size="sm"
+                className="ap-input"
                 value={classFilter}
                 onChange={(event) => {
                   setClassFilter(event.target.value);
@@ -647,11 +902,13 @@ const ScratchCards = () => {
                 <option value="all">All classes</option>
                 {classOptions.map((className) => <option key={className} value={className}>{className}</option>)}
               </Form.Select>
-            </div>
-            <div className="col-md-2">
-              <Form.Label className="small fw-semibold">PIN status</Form.Label>
+            </label>
+
+            <label className="ap-field">
+              <span className="ap-label">PIN status</span>
               <Form.Select
                 size="sm"
+                className="ap-input"
                 value={pinFilter}
                 onChange={(event) => {
                   setPinFilter(event.target.value);
@@ -663,77 +920,85 @@ const ScratchCards = () => {
                 <option value="with">With PIN</option>
                 <option value="missing">Missing PIN</option>
               </Form.Select>
-            </div>
-            <div className="col-md-2">
-              <Button variant="outline-secondary" size="sm" className="w-100" onClick={resetFilters} disabled={!hasActiveFilters}>
+            </label>
+
+            <div className="ap-field scratch-clear">
+              <span className="ap-label">&nbsp;</span>
+              <button type="button" className="ap-btn ghost scratch-clear-btn" onClick={resetFilters} disabled={!hasActiveFilters}>
                 Clear filters
-              </Button>
+              </button>
             </div>
           </div>
-          <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3 small text-muted">
+
+          <div className="scratch-filter-foot">
             <span>Showing {filteredStudents.length} matching student{filteredStudents.length === 1 ? "" : "s"}</span>
-            <span className="d-inline-flex align-items-center gap-1">
+            <span className="scratch-print-note">
               <RiShieldCheckLine /> Single-sided card · PINs print in uppercase
             </span>
           </div>
-        </Card.Body>
-      </Card>
+        </div>
+      </div>
 
       {loadingStudents && students.length === 0 ? (
-        <div className="text-center py-5"><Spinner animation="border" /></div>
+        <div className="scratch-loading">
+          <Spinner animation="border" />
+          <span>Loading students…</span>
+        </div>
       ) : (
         <>
-          <Row xs={1} sm={2} lg={3} className="g-3">
+          <Row xs={1} sm={2} lg={3} className="g-3 scratch-grid">
             {pagedList.map((student) => (
               <Col key={student.id}>
-                <Card
-                  className="h-100 text-center"
-                  style={selected[student.id]
-                    ? { borderColor: "#198754", boxShadow: "0 0 0 2px rgba(25, 135, 84, 0.22)" }
-                    : { borderColor: "#e4e7ec" }}
-                >
-                  <Card.Body style={{ padding: 10 }}>
-                    <div style={{ position: "relative", cursor: "pointer" }} onClick={() => setPreview(student)}>
-                      <div style={{ width: "53.1mm", height: "33.5mm", overflow: "hidden", margin: "0 auto", pointerEvents: "none" }}>
-                        <div style={{ transform: "scale(0.62)", transformOrigin: "top left" }}>
-                          <ScratchCard student={student} schoolSettings={schoolSettings} />
-                        </div>
+                <div className={`scratch-tile${selected[student.id] ? " is-selected" : ""}`}>
+                  <div className="scratch-preview" onClick={() => setPreview(student)}>
+                    <div className="scratch-preview-frame">
+                      <div className="scratch-preview-scale">
+                        <ScratchCard student={student} schoolSettings={schoolSettings} />
                       </div>
-                      <Form.Check
-                        type="checkbox"
-                        className={"idcard-select-check" + (selected[student.id] ? " checked" : "")}
-                        checked={!!selected[student.id]}
-                        onClick={(event) => event.stopPropagation()}
-                        onChange={() => toggle(student.id)}
-                        label="Select"
-                      />
                     </div>
-                    <div className="d-flex justify-content-between align-items-center gap-2 mt-2 small">
-                      <span className="text-muted text-truncate">{student.class || "No class"}</span>
-                      {pinOf(student) ? (
-                        <span className="text-success fw-semibold text-nowrap">PIN ready</span>
-                      ) : (
-                        <span className="text-danger fw-semibold text-nowrap">PIN missing</span>
+                    <Form.Check
+                      type="checkbox"
+                      className={"idcard-select-check" + (selected[student.id] ? " checked" : "")}
+                      checked={!!selected[student.id]}
+                      onClick={(event) => event.stopPropagation()}
+                      onChange={() => toggle(student.id)}
+                      label="Select"
+                    />
+                  </div>
+
+                  <div className="scratch-tile-foot">
+                    <div className="scratch-student-meta">
+                      <span className="scratch-student-class">{student.class || "No class"}</span>
+                      <span className="scratch-student-name">{student.name}</span>
+                      {student.admission_number && (
+                        <span className="scratch-student-adm">{student.admission_number}</span>
                       )}
                     </div>
-                  </Card.Body>
-                </Card>
+                    {pinOf(student) ? (
+                      <span className="scratch-pin-status ready"><RiCheckboxCircleLine /> PIN ready</span>
+                    ) : (
+                      <span className="scratch-pin-status missing"><RiErrorWarningLine /> PIN missing</span>
+                    )}
+                  </div>
+                </div>
               </Col>
             ))}
           </Row>
 
           {filteredStudents.length === 0 && (
-            <div className="text-center text-muted py-5">
-              No students match the current filters.
+            <div className="scratch-empty">
+              <RiSearchLine />
+              <strong>No students match these filters</strong>
+              <span>Try a different search, class or PIN status.</span>
             </div>
           )}
 
           {pageCount > 1 && (
-            <div className="d-flex justify-content-center align-items-center gap-2 flex-wrap my-4">
+            <div className="scratch-pagination">
               <Button size="sm" variant="outline-secondary" disabled={activePage === 0} onClick={() => goGridPage(activePage - 1)}>
                 Previous
               </Button>
-              <span className="small text-muted">Page {activePage + 1} of {pageCount}</span>
+              <span>Page {activePage + 1} of {pageCount}</span>
               <Button size="sm" variant="outline-secondary" disabled={activePage >= pageCount - 1} onClick={() => goGridPage(activePage + 1)}>
                 Next
               </Button>
@@ -748,7 +1013,7 @@ const ScratchCards = () => {
             <Modal.Header closeButton>
               <Modal.Title style={{ fontSize: 18 }}>Scratch Card Preview — {preview.name}</Modal.Title>
             </Modal.Header>
-            <Modal.Body className="d-flex justify-content-center" style={{ background: "#f2f4f7", overflowX: "auto" }}>
+            <Modal.Body className="d-flex justify-content-center" style={{ background: "var(--container-bg, #f2f4f7)", overflowX: "auto" }}>
               <ScratchCard student={preview} schoolSettings={schoolSettings} />
             </Modal.Body>
             <Modal.Footer className="justify-content-between">
@@ -776,8 +1041,10 @@ const ScratchCards = () => {
           />
         ))}
       </div>
-    </Container>
+    </div>
   );
+
 };
+
 
 export default ScratchCards;

@@ -1,0 +1,280 @@
+/* =====================================================================
+   Scratch Cards page — page chrome around the printable card design.
+   The card itself lives in ScratchCards.jsx because it is rendered to PDF
+   at exact 85.6 × 54 mm dimensions.
+   ===================================================================== */
+
+.admin-main .ap-page.scratch-page {
+  max-width: 1180px;
+}
+
+.scratch-head-copy { min-width: 0; }
+.scratch-pills { margin-top: 12px; }
+.scratch-actions {
+  justify-content: flex-end;
+  width: 100%;
+}
+.scratch-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  font-weight: 700;
+  padding: 8px 14px;
+}
+.scratch-actions .btn svg { flex: none; }
+
+.scratch-filters {
+  margin-bottom: 20px;
+}
+.scratch-filters .ap-card-body {
+  padding: 16px;
+}
+.scratch-filter-grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 2.2fr) minmax(150px, 1fr) minmax(150px, 1fr) auto;
+  gap: 12px;
+  align-items: end;
+}
+.scratch-search-field { min-width: 0; }
+.scratch-search {
+  position: relative;
+}
+.scratch-search-ic {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  color: var(--admin-muted, #667085);
+  font-size: 15px;
+  pointer-events: none;
+}
+.scratch-search-input {
+  padding-left: 36px !important;
+}
+.scratch-clear-btn {
+  width: 100%;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--card-border, #e1e8f2);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--admin-muted, #667085);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.scratch-clear-btn:hover:not(:disabled) {
+  border-color: var(--admin-link, #004bb5);
+  color: var(--admin-link, #004bb5);
+  background: var(--admin-soft-2, #f4f8fd);
+}
+.scratch-clear-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.scratch-filter-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--card-border, #e1e8f2);
+  font-size: 0.82rem;
+  color: var(--admin-muted, #667085);
+}
+.scratch-print-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.scratch-print-note svg { color: var(--admin-link, #004bb5); }
+
+.scratch-grid { align-items: stretch; }
+.scratch-tile {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--card-border, #e1e8f2);
+  border-radius: 16px;
+  background: var(--card-bg, #fff);
+  box-shadow: var(--admin-shadow, 0 10px 28px rgba(1, 36, 101, 0.08));
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.scratch-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--admin-link, #004bb5);
+  box-shadow: var(--admin-shadow-lg, 0 24px 60px rgba(1, 36, 101, 0.14));
+}
+.scratch-tile.is-selected {
+  border-color: var(--admin-link, #004bb5);
+  box-shadow: 0 0 0 3px var(--admin-ring, rgba(0, 75, 181, 0.18)), var(--admin-shadow, 0 10px 28px rgba(1, 36, 101, 0.08));
+}
+
+.scratch-preview {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 168px;
+  padding: 12px;
+  border: 1px solid var(--card-border, #e1e8f2);
+  border-radius: 12px;
+  background:
+    radial-gradient(280px 170px at 100% 0%, rgba(0, 75, 181, 0.08), transparent 70%),
+    var(--admin-soft-2, #f4f8fd);
+  overflow: hidden;
+  cursor: pointer;
+}
+.scratch-preview-frame {
+  width: 53.1mm;
+  height: 33.5mm;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: 2mm;
+  box-shadow: 0 8px 18px rgba(1, 36, 101, 0.12);
+}
+.scratch-preview-scale {
+  transform: scale(0.62);
+  transform-origin: top left;
+}
+.scratch-tile .idcard-select-check {
+  top: 8px;
+  left: 8px;
+}
+
+.scratch-tile-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 2px 2px;
+}
+.scratch-student-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.scratch-student-class {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--admin-link, #004bb5);
+}
+.scratch-student-name {
+  max-width: 100%;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-primary, #0f172a);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.scratch-student-adm {
+  font-size: 0.74rem;
+  color: var(--admin-muted, #667085);
+}
+.scratch-pin-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.scratch-pin-status.ready {
+  background: var(--admin-soft, #e8f0fb);
+  color: var(--admin-link, #004bb5);
+}
+.scratch-pin-status.missing {
+  background: rgba(214, 69, 80, 0.12);
+  color: #c33a45;
+}
+:root[data-theme="dark"] .scratch-pin-status.ready {
+  background: rgba(76, 141, 245, 0.16);
+  color: #9cc7ff;
+}
+:root[data-theme="dark"] .scratch-pin-status.missing {
+  background: rgba(255, 107, 107, 0.14);
+  color: #ff8a84;
+}
+
+.scratch-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 56px 20px;
+  border: 1px dashed var(--card-border, #e1e8f2);
+  border-radius: 16px;
+  background: var(--card-bg, #fff);
+  color: var(--admin-muted, #667085);
+  text-align: center;
+}
+.scratch-empty svg {
+  margin-bottom: 4px;
+  font-size: 2rem;
+  color: var(--admin-link, #004bb5);
+}
+.scratch-empty strong {
+  color: var(--text-primary, #0f172a);
+  font-size: 1rem;
+}
+.scratch-empty span { font-size: 0.86rem; }
+
+.scratch-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 260px;
+  color: var(--admin-muted, #667085);
+  font-size: 0.9rem;
+}
+.scratch-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 28px 0 8px;
+}
+.scratch-pagination span {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--admin-muted, #667085);
+}
+
+@media (max-width: 900px) {
+  .scratch-filter-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .scratch-search-field,
+  .scratch-clear {
+    grid-column: 1 / -1;
+  }
+  .scratch-actions {
+    justify-content: flex-start;
+    width: 100%;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .scratch-filter-grid { grid-template-columns: 1fr; }
+  .scratch-preview { padding: 8px; min-height: 150px; }
+  .scratch-tile-foot { align-items: flex-start; flex-direction: column; }
+}
