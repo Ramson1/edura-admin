@@ -5,7 +5,7 @@ import { supabase } from "../supabaseClient.js";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { Container, Row, Col, Card, Button, Form, Spinner, Modal, Nav } from "react-bootstrap";
-import { fetchAuthRoles, isDev, isAdmin } from "../utils/authUtils";
+import { fetchAuthRoles, isDev } from "../utils/authUtils";
 import {
   computeBox,
   detectFrame,
@@ -255,8 +255,8 @@ const IdCards = () => {
   const exportRefs = useRef({}); // student id -> { front, back } DOM nodes
 
   const email = user?.user_metadata?.email;
-  // Requirement 6: admins see everything — ID cards open to admin OR dev
-  const allowed = isAdmin(email, roles.adminEmails) || isDev(email, roles.devEmails);
+  // ID Cards is a developer-only surface — admins must not be able to open it.
+  const allowed = isDev(email, roles.devEmails);
 
   useEffect(() => {
     const init = async () => {
@@ -635,7 +635,7 @@ const IdCards = () => {
     return (
       <div className="p-5 text-center">
         <h4>Access denied</h4>
-        <p className="text-muted">This page is reserved for administrators and the developer account.</p>
+        <p className="text-muted">Only developers can generate ID cards.</p>
       </div>
     );
   }

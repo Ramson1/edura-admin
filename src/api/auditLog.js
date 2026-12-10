@@ -4,7 +4,6 @@
 
 export const DEV_EMAILS_EXCLUDED = [
   'onyevid@gmail.com',
-  'info@edura.online',
 ];
 
 /**

@@ -73,9 +73,13 @@ const [newDetailContent, setNewDetailContent] = useState('');
   const [devAuth, setDevAuth] = useState([]);
   const [lockResult, setLockResult] = useState(false); // Default to false
 
-  // Developer check: DEV_EMAILS list or edura_devauth table (same logic as FullStudent)
-  const isDevUser = DEV_EMAILS.includes((user?.user_metadata?.email || '').toLowerCase()) ||
-    (devAuth || []).some((auth) => (auth.email || '').toLowerCase() === (user?.user_metadata?.email || '').toLowerCase());
+  // Developer check: DEV_EMAILS list or edura_devauth table (same logic as FullStudent).
+  // The auth email is the fallback when user_metadata is empty.
+  const myEmail = String(user?.user_metadata?.email || user?.email || '').trim().toLowerCase();
+  const isDevUser = !!myEmail && (
+    DEV_EMAILS.map((e) => e.toLowerCase()).includes(myEmail) ||
+    (devAuth || []).some((auth) => String(auth.email || '').trim().toLowerCase() === myEmail)
+  );
 
   // Fetch user data from Supabase
   useEffect(() => {
@@ -491,7 +495,7 @@ const handleRemoveDetail = (index) => {
   ];
 
   // Admin check - matches TermlyFees.jsx pattern with dev fallback
-  const isAdmin = (userauth && userauth.some && userauth.some(auth => auth.email === user?.user_metadata?.email)) || isDevAccount(user?.user_metadata?.email);
+  const isAdmin = (userauth && userauth.some && userauth.some(auth => String(auth.email || '').trim().toLowerCase() === myEmail)) || isDevAccount(myEmail);
 
   return (
     <div className="settings-container">
@@ -672,7 +676,7 @@ const handleRemoveDetail = (index) => {
                 </div>
               </div>
 
-              {devAuth && devAuth.some && devAuth.some((auth) => auth.email === user?.user_metadata?.email) && (
+              {isDevUser && (
                 <div className="lock-result-group">
                   <div className="lock-result-text">
                     <span className="lock-result-title"><RiLockLine /> Lock Result</span>

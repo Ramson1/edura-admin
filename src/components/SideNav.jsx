@@ -163,24 +163,21 @@ const SideNav = ({ collapsed, setCollapsed }) => {
     initializeData();
   }, []);
 
-  // Role helpers for the new feature pages
-  const userEmail = user?.user_metadata?.email;
-  const isAdminUser = !!(userauth && userauth.some && userauth.some(auth => auth.email === userEmail));
-  const isDevUser = !!(
-    DEV_EMAILS.includes((userEmail || "").toLowerCase()) ||
-    DEV_EMAILS.includes((user?.email || "").toLowerCase()) ||
-    (devAuth && devAuth.some && (devAuth.some(auth => auth.email === userEmail) || devAuth.some(auth => auth.email === user?.email)))
+  // Single normalised identity for every role check (metadata email or auth email).
+  const userEmail = String(user?.user_metadata?.email || user?.email || "").trim().toLowerCase();
+  const sameEmail = (value) => String(value || "").trim().toLowerCase() === userEmail;
+  const isAdminUser = !!userEmail && !!(userauth && userauth.some && userauth.some((auth) => sameEmail(auth.email)));
+  const isDevUser = !!userEmail && (
+    DEV_EMAILS.map((e) => e.toLowerCase()).includes(userEmail) ||
+    (devAuth && devAuth.some && devAuth.some((auth) => sameEmail(auth.email)))
   );
   // Staff attendance / data tools / audit logs: admin + developer only
   const canManageStaff = isAdminUser || isDevUser;
   // Ultimate super_admin (owner) only — the Roles & Access surface
-  const isOwnerUser = !!(
-    (userEmail || "").toLowerCase() === OWNER_EMAIL.toLowerCase() ||
-    (user?.email || "").toLowerCase() === OWNER_EMAIL.toLowerCase()
-  );
+  const isOwnerUser = !!userEmail && userEmail === OWNER_EMAIL.toLowerCase();
   // Secretary: read-only view only — never the admin toolset
-  const isSecretaryUser = !isAdminUser && !isDevUser && !!(
-    secretaryAuth && secretaryAuth.some && secretaryAuth.some(auth => (auth.email || "").toLowerCase() === (userEmail || "").toLowerCase())
+  const isSecretaryUser = !isAdminUser && !isDevUser && !!userEmail && !!(
+    secretaryAuth && secretaryAuth.some && secretaryAuth.some((auth) => sameEmail(auth.email))
   );
   
   // Helper for active link styling
@@ -400,9 +397,9 @@ const SideNav = ({ collapsed, setCollapsed }) => {
                     <NavItem href="/setting" icon={RiSettings4Line} label="Settings" active={isActive("/setting")} collapsed={collapsed} />
                     {isDevUser && (
                       <>
+                        <NavItem href="/idcards" icon={RiIdCardLine} label="ID Cards" active={isActive("/idcards")} collapsed={collapsed} />
                         <NavItem href="/data_tools" icon={RiDatabase2Line} label="Data Tools" active={isActive("/data_tools")} collapsed={collapsed} />
                         <NavItem href="/auditlogs" icon={RiShieldCheckLine} label="Audit Logs" active={isActive("/auditlogs")} collapsed={collapsed} />
-                        <NavItem href="/idcards" icon={RiIdCardLine} label="ID Cards" active={isActive("/idcards")} collapsed={collapsed} />
                         <NavItem href="/scratchcards" icon={RiKeyLine} label="Scratch Cards" active={isActive("/scratchcards")} collapsed={collapsed} />
                         <NavItem href="/session_tools" icon={RiRocketLine} label="Session Tools" active={isActive("/session_tools")} collapsed={collapsed} />
                         {isOwnerUser && (

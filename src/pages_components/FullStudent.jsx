@@ -511,7 +511,12 @@ Student Class: ${studentData.class}`;
   };
 
   const exportToExcel = () => {
-    const ws = XLSX.utils.json_to_sheet(students); // Convert students data to a worksheet
+    // Admins may export the student directory, but access tokens are a
+    // developer-only field. Strip them from the Excel export for non-devs.
+    const rows = isDevUser
+      ? students
+      : students.map(({ token, tokenCount, ...rest }) => rest);
+    const ws = XLSX.utils.json_to_sheet(rows); // Convert students data to a worksheet
     const wb = XLSX.utils.book_new(); // Create a new workbook
     XLSX.utils.book_append_sheet(wb, ws, "Students"); // Append the worksheet to the workbook
     XLSX.writeFile(wb, "students_data.xlsx"); // Export the workbook as an Excel file

@@ -10,7 +10,7 @@ import { requireSuperOwner, serviceClient, OWNER_EMAIL } from '@/src/utils/serve
 // Every handler is hard-gated with requireSuperOwner, so no other admin or
 // developer can call these endpoints even with a valid token or by hand.
 
-const DEV_EMAILS = ['onyevid@gmail.com', 'info@edura.online'];
+const DEV_EMAILS = ['onyevid@gmail.com'];
 const norm = (e: unknown) => String(e || '').toLowerCase().trim();
 
 // Find the Supabase auth user id for an email (service role) so we can force

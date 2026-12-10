@@ -421,9 +421,13 @@ Token: ${student.token}`;
   const [userAuth, setUserAuth] = useState([]);
   const [devAuth, setDevAuth] = useState([]);
 
-  // Developer check: DEV_EMAILS list or edura_devauth table (same logic as FullStudent)
-  const isDevUser = DEV_EMAILS.includes((user?.user_metadata?.email || "").toLowerCase()) ||
-    (devAuth || []).some((auth) => (auth.email || "").toLowerCase() === (user?.user_metadata?.email || "").toLowerCase());
+  // Developer check: DEV_EMAILS list or edura_devauth table (same logic as FullStudent).
+  // The auth email is the fallback when user_metadata is empty.
+  const myEmail = String(user?.user_metadata?.email || user?.email || "").trim().toLowerCase();
+  const isDevUser = !!myEmail && (
+    DEV_EMAILS.map((e) => e.toLowerCase()).includes(myEmail) ||
+    (devAuth || []).some((auth) => String(auth.email || "").trim().toLowerCase() === myEmail)
+  );
 
   // Add the exportToExcel function here
   const exportToExcel = () => {
@@ -479,7 +483,7 @@ Token: ${student.token}`;
               <p className="ap-sub">Enrol a student with their details and passport photo.</p>
             </div>
           </div>
-          {user && (isDevUser || (userAuth && userAuth.some((auth) => auth.email === user?.user_metadata?.email))) ? (
+          {user && (isDevUser || (userAuth && userAuth.some((auth) => String(auth.email || "").trim().toLowerCase() === myEmail))) ? (
             <>
               <form>
                 <div className="ap-card">
@@ -591,8 +595,8 @@ Token: ${student.token}`;
                 </div>
               </form>
 
-              {/* Show Bulk Upload Section only for edura_devauth users */}
-              {devAuth && devAuth.some && devAuth.some((auth) => auth.email === user?.user_metadata?.email) && (
+              {/* Bulk upload is a developer-only tool */}
+              {isDevUser && (
                 <div className="ap-card">
                   <div className="ap-card-head">
                     <span className="ic blue"><RiTableLine /></span>

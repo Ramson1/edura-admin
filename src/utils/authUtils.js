@@ -5,9 +5,10 @@
 
 // Built-in developer accounts — always treated as developer even if the
 // edura_devauth table is missing or does not contain them yet.
+// Only the owner/developer account. The school admin (info@edura.online) is a
+// normal admin: it must never inherit developer-only screens or token fields.
 export const DEV_EMAILS = [
   'onyevid@gmail.com',
-  'info@edura.online',
 ];
 
 // The ultimate super_admin. Only this account may disable/enable other admin

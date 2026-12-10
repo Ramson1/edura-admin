@@ -7,8 +7,9 @@ import { createClient, type SupabaseClient, type User } from '@supabase/supabase
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
 const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
 
-// Mirrors DEV_EMAILS in src/utils/authUtils.js (server copy — keep in sync)
-const DEV_EMAILS = ['onyevid@gmail.com', 'info@edura.online'];
+// Mirrors DEV_EMAILS in src/utils/authUtils.js (server copy — keep in sync).
+// info@edura.online is an ADMIN, not a developer.
+const DEV_EMAILS = ['onyevid@gmail.com'];
 
 // The ultimate super_admin — the only account allowed to disable/enable other
 // admin or super_admin accounts. Mirrors OWNER_EMAIL in authUtils.js.

@@ -5,7 +5,7 @@ import { supabase } from "../supabaseClient.js";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { Table, Button, Form, Spinner, Badge, Col } from "react-bootstrap";
-import { fetchAuthRoles, isAdmin, isDev } from "../utils/authUtils";
+import { fetchAuthRoles, isDev } from "../utils/authUtils";
 
 const PAGE_SIZE = 50;
 
@@ -43,8 +43,10 @@ const AuditLogs = () => {
     init();
   }, []);
 
-  const email = user?.user_metadata?.email;
-  const allowed = isAdmin(email, roles.adminEmails) || isDev(email, roles.devEmails);
+  const email = user?.user_metadata?.email || user?.email;
+  // Audit logs are a developer-only surface — admins must not be able to open
+  // the page by typing the URL, even though the sidebar also hides it.
+  const allowed = isDev(email, roles.devEmails, roles.disabledEmails);
 
   useEffect(() => {
     if (!allowed) return;
@@ -90,7 +92,7 @@ const AuditLogs = () => {
     return (
       <div className="p-5 text-center">
         <h4>Access denied</h4>
-        <p className="text-muted">Only administrators can view audit logs.</p>
+        <p className="text-muted">Only developers can view audit logs.</p>
       </div>
     );
   }
