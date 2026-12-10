@@ -43,10 +43,10 @@ const nameSize = (value) => {
 
 const pinSize = (value) => {
   const length = String(value || "").length;
-  if (length > 14) return "3.8mm";
-  if (length > 10) return "4.8mm";
-  if (length > 7) return "5.8mm";
-  return "7mm";
+  if (length > 14) return "3mm";
+  if (length > 10) return "4.2mm";
+  if (length > 7) return "5.2mm";
+  return "6.4mm";
 };
 
 const styles = {
@@ -207,7 +207,7 @@ const styles = {
     flex: "0 0 13.4mm",
     display: "flex",
     alignItems: "center",
-    gap: "2.2mm",
+    gap: "2.4mm",
     padding: "1.2mm 2.2mm 1.2mm 2.4mm",
     borderRadius: "2.3mm",
     background: "linear-gradient(135deg, #012465 0%, #003a8f 58%, #004bb5 100%)",
@@ -237,8 +237,8 @@ const styles = {
     display: "flex",
     flexDirection: "column",
     gap: "0.5mm",
-    width: "18mm",
-    flex: "0 0 18mm",
+    width: "14mm",
+    flex: "0 0 14mm",
     position: "relative",
     zIndex: 1,
   },
@@ -263,7 +263,7 @@ const styles = {
     minWidth: 0,
     display: "flex",
     justifyContent: "flex-end",
-    paddingLeft: "2mm",
+    paddingLeft: "1.2mm",
     borderLeft: "0.18mm solid rgba(255, 255, 255, 0.18)",
     position: "relative",
     zIndex: 1,
@@ -272,7 +272,7 @@ const styles = {
     fontFamily: "'Courier New', Courier, monospace",
     lineHeight: 1,
     fontWeight: 900,
-    letterSpacing: "0.55mm",
+    letterSpacing: "0.45mm",
     color: "#ffffff",
     textShadow: "0 0.35mm 0.8mm rgba(0, 0, 0, 0.28)",
     whiteSpace: "nowrap",
