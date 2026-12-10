@@ -454,10 +454,10 @@ const styles = {
   },
   accessTitle: {
     marginBottom: "1.2mm",
-    fontSize: "1.28mm",
+    fontSize: "1.3mm",
     lineHeight: 1,
     fontWeight: 900,
-    letterSpacing: "0.18mm",
+    letterSpacing: "0.16mm",
     color: "#ffd47a",
     textTransform: "uppercase",
   },
@@ -486,7 +486,7 @@ const styles = {
   },
   accessText: {
     minWidth: 0,
-    fontSize: "1.3mm",
+    fontSize: "1.48mm",
     lineHeight: 1.28,
     fontWeight: 600,
     color: "#e4edf9",
@@ -494,7 +494,7 @@ const styles = {
   },
   accessUrl: {
     display: "inline-block",
-    fontSize: "1.1mm",
+    fontSize: "1.2mm",
     lineHeight: 1.2,
     fontWeight: 700,
     color: "#ffd47a",
@@ -513,8 +513,8 @@ const styles = {
     textTransform: "uppercase",
   },
   footer: {
-    height: "6.6mm",
-    flex: "0 0 6.6mm",
+    height: "7.2mm",
+    flex: "0 0 7.2mm",
     display: "flex",
     flexDirection: "column",
     alignItems: "stretch",
@@ -524,8 +524,8 @@ const styles = {
     background: "linear-gradient(90deg, #012465 0%, #004bb5 100%)",
     borderTop: "0.25mm solid #fea919",
     color: "#dbeafe",
-    fontSize: "1.28mm",
-    lineHeight: 1.1,
+    fontSize: "1.42mm",
+    lineHeight: 1.15,
     letterSpacing: "0.02mm",
   },
   footerRow: {
@@ -557,7 +557,7 @@ const styles = {
     fontWeight: 700,
     color: "#ffffff",
     whiteSpace: "nowrap",
-    fontSize: "1.12mm",
+    fontSize: "1.2mm",
   },
   footerDot: {
     width: "1.1mm",
