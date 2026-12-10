@@ -39,6 +39,7 @@ import {
   RiDraftLine,
   RiBookOpenLine,
   RiFileTextLine,
+  RiStore3Line,
 } from "react-icons/ri";
 import { getEffectiveTheme, toggleTheme } from "../utils/theme";
 
@@ -374,6 +375,9 @@ const SideNav = ({ collapsed, setCollapsed }) => {
               <NavItem href="/student" icon={RiUserAddLine} label="New Student" active={isActive("/student")} collapsed={collapsed} />
               <NavItem href="/termly_fees" icon={RiWallet3Line} label="Set Termly Fees" active={isActive("/termly_fees")} collapsed={collapsed} />
               <NavItem href="/receipt" icon={RiBillLine} label="Upload/View Receipts" active={isActive("/receipt")} collapsed={collapsed} />
+              {canManageStaff && (
+                <NavItem href="/inventory" icon={RiStore3Line} label="Inventory & Resources" active={isActive("/inventory")} collapsed={collapsed} />
+              )}
 
               {/* Records section - class/other payment records visible to everyone */}
               <SectionTitle title="Records" collapsed={collapsed} />

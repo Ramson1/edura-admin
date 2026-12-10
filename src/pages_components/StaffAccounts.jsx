@@ -75,6 +75,7 @@ const DESIGNATIONS = [
   "Principal",
   "Bursar",
   "Accountant",
+  "Store Keeper",
   "Secretary",
   "Administrative Officer",
   "Registrar",

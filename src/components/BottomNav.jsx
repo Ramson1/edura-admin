@@ -52,6 +52,7 @@ const MAIN_NAV = [
   { path: "/student", icon: RiUserAddLine, label: "New Student" },
   { path: "/termly_fees", icon: RiWallet3Line, label: "Termly Fees" },
   { path: "/receipt", icon: RiBillLine, label: "Receipts" },
+  { path: "/inventory", icon: RiArchiveStackLine, label: "Inventory" },
   { path: "/class_payment", icon: RiSchoolLine, label: "Class Fees" },
   { path: "/other_payment", icon: RiBankLine, label: "Other Pay" },
   { path: "/full_payment", icon: RiArchiveStackLine, label: "Full Payment" },

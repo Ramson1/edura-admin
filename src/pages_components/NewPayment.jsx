@@ -337,6 +337,17 @@ Date: ${paymentData.date}`;
             );
         }
 
+        // Resource payments feed the inventory collection queue. If the
+        // inventory migration has not been applied yet, the payment itself
+        // still succeeds; the Inventory page can re-sync later.
+        if (successful.length > 0) {
+            try {
+                await supabase.rpc("edura_inventory_sync_payments");
+            } catch (inventoryError) {
+                console.warn("Inventory payment sync skipped:", inventoryError?.message || inventoryError);
+            }
+        }
+
         return { successful, failed };
     };
 
