@@ -417,7 +417,7 @@ export const NavbarWeb = () => {
                   </Form.Text>
                 </Form.Group>
                 <div style={{ margin: "18px 0" }}>
-  <label style={{ fontWeight: 700, color: "#013f92" }}>Select Result Type</label>
+  <label style={{ fontWeight: 700, color: "var(--admin-link, #013f92)" }}>Select Result Type</label>
   <div
     style={{
       marginTop: 8,
@@ -455,7 +455,7 @@ export const NavbarWeb = () => {
 </div>
 {resultType && (
   <div style={{ margin: "18px 0" }}>
-    <label style={{ fontWeight: 700, color: "#013f92" }}>Select Term Result to View</label>
+    <label style={{ fontWeight: 700, color: "var(--admin-link, #013f92)" }}>Select Term Result to View</label>
     <div
       style={{
         marginTop: 8,

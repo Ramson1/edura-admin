@@ -50,7 +50,7 @@
 .chat-conv-badge {
   align-self: flex-start; margin-top: 3px;
   font-size: 0.66rem; font-weight: 700; letter-spacing: .3px;
-  color: #004bb5; background: rgba(0, 75, 181,.12);
+  color: var(--admin-link, #004bb5); background: rgba(0, 75, 181,.12);
   padding: 1px 7px; border-radius: 999px;
 }
 .chat-empty {
@@ -83,7 +83,7 @@
 .chat-row.own .chat-bubble {
   background: linear-gradient(120deg, #012465, #004bb5); color: #fff; border-color: transparent;
 }
-.chat-bubble .sender { font-size: 0.72rem; font-weight: 700; color: #004bb5; margin-bottom: 2px; }
+.chat-bubble .sender { font-size: 0.72rem; font-weight: 700; color: var(--admin-link, #004bb5); margin-bottom: 2px; }
 .chat-row.own .chat-bubble .sender { display: none; }
 .chat-bubble.deleted { font-style: italic; opacity: 0.7; }
 .chat-meta { font-size: 0.66rem; opacity: 0.7; margin-top: 3px; text-align: right; }
@@ -116,7 +116,7 @@
   display: inline-flex; align-items: center; justify-content: center;
   cursor: pointer; margin: 0 6px; box-shadow: 0 1px 3px rgba(0,0,0,.06);
 }
-.chat-menu-btn:hover { color: #004bb5; border-color: #004bb5; }
+.chat-menu-btn:hover { color: var(--admin-link, #004bb5); border-color: #004bb5; }
 .chat-menu-backdrop { position: fixed; inset: 0; z-index: 40; }
 .chat-menu-pop {
   position: absolute; bottom: calc(100% + 6px); z-index: 41;
@@ -158,7 +158,7 @@
   width: 42px; height: 42px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center;
   color: var(--text-secondary, #6b7280); flex: 0 0 auto;
 }
-.chat-iconbtn:hover { color: #004bb5; border-color: #004bb5; }
+.chat-iconbtn:hover { color: var(--admin-link, #004bb5); border-color: #004bb5; }
 .chat-send {
   border: 0; cursor: pointer; height: 42px; padding: 0 16px; border-radius: 10px; flex: 0 0 auto;
   background: linear-gradient(120deg, #012465, #004bb5); color: #fff; font-weight: 700; font-size: 0.88rem;
@@ -179,7 +179,7 @@
 .chat-modal-body { padding: 10px; overflow-y: auto; }
 .chat-contact { padding: 10px 12px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; gap: 10px; }
 .chat-contact:hover { background: rgba(0, 75, 181,.08); }
-.chat-contact .cc-ic { width: 36px; height: 36px; border-radius: 50%; background: rgba(0, 75, 181,.14); color: #004bb5; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+.chat-contact .cc-ic { width: 36px; height: 36px; border-radius: 50%; background: rgba(0, 75, 181,.14); color: var(--admin-link, #004bb5); display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
 .chat-contact .cc-title { font-weight: 700; font-size: 0.9rem; }
 .chat-contact .cc-sub { font-size: 0.76rem; color: var(--text-secondary, #6b7280); }
 

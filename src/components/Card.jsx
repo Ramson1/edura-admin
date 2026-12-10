@@ -90,7 +90,7 @@ export default function CardComponent({ payments }) {
       <h5
         style={{
           fontWeight: 700,
-          color: "#013f92",
+          color: "var(--admin-link, #013f92)",
           fontSize: 20,
           marginBottom: 2,
         }}
@@ -132,7 +132,7 @@ export default function CardComponent({ payments }) {
         }}
       >
         <span style={{ fontSize: 15, color: "#1cc88a" }}>✅</span>
-        <span style={{ color: "#013f92", fontWeight: 600, fontSize: 15 }}>
+        <span style={{ color: "var(--admin-link, #013f92)", fontWeight: 600, fontSize: 15 }}>
           {payments.user_id || payments.paymentdescription}
         </span>
       </div>

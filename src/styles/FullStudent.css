@@ -240,7 +240,7 @@ html[data-theme="dark"] .fs-badge.female { background: rgba(255, 123, 133, 0.16)
 
 .fs-btn.edit {
   background: rgba(1, 36, 101, 0.10);
-  color: #012465;
+  color: var(--admin-heading, #012465);
   border-color: rgba(1, 36, 101, 0.25);
 }
 
@@ -390,7 +390,7 @@ html[data-theme="dark"] .fs-btn.del { color: #ff7b85; }
   transition: all 0.15s ease;
 }
 
-.fs-mini-btn:hover { border-color: #012465; color: #012465; }
+.fs-mini-btn:hover { border-color: #012465; color: var(--admin-heading, #012465); }
 .fs-mini-btn.danger:hover { border-color: #d64550; color: #d64550; }
 
 /* Field grid: two columns on wide screens */

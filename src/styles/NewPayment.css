@@ -31,7 +31,7 @@
 .new-payment-header h1 {
   font-size: 2.2rem;
   font-weight: 900;
-  color: #013f92;
+  color: var(--admin-link-strong, #013f92);
   margin-bottom: 8px;
   letter-spacing: 1px;
 }
@@ -54,7 +54,7 @@
 
 .form-label {
   font-weight: 700;
-  color: #013f92;
+  color: var(--admin-link-strong, #013f92);
   margin-bottom: 8px;
   letter-spacing: 0.5px;
 }
@@ -94,12 +94,12 @@
 }
 
 .elegant-input:focus {
-  border: 1.5px solid #013f92;
+  border: 1.5px solid #004bb5;
   outline: none;
 }
 
 .elegant-button {
-  background: linear-gradient(90deg, #013f92 0%, #36b9cc 100%);
+  background: linear-gradient(120deg, #012465 0%, #004bb5 100%);
   border: none;
   border-radius: 12px;
   font-weight: 700;
@@ -111,7 +111,7 @@
 }
 
 .elegant-button:hover, .elegant-button:focus {
-  background: linear-gradient(90deg, #36b9cc 0%, #013f92 100%);
+  background: linear-gradient(120deg, #004bb5 0%, #012465 100%);
   box-shadow: 0 8px 24px var(--shadow-color, rgba(44,62,80,0.13));
 }
 
@@ -182,7 +182,7 @@
 
 .bulk-mode-switch button.active {
   background: var(--card-bg, #fff);
-  color: #0152a8;
+  color: var(--admin-link-strong, #0152a8);
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
 }
 
@@ -271,7 +271,7 @@
   border-radius: 999px;
   background: rgba(45, 137, 239, 0.1);
   border: 1px solid rgba(45, 137, 239, 0.25);
-  color: #0152a8;
+  color: var(--admin-link-strong, #0152a8);
   font-size: 0.78rem;
   font-weight: 650;
 }
@@ -344,7 +344,7 @@
 .bulk-target-head button {
   border: 0;
   background: transparent;
-  color: #0152a8;
+  color: var(--admin-link-strong, #0152a8);
   font-weight: 700;
   cursor: pointer;
 }

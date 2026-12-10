@@ -92,7 +92,7 @@
 
 .attnd-tab.active {
   background: var(--card-bg, #fff);
-  color: #012465;
+  color: var(--admin-heading, #012465);
   box-shadow: 0 1px 6px rgba(0, 0, 0, 0.14);
 }
 
@@ -141,7 +141,7 @@
 }
 
 /* Icon tone helpers */
-.tone-green { background: rgba(1, 36, 101, 0.12); color: #012465; }
+.tone-green { background: rgba(1, 36, 101, 0.12); color: var(--admin-heading, #012465); }
 .tone-blue { background: rgba(28, 100, 210, 0.12); color: #1c64d2; }
 .tone-teal { background: rgba(28, 200, 138, 0.14); color: #0a86bf; }
 .tone-orange { background: rgba(254, 169, 25, 0.16); color: #c07d0a; }

@@ -34,7 +34,7 @@
   .dashboard-graph-title {
     font-size: 1.1rem;
     font-weight: 700;
-    color: #013f92;
+    color: var(--admin-link-strong, #013f92);
     margin-bottom: 18px;
     letter-spacing: 0.5px;
     text-align: center;

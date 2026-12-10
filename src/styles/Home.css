@@ -188,7 +188,7 @@
   align-items: center;
   gap: 8px;
   background: #fff;
-  color: #012465;
+  color: var(--admin-heading, #012465);
   font-weight: 700;
   font-size: 14px;
   padding: 9px 18px;
@@ -294,7 +294,7 @@
   gap: 4px;
   font-size: 13px;
   font-weight: 600;
-  color: #013f92;
+  color: var(--admin-link-strong, #013f92);
   text-decoration: none;
   white-space: nowrap;
 }
@@ -390,7 +390,7 @@
   flex: 0 0 auto;
   border-radius: 50%;
   background: #e9effc;
-  color: #013f92;
+  color: var(--admin-link-strong, #013f92);
   font-size: 12px;
   font-weight: 700;
   display: flex;

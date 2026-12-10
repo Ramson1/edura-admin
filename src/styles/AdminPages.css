@@ -86,7 +86,7 @@
 
 .ap-pill.blue {
   background: rgba(45, 137, 239, 0.1);
-  color: #0152a8;
+  color: var(--admin-link-strong, #0152a8);
   border-color: rgba(45, 137, 239, 0.25);
 }
 
@@ -455,7 +455,7 @@ textarea.ap-input {
 
 .ap-badge.info {
   background: rgba(45, 137, 239, 0.12);
-  color: #0152a8;
+  color: var(--admin-link-strong, #0152a8);
 }
 
 .ap-badge.neutral {
@@ -501,7 +501,7 @@ textarea.ap-input {
 }
 
 .ap-stat .v.blue {
-  color: #0152a8;
+  color: var(--admin-link-strong, #0152a8);
 }
 
 .ap-stat .v.red {
@@ -983,7 +983,7 @@ html[data-theme="dark"] .enq-note {
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
-.ah-tab:hover { border-color: #004bb5; color: #004bb5; }
+.ah-tab:hover { border-color: #004bb5; color: var(--admin-link, #004bb5); }
 .ah-tab.active {
   background: linear-gradient(120deg, #012465, #004bb5);
   border-color: transparent;
@@ -1025,7 +1025,7 @@ html[data-theme="dark"] .enq-note {
 }
 .ap-dropzone-ic {
   font-size: 28px;
-  color: #004bb5;
+  color: var(--admin-link, #004bb5);
   flex: 0 0 auto;
 }
 .ap-dropzone-title {
@@ -1066,13 +1066,13 @@ html[data-theme="dark"] .enq-note {
   font-size: 0.85rem;
 }
 .ap-filechip > svg {
-  color: #012465;
+  color: var(--admin-heading, #012465);
   flex: 0 0 auto;
 }
 .ap-filechip a {
   flex: 1;
   min-width: 0;
-  color: #012465;
+  color: var(--admin-heading, #012465);
   font-weight: 600;
   text-decoration: none;
   overflow: hidden;
@@ -1144,7 +1144,7 @@ html[data-theme="dark"] .ap-or::after {
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
-.sa-tab:hover { border-color: #004bb5; color: #004bb5; }
+.sa-tab:hover { border-color: #004bb5; color: var(--admin-link, #004bb5); }
 .sa-tab.active {
   background: linear-gradient(120deg, #012465, #004bb5);
   border-color: transparent;
@@ -1189,7 +1189,7 @@ html[data-theme="dark"] .ap-or::after {
 .sa-pickitem.active {
   background: linear-gradient(120deg, rgba(1, 36, 101, 0.12), rgba(0, 75, 181, 0.16));
   border-color: #004bb5;
-  color: #012465;
+  color: var(--admin-heading, #012465);
 }
 .sa-pickitem .ct { font-size: 0.75rem; color: var(--text-secondary, #6b7280); font-weight: 700; white-space: nowrap; }
 
@@ -1227,7 +1227,7 @@ html[data-theme="dark"] .ap-or::after {
   margin: 0 0 8px;
   font-size: 0.85rem;
   font-weight: 700;
-  color: #012465;
+  color: var(--admin-heading, #012465);
 }
 
 /* toggle pills for subjects */
@@ -1247,11 +1247,11 @@ html[data-theme="dark"] .ap-or::after {
   cursor: pointer;
   transition: all 0.14s ease;
 }
-.sa-chip:hover { border-color: #004bb5; color: #004bb5; }
+.sa-chip:hover { border-color: #004bb5; color: var(--admin-link, #004bb5); }
 .sa-chip.on {
   background: rgba(0, 75, 181, 0.14);
   border-color: #004bb5;
-  color: #012465;
+  color: var(--admin-heading, #012465);
 }
 .sa-chip.legacy.on { border-style: dashed; }
 .sa-chip.link { flex-direction: column; align-items: flex-start; gap: 2px; }
@@ -1293,7 +1293,7 @@ html[data-theme="dark"] .ap-or::after {
 .sa-switch-input:focus-visible ~ .sa-switch-track { outline: 2px solid #012465; outline-offset: 2px; }
 .sa-switch-input:disabled ~ .sa-switch-track { opacity: 0.55; }
 .sa-switch-state { font-size: 0.8rem; font-weight: 800; color: var(--text-secondary, #6b7280); white-space: nowrap; }
-.sa-switch-state.on { color: #012465; }
+.sa-switch-state.on { color: var(--admin-heading, #012465); }
 
 /* sticky save bar */
 .sa-stickybar {
@@ -1327,7 +1327,7 @@ html[data-theme="dark"] .ap-or::after {
   cursor: pointer;
   text-align: left;
 }
-.sa-cell-btn:hover { border-color: #004bb5; color: #012465; background: rgba(0, 75, 181, 0.06); }
+.sa-cell-btn:hover { border-color: #004bb5; color: var(--admin-heading, #012465); background: rgba(0, 75, 181, 0.06); }
 .sa-cell-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
 .sa-cell-row {
   display: flex;
@@ -1403,7 +1403,7 @@ html[data-theme="dark"] .sa-stickybar { background: rgba(224, 168, 0, 0.16); }
   font-weight: 700;
   background: rgba(0, 75, 181, 0.12);
   border: 1px solid #004bb5;
-  color: #012465;
+  color: var(--admin-heading, #012465);
   line-height: 1.2;
 }
 .sa-ac-chip.form {

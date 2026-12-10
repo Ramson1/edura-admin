@@ -1100,7 +1100,7 @@ export default function StaffAccounts() {
                       <div style={{ border: "1px solid var(--card-border,#e5e7eb)", borderRadius: 12, padding: 10, background: "var(--container-bg,#f8fafc)" }}>
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
                           <span className="ap-field-label" style={{ margin: 0 }}>Classes</span>
-                          <span style={{ fontSize: "0.75rem", fontWeight: 700, color: "#012465", background: "rgba(1, 36, 101,.12)", padding: "2px 9px", borderRadius: 999 }}>{assignDraft.classes.length} selected</span>
+                          <span style={{ fontSize: "0.75rem", fontWeight: 700, color: "var(--admin-heading, #012465)", background: "rgba(1, 36, 101,.12)", padding: "2px 9px", borderRadius: 999 }}>{assignDraft.classes.length} selected</span>
                         </div>
                         <div style={{ display: "grid", gap: 8, maxHeight: 460, overflowY: "auto", paddingRight: 4 }}>
                           {CLASS_OPTIONS.filter((c) => canonClass(c) !== canonClass(form.class_assigned)).map((c) => {
@@ -1118,10 +1118,10 @@ export default function StaffAccounts() {
                       <div style={{ border: "1px solid var(--card-border,#e5e7eb)", borderRadius: 12, padding: 10, background: "var(--container-bg,#f8fafc)", opacity: assignDraft.classes.length ? 1 : 0.6 }}>
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
                           <span className="ap-field-label" style={{ margin: 0 }}>Subjects</span>
-                          <span style={{ fontSize: "0.75rem", fontWeight: 700, color: "#012465", background: "rgba(1, 36, 101,.12)", padding: "2px 9px", borderRadius: 999 }}>{assignDraft.subjects.length} selected</span>
+                          <span style={{ fontSize: "0.75rem", fontWeight: 700, color: "var(--admin-heading, #012465)", background: "rgba(1, 36, 101,.12)", padding: "2px 9px", borderRadius: 999 }}>{assignDraft.subjects.length} selected</span>
                         </div>
                         {assignDraft.classes.length > 0 && (
-                          <div style={{ marginBottom: 8, fontSize: "0.82rem", color: "#012465", background: "rgba(1, 36, 101,.08)", border: "1px dashed rgba(1, 36, 101,.4)", borderRadius: 8, padding: "6px 10px" }}>
+                          <div style={{ marginBottom: 8, fontSize: "0.82rem", color: "var(--admin-heading, #012465)", background: "rgba(1, 36, 101,.08)", border: "1px dashed rgba(1, 36, 101,.4)", borderRadius: 8, padding: "6px 10px" }}>
                             <b>Assigning to:</b> {assignDraft.classes.join(", ")}
                           </div>
                         )}
@@ -1168,7 +1168,7 @@ export default function StaffAccounts() {
                           <button
                             type="button"
                             className="x"
-                            style={{ width: "auto", padding: "0 7px", gap: 3, background: cohort.length ? "rgba(1, 36, 101,.14)" : "transparent", color: "#012465" }}
+                            style={{ width: "auto", padding: "0 7px", gap: 3, background: cohort.length ? "rgba(1, 36, 101,.14)" : "transparent", color: "var(--admin-heading, #012465)" }}
                             title={cohort.length ? `${cohort.length} student(s) \u2014 tap to edit cohort` : "Tap to pick specific students for this subject"}
                             onClick={() => { setCohortAllSchool(false); setCohortSearch(""); setCohortKey(active ? null : a.key); }}
                           >

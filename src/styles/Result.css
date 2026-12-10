@@ -94,13 +94,13 @@
   font-size: 0.82rem;
   font-weight: 600;
   background: rgba(0, 75, 181, 0.12);
-  color: #014b9a;
+  color: var(--admin-link-strong, #014b9a);
   border: 1px solid rgba(0, 75, 181, 0.25);
 }
 
 .res-pill.alt {
   background: rgba(45, 137, 239, 0.1);
-  color: #0365d6;
+  color: var(--admin-link-bright, #0365d6);
   border-color: rgba(45, 137, 239, 0.25);
 }
 
@@ -392,14 +392,14 @@ select.res-input {
 
 .res-btn.soft {
   background: rgba(0, 75, 181, 0.12);
-  color: #014b9a;
+  color: var(--admin-link-strong, #014b9a);
   border: 1px solid rgba(0, 75, 181, 0.3);
   box-shadow: none;
 }
 
 .res-btn.soft:hover:not(:disabled) {
   background: rgba(0, 75, 181, 0.2);
-  color: #014b9a;
+  color: var(--admin-link-strong, #014b9a);
 }
 
 .res-btn.soft.on {
@@ -643,7 +643,7 @@ select.res-input {
   font-weight: 700;
   font-size: 0.82rem;
   background: rgba(45, 137, 239, 0.12);
-  color: #0152a8;
+  color: var(--admin-link-strong, #0152a8);
 }
 
 /* ---------- Overall summary ---------- */
@@ -681,7 +681,7 @@ select.res-input {
 .res-statbox .v {
   font-size: 1.45rem;
   font-weight: 800;
-  color: #014b9a;
+  color: var(--admin-link-strong, #014b9a);
 }
 
 .res-remark {
@@ -706,7 +706,7 @@ select.res-input {
   margin: 0;
   font-size: 0.95rem;
   font-weight: 600;
-  color: #014b9a;
+  color: var(--admin-link-strong, #014b9a);
   background: rgba(0, 75, 181, 0.1);
   border: 1px dashed rgba(0, 75, 181, 0.4);
   border-radius: 10px;
@@ -926,7 +926,7 @@ select.res-input {
   text-align: center;
   font-size: 1.2rem;
   font-weight: 800;
-  color: #014b9a;
+  color: var(--admin-link-strong, #014b9a);
   margin-bottom: 14px;
 }
 
@@ -968,7 +968,7 @@ select.res-input {
 .res-pv-foot .line {
   font-size: 1.02rem;
   font-weight: 700;
-  color: #014b9a;
+  color: var(--admin-link-strong, #014b9a);
   margin: 4px 0;
 }
 

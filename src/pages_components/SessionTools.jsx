@@ -736,7 +736,7 @@ export default function SessionTools() {
                 </div>
                 <div>
                   <div className="ap-hint">Next session</div>
-                  <div style={{ fontSize: "1.5rem", fontWeight: 800, color: "#012465" }}>{nextSessionLabel(session) || "—"}</div>
+                  <div style={{ fontSize: "1.5rem", fontWeight: 800, color: "var(--admin-heading, #012465)" }}>{nextSessionLabel(session) || "—"}</div>
                 </div>
               </div>
 
@@ -832,7 +832,7 @@ export default function SessionTools() {
                           <td style={{ fontWeight: 600 }}>{r.name}</td>
                           <td>{canonClass(r.from) || r.from}</td>
                           <td>
-                            {r.held ? <span className="ap-badge warn">Held back ({canonClass(r.from)})</span> : <span style={{ fontWeight: 700, color: "#012465" }}>{r.to}</span>}
+                            {r.held ? <span className="ap-badge warn">Held back ({canonClass(r.from)})</span> : <span style={{ fontWeight: 700, color: "var(--admin-heading, #012465)" }}>{r.to}</span>}
                           </td>
                         </tr>
                       ))}

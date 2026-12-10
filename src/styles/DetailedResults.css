@@ -44,7 +44,7 @@
 }
 
 .nav-tabs .nav-link.active {
-  color: #004bb5;
+  color: var(--admin-link, #004bb5);
   font-weight: 600;
 }
 

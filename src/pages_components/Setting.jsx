@@ -1177,7 +1177,7 @@ const handleRemoveDetail = (index) => {
               textAlign: 'center',
             }}
           >
-            <h1 style={{ marginBottom: '20px', color: '#333' }}>
+            <h1 style={{ marginBottom: '20px', color: 'var(--text-primary, #333)' }}>
               User not authorised
             </h1>
             <p style={{ marginBottom: '40px', color: 'red' }}>

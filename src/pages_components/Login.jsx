@@ -11,8 +11,14 @@ import {
   RiEyeLine,
   RiEyeOffLine,
   RiArrowRightLine,
-  RiGoogleFill,
+  RiShieldCheckLine,
+  RiTeamLine,
+  RiBarChart2Line,
+  RiSunLine,
+  RiMoonLine,
+  RiCustomerService2Line,
 } from "react-icons/ri";
+import { getEffectiveTheme, toggleTheme } from "../utils/theme";
 import "../styles/Login.css";
 
 const logo = "/logo.jpg";
@@ -22,8 +28,14 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [showPw, setShowPw] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [theme, setTheme] = useState("light");
 
   const go = (path) => { window.location.href = path; };
+
+  // Keep the toggle icon in sync with the theme applied by the init script.
+  useEffect(() => {
+    setTheme(getEffectiveTheme());
+  }, []);
 
   // Admin dashboard lockdown: only admin / super_admin (developer) and the
   // secretary may enter. Teachers and other staff are signed back out — the
@@ -84,86 +96,115 @@ export default function Login() {
     // Success: the onAuthStateChange listener above performs the role check + redirect.
   };
 
-  const onGoogle = async () => {
-    if (submitting) return;
-    setSubmitting(true);
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: `${window.location.origin}/login` },
-    });
-    setSubmitting(false);
-    if (error) toast.error(error.message || "Google sign-in failed.");
-  };
-
   return (
     <div className="adm-login-root">
       <ToastContainer position="top-center" />
 
-      {/* Form panel */}
-      <main className="adm-login-main">
-        <form className="adm-login-card" onSubmit={onSubmit} noValidate>
-          <div className="adm-login-head">
-            <img src={logo} alt="EDURA logo" className="adm-login-logo" />
-            <h1>Admin Dashboard</h1>
-            <p>Sign in to continue to <b>EDURA</b></p>
+      <button
+        type="button"
+        className="adm-login-theme"
+        onClick={() => setTheme(toggleTheme())}
+        aria-label="Toggle dark mode"
+        title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+      >
+        {theme === "dark" ? <RiSunLine /> : <RiMoonLine />}
+      </button>
+
+      <div className="adm-login-shell">
+        <aside className="adm-login-showcase">
+          <div className="adm-login-showcase-brand">
+            <img src={logo} alt="EDURA logo" />
+            <div>
+              <span className="adm-login-eyebrow">EDURA International School</span>
+              <h1>Admin Portal</h1>
+            </div>
           </div>
 
-          <label className="adm-login-field">
-            <span className="adm-login-label">Email address</span>
-            <div className="adm-login-control">
-              <RiMailLine className="adm-login-ic" />
-              <input
-                type="email"
-                autoComplete="username"
-                placeholder="you@school.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
-            </div>
-          </label>
-
-          <label className="adm-login-field">
-            <span className="adm-login-label">Password</span>
-            <div className="adm-login-control">
-              <RiLockPasswordLine className="adm-login-ic" />
-              <input
-                type={showPw ? "text" : "password"}
-                autoComplete="current-password"
-                placeholder="Enter your password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-              />
-              <button
-                type="button"
-                className="adm-login-eye"
-                onClick={() => setShowPw((v) => !v)}
-                aria-label={showPw ? "Hide password" : "Show password"}
-                title={showPw ? "Hide password" : "Show password"}
-              >
-                {showPw ? <RiEyeOffLine /> : <RiEyeLine />}
-              </button>
-            </div>
-          </label>
-
-          <button type="submit" className="adm-login-submit" disabled={submitting}>
-            {submitting ? "Signing in…" : "Sign in"}
-            {!submitting && <RiArrowRightLine />}
-          </button>
-
-          <div className="adm-login-divider"><span>or</span></div>
-
-          <button type="button" className="adm-login-google" onClick={onGoogle} disabled={submitting}>
-            <RiGoogleFill /> Continue with Google
-          </button>
-
-          <p className="adm-login-note">
-            Access is restricted to administrators, the school secretary and developers.
-            Teachers and staff should use the Staff Portal.
+          <p className="adm-login-tagline">
+            Run admissions, people, fees and results from one secure workspace.
           </p>
-        </form>
-      </main>
+
+          <ul className="adm-login-points">
+            <li>
+              <RiTeamLine />
+              <span>Manage student and staff records with role-based access.</span>
+            </li>
+            <li>
+              <RiBarChart2Line />
+              <span>Publish results, fees and attendance from one place.</span>
+            </li>
+            <li>
+              <RiShieldCheckLine />
+              <span>Administrator, secretary and developer access only.</span>
+            </li>
+          </ul>
+
+          <div className="adm-login-help">
+            <RiCustomerService2Line />
+            <span>Need help? Contact the system administrator for access.</span>
+          </div>
+        </aside>
+
+        <main className="adm-login-main">
+          <form className="adm-login-card" onSubmit={onSubmit} noValidate>
+            <div className="adm-login-head">
+              <img src={logo} alt="" className="adm-login-logo" />
+              <h2>Sign in</h2>
+              <p>Use your administrator email and password to open the dashboard.</p>
+            </div>
+
+            <label className="adm-login-field">
+              <span className="adm-login-label">Email address</span>
+              <div className="adm-login-control">
+                <RiMailLine className="adm-login-ic" />
+                <input
+                  type="email"
+                  autoComplete="username"
+                  placeholder="you@school.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  autoFocus
+                  required
+                />
+              </div>
+            </label>
+
+            <label className="adm-login-field">
+              <span className="adm-login-label">Password</span>
+              <div className="adm-login-control">
+                <RiLockPasswordLine className="adm-login-ic" />
+                <input
+                  type={showPw ? "text" : "password"}
+                  autoComplete="current-password"
+                  placeholder="Enter your password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                />
+                <button
+                  type="button"
+                  className="adm-login-eye"
+                  onClick={() => setShowPw((v) => !v)}
+                  aria-label={showPw ? "Hide password" : "Show password"}
+                  title={showPw ? "Hide password" : "Show password"}
+                >
+                  {showPw ? <RiEyeOffLine /> : <RiEyeLine />}
+                </button>
+              </div>
+            </label>
+
+            <button type="submit" className="adm-login-submit" disabled={submitting}>
+              {submitting ? "Signing in…" : "Open dashboard"}
+              {!submitting && <RiArrowRightLine />}
+            </button>
+
+            <p className="adm-login-note">
+              Access is restricted to administrators, the school secretary and developers.
+              Teachers and staff should use the Staff Portal.
+            </p>
+          </form>
+        </main>
+      </div>
     </div>
   );
 }

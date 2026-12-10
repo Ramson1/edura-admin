@@ -1,0 +1,732 @@
+/* =====================================================================
+   EDURA Admin Theme — a brand refresh layered over the forked admin shell.
+   Visual only: no selectors here change behaviour, data or routing.
+
+   Brand: #012465 (deep) · #004bb5 (blue) · #fea919 (gold)
+   Light: soft blue-grey workspace with a deep-navy navigation rail.
+   Dark: navy surfaces with bright blue headings, links and soft buttons.
+   ===================================================================== */
+
+/* ---------------- Brand + surface tokens ---------------- */
+:root,
+:root[data-theme="light"] {
+  --admin-primary: #012465;
+  --admin-primary-2: #004bb5;
+  --admin-primary-3: #0a5bd0;
+  --admin-gold: #fea919;
+  --admin-soft: #e8f0fb;
+  --admin-soft-2: #f4f8fd;
+  --admin-heading: #012465;
+  --admin-link: #004bb5;
+  --admin-link-strong: #013f92;
+  --admin-link-bright: #0365d6;
+  --admin-ring: rgba(0, 75, 181, 0.18);
+  --admin-bg: #f3f6fb;
+  --admin-surface: #ffffff;
+  --admin-line: #e1e8f2;
+  --admin-text: #0f172a;
+  --admin-muted: #64748b;
+  --admin-shadow: 0 10px 28px rgba(1, 36, 101, 0.08);
+  --admin-shadow-lg: 0 24px 60px rgba(1, 36, 101, 0.14);
+  --admin-radius: 16px;
+  --admin-radius-sm: 11px;
+
+  /* Keep the fork's native Bootstrap variable layer in sync with the brand. */
+  --background: #f3f6fb;
+  --foreground: #0f172a;
+  --container-bg: #eef3fa;
+  --card-bg: #ffffff;
+  --card-border: #e1e8f2;
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+  --input-bg: #ffffff;
+  --input-border: #cdd9ea;
+  --shadow-color: rgba(1, 36, 101, 0.1);
+  --warning-bg: #fff4da;
+
+  /* Deep brand navigation rail in light mode too. */
+  --snav-bg:
+    radial-gradient(420px 260px at 100% 0%, rgba(254, 169, 25, 0.16), transparent 60%),
+    linear-gradient(170deg, #012465 0%, #013a8f 55%, #004bb5 100%);
+  --snav-fg: #eaf1ff;
+  --snav-heading: #ffffff;
+  --snav-muted: #9db9e4;
+  --snav-link: #d7e4f9;
+  --snav-hover-bg: rgba(255, 255, 255, 0.09);
+  --snav-hover-fg: #ffffff;
+  --snav-active-bg: rgba(254, 169, 25, 0.16);
+  --snav-active-fg: #ffffff;
+  --snav-active-icon: #ffcf6b;
+  --snav-border: rgba(255, 255, 255, 0.12);
+  --snav-shadow: 4px 0 24px rgba(1, 36, 101, 0.22);
+  --snav-divider: rgba(255, 255, 255, 0.14);
+  --snav-chip-bg: rgba(254, 169, 25, 0.18);
+  --snav-chip-fg: #ffd47a;
+  --snav-btn-bg: rgba(255, 255, 255, 0.08);
+  --snav-btn-bg-hover: rgba(255, 255, 255, 0.16);
+  --snav-signout-bg: rgba(255, 107, 107, 0.14);
+  --snav-signout-fg: #ffb4b4;
+  --snav-signout-bg-hover: rgba(255, 107, 107, 0.24);
+  --snav-signout-fg-hover: #ffffff;
+  --snav-scroll-thumb: rgba(255, 255, 255, 0.26);
+  --snav-logo-border: rgba(255, 255, 255, 0.38);
+}
+
+:root[data-theme="dark"] {
+  --admin-primary: #012465;
+  --admin-primary-2: #4a8df0;
+  --admin-primary-3: #6ea8ff;
+  --admin-gold: #fea919;
+  --admin-soft: rgba(76, 141, 245, 0.16);
+  --admin-soft-2: rgba(76, 141, 245, 0.08);
+  --admin-heading: #8ec1ff;
+  --admin-link: #9cc7ff;
+  --admin-link-strong: #9cc7ff;
+  --admin-link-bright: #9cc7ff;
+  --admin-ring: rgba(110, 168, 255, 0.32);
+  --admin-bg: #0b1220;
+  --admin-surface: #121a2a;
+  --admin-line: #24314a;
+  --admin-text: #e6edf7;
+  --admin-muted: #9aa8bf;
+  --admin-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  --admin-shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.5);
+  --admin-radius: 16px;
+  --admin-radius-sm: 11px;
+
+  --background: #0b1220;
+  --foreground: #e6edf7;
+  --container-bg: #0f1726;
+  --card-bg: #121a2a;
+  --card-border: #24314a;
+  --text-primary: #e6edf7;
+  --text-secondary: #9aa8bf;
+  --input-bg: #0f1726;
+  --input-border: #33445f;
+  --shadow-color: rgba(0, 0, 0, 0.4);
+  --warning-bg: rgba(254, 169, 25, 0.14);
+
+  --snav-bg:
+    radial-gradient(420px 260px at 100% 0%, rgba(254, 169, 25, 0.1), transparent 60%),
+    linear-gradient(170deg, #071022 0%, #0c1a33 55%, #122a52 100%);
+  --snav-fg: #e6edf7;
+  --snav-heading: #ffffff;
+  --snav-muted: #8fa3c4;
+  --snav-link: #cfdcf3;
+  --snav-hover-bg: rgba(255, 255, 255, 0.08);
+  --snav-hover-fg: #ffffff;
+  --snav-active-bg: rgba(254, 169, 25, 0.14);
+  --snav-active-fg: #ffffff;
+  --snav-active-icon: #ffcf6b;
+  --snav-border: rgba(255, 255, 255, 0.09);
+  --snav-shadow: 4px 0 26px rgba(0, 0, 0, 0.4);
+  --snav-divider: rgba(255, 255, 255, 0.1);
+  --snav-chip-bg: rgba(254, 169, 25, 0.16);
+  --snav-chip-fg: #ffd47a;
+  --snav-btn-bg: rgba(255, 255, 255, 0.07);
+  --snav-btn-bg-hover: rgba(255, 255, 255, 0.14);
+  --snav-signout-bg: rgba(255, 107, 107, 0.14);
+  --snav-signout-fg: #ffb4b4;
+  --snav-signout-bg-hover: rgba(255, 107, 107, 0.24);
+  --snav-signout-fg-hover: #ffffff;
+  --snav-scroll-thumb: rgba(255, 255, 255, 0.22);
+  --snav-logo-border: rgba(255, 255, 255, 0.28);
+}
+
+/* No-JS fallback: follow the OS when no explicit theme attribute is present. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) {
+    --admin-heading: #8ec1ff;
+    --admin-link: #9cc7ff;
+    --admin-link-strong: #9cc7ff;
+    --admin-link-bright: #9cc7ff;
+    --admin-bg: #0b1220;
+    --admin-surface: #121a2a;
+    --admin-line: #24314a;
+    --admin-text: #e6edf7;
+    --admin-muted: #9aa8bf;
+    --background: #0b1220;
+    --foreground: #e6edf7;
+    --container-bg: #0f1726;
+    --card-bg: #121a2a;
+    --card-border: #24314a;
+    --text-primary: #e6edf7;
+    --text-secondary: #9aa8bf;
+    --input-bg: #0f1726;
+    --input-border: #33445f;
+    --snav-bg: linear-gradient(170deg, #071022 0%, #0c1a33 55%, #122a52 100%);
+    --snav-fg: #e6edf7;
+    --snav-heading: #ffffff;
+    --snav-muted: #8fa3c4;
+    --snav-link: #cfdcf3;
+    --snav-border: rgba(255, 255, 255, 0.09);
+  }
+}
+
+/* ---------------- Base ---------------- */
+body {
+  background: var(--admin-bg);
+  color: var(--admin-text);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.admin-shell { background: var(--admin-bg); }
+
+.admin-main {
+  padding: 22px 28px 48px !important;
+  background:
+    radial-gradient(880px 480px at 100% 0%, rgba(0, 75, 181, 0.07), transparent 62%),
+    radial-gradient(680px 420px at 0% 100%, rgba(254, 169, 25, 0.045), transparent 60%),
+    var(--admin-bg);
+  color: var(--admin-text);
+  transition: background 0.2s ease;
+}
+:root[data-theme="dark"] .admin-main {
+  background:
+    radial-gradient(880px 480px at 100% 0%, rgba(0, 75, 181, 0.14), transparent 62%),
+    radial-gradient(680px 420px at 0% 100%, rgba(254, 169, 25, 0.05), transparent 60%),
+    var(--admin-bg);
+}
+
+@media (max-width: 768px) {
+  .admin-main { padding: 14px 14px 92px !important; }
+}
+
+/* Dashboard/AdminPages already carry page padding; avoid double gutters. */
+body .admin-main .dash-page {
+  max-width: 1360px;
+  padding: 6px 0 30px;
+}
+body .admin-main .ap-page,
+body .admin-main .res-page,
+body .admin-main .fs-page,
+body .admin-main .cbtq-page,
+body .admin-main .attnd-page {
+  max-width: 1360px;
+}
+
+/* ---------------- Branded boot screen ---------------- */
+.admin-boot {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px;
+  background:
+    radial-gradient(900px 520px at 100% -10%, rgba(0, 75, 181, 0.18), transparent 60%),
+    radial-gradient(760px 480px at -10% 110%, rgba(1, 36, 101, 0.14), transparent 60%),
+    var(--admin-bg);
+  color: var(--admin-muted);
+  text-align: center;
+}
+.admin-boot-logo {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  display: grid;
+  place-items: center;
+}
+.admin-boot-logo img {
+  width: 62px;
+  height: 62px;
+  border-radius: 18px;
+  object-fit: cover;
+  background: #fff;
+  padding: 3px;
+  box-shadow: var(--admin-shadow);
+}
+.admin-boot-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  border: 2px solid transparent;
+  border-top-color: var(--admin-primary-2);
+  border-right-color: var(--admin-gold);
+  animation: admin-boot-spin 0.9s linear infinite;
+}
+.admin-boot-text { font-size: 0.92rem; font-weight: 600; letter-spacing: 0.02em; }
+@keyframes admin-boot-spin { to { transform: rotate(360deg); } }
+
+/* ---------------- Navigation rail polish ---------------- */
+body .sidenav-link {
+  position: relative;
+  margin: 3px 12px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  font-weight: 600;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+body .sidenav-link:hover { transform: translateX(1px); }
+body .sidenav-link.active {
+  background: var(--snav-active-bg);
+  color: var(--snav-active-fg);
+  box-shadow: inset 0 0 0 1px rgba(254, 169, 25, 0.18);
+}
+body .sidenav-link.active::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 7px;
+  bottom: 7px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--admin-gold);
+}
+body .sidenav-link.active .sidenav-icon { color: var(--snav-active-icon); }
+body .sidenav-icon { font-size: 19px; }
+body .sidenav-section-title {
+  padding: 18px 0 6px 25px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--snav-muted);
+}
+body .sidenav-toggle {
+  background: var(--snav-btn-bg);
+  color: var(--snav-link);
+}
+body .sidenav-toggle:hover { background: var(--snav-btn-bg-hover); color: #fff; }
+body .sidenav-theme {
+  background: var(--snav-btn-bg);
+  color: var(--snav-link);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+body .sidenav-theme:hover { background: var(--snav-btn-bg-hover); color: #fff; }
+body .sidenav-signout { border: 1px solid transparent; }
+body .sidenav-signout:hover { border-color: rgba(255, 107, 107, 0.3); }
+
+/* ---------------- Bootstrap controls ---------------- */
+body .btn {
+  border-radius: 10px;
+  font-weight: 600;
+  transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+body .btn.btn-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-color: #fff;
+  --bs-btn-disabled-color: #fff;
+  background: linear-gradient(120deg, var(--admin-primary) 0%, var(--admin-primary-2) 100%);
+  border-color: transparent;
+  box-shadow: 0 6px 16px rgba(1, 36, 101, 0.22);
+}
+body .btn.btn-primary:hover,
+body .btn.btn-primary:focus,
+body .btn.btn-primary:active {
+  background: var(--admin-primary-2);
+  border-color: var(--admin-primary-2);
+  box-shadow: 0 8px 20px rgba(0, 75, 181, 0.3);
+  transform: translateY(-1px);
+}
+:root[data-theme="dark"] body .btn.btn-primary {
+  background: linear-gradient(135deg, #1e5aa8 0%, #4a8df0 100%);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  color: #fff;
+}
+body .btn.btn-outline-primary {
+  --bs-btn-color: var(--admin-link);
+  --bs-btn-border-color: var(--admin-link);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--admin-primary-2);
+  --bs-btn-hover-border-color: var(--admin-primary-2);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--admin-primary-2);
+  --bs-btn-active-border-color: var(--admin-primary-2);
+}
+body .btn.btn-link {
+  --bs-btn-color: var(--admin-link);
+  --bs-btn-hover-color: var(--admin-primary-2);
+  --bs-btn-active-color: var(--admin-primary-2);
+}
+body .btn:focus-visible {
+  box-shadow: 0 0 0 4px var(--admin-ring);
+}
+
+body .form-control,
+body .form-select,
+body .input-group-text {
+  border-radius: 10px;
+  border-color: var(--input-border);
+  background-color: var(--input-bg);
+  color: var(--text-primary);
+}
+body .form-control:focus,
+body .form-select:focus {
+  border-color: var(--admin-primary-2);
+  box-shadow: 0 0 0 4px var(--admin-ring);
+  background-color: var(--input-bg);
+  color: var(--text-primary);
+}
+body .form-control::placeholder { color: var(--text-secondary); }
+body .form-label {
+  color: var(--admin-heading);
+  font-weight: 700;
+}
+body .form-check-input:checked {
+  background-color: var(--admin-primary-2);
+  border-color: var(--admin-primary-2);
+}
+
+body .card {
+  border-radius: var(--admin-radius);
+  border-color: var(--card-border);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  box-shadow: var(--admin-shadow);
+}
+body .card-header {
+  border-radius: var(--admin-radius) var(--admin-radius) 0 0 !important;
+  border-bottom-color: var(--card-border);
+  background: var(--admin-soft-2);
+  color: var(--admin-heading);
+  font-weight: 700;
+}
+
+body .modal-content {
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--card-bg);
+  color: var(--text-primary);
+  box-shadow: var(--admin-shadow-lg);
+}
+body .modal-header {
+  background: linear-gradient(120deg, var(--admin-primary) 0%, var(--admin-primary-2) 100%);
+  color: #fff;
+  border-bottom: 0;
+}
+body .modal-header .modal-title,
+body .modal-header h1,
+body .modal-header h2,
+body .modal-header h3,
+body .modal-header h4,
+body .modal-header h5 {
+  color: #fff;
+}
+body .modal-header .btn-close { filter: invert(1) grayscale(1); opacity: 0.9; }
+body .modal-footer {
+  border-top-color: var(--card-border);
+  background: var(--admin-soft-2);
+}
+body .modal-body { color: var(--text-primary); }
+
+body .dropdown-menu {
+  border-radius: 12px;
+  border-color: var(--card-border);
+  background: var(--card-bg);
+  box-shadow: var(--admin-shadow);
+}
+body .dropdown-item { color: var(--text-primary); }
+body .dropdown-item:hover,
+body .dropdown-item:focus {
+  background: var(--admin-soft);
+  color: var(--admin-heading);
+}
+
+body .nav-tabs { border-bottom-color: var(--card-border); }
+body .nav-tabs .nav-link {
+  border-radius: 10px 10px 0 0;
+  color: var(--admin-muted);
+  font-weight: 600;
+}
+body .nav-tabs .nav-link:hover { color: var(--admin-link); }
+body .nav-tabs .nav-link.active {
+  background: var(--card-bg);
+  border-color: var(--card-border) var(--card-border) var(--card-bg);
+  color: var(--admin-heading);
+}
+body .nav-pills .nav-link {
+  border-radius: 999px;
+  color: var(--admin-muted);
+  font-weight: 600;
+}
+body .nav-pills .nav-link.active,
+body .nav-pills .show > .nav-link {
+  background: linear-gradient(120deg, var(--admin-primary), var(--admin-primary-2));
+  color: #fff;
+}
+
+body .pagination .page-link {
+  border-radius: 8px;
+  border-color: var(--card-border);
+  color: var(--admin-link);
+}
+body .pagination .page-item.active .page-link {
+  background: var(--admin-primary-2);
+  border-color: var(--admin-primary-2);
+  color: #fff;
+}
+body .badge.bg-primary,
+body .bg-primary { background-color: var(--admin-primary) !important; }
+body .progress-bar.bg-primary {
+  background-image: linear-gradient(90deg, var(--admin-primary), var(--admin-primary-2));
+}
+
+body .text-primary { color: var(--admin-link) !important; }
+body .text-body { color: var(--text-primary) !important; }
+body .text-muted { color: var(--text-secondary) !important; }
+body .link-primary { color: var(--admin-link) !important; }
+
+/* ---------------- Shared custom component polish ---------------- */
+body .admin-main .ap-card,
+body .admin-main .res-card,
+body .admin-main .fs-card,
+body .admin-main .cbtq-card,
+body .admin-main .cbtq-filters,
+body .admin-main .cbtq-tpl,
+body .admin-main .settings-section,
+body .admin-main .dash-panel,
+body .admin-main .ap-toolbar,
+body .admin-main .ap-stat {
+  border-radius: var(--admin-radius);
+  border-color: var(--card-border);
+  box-shadow: var(--admin-shadow);
+}
+
+body .admin-main .ap-card-head,
+body .admin-main .res-card-head,
+body .admin-main .fs-card-head {
+  background: linear-gradient(120deg, var(--admin-soft), var(--admin-soft-2));
+  color: var(--admin-heading);
+  border-bottom-color: var(--card-border);
+}
+body .admin-main .ap-title,
+body .admin-main .res-title,
+body .admin-main .fs-title,
+body .admin-main .cbtq-title,
+body .admin-main .settings-heading,
+body .admin-main .attnd-title {
+  color: var(--admin-heading);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+body .admin-main .new-payment-header h1,
+body .admin-main .new-student-form h1.text-center {
+  color: var(--admin-heading);
+  font-weight: 800;
+}
+body .admin-main .ap-sub,
+body .admin-main .res-sub,
+body .admin-main .fs-sub,
+body .admin-main .cbtq-sub,
+body .admin-main .attnd-sub {
+  color: var(--admin-muted);
+}
+
+body .admin-main .ap-btn,
+body .admin-main .res-btn,
+body .admin-main .fs-btn,
+body .admin-main .cbtq-btn {
+  border-radius: 10px;
+  font-weight: 700;
+}
+body .admin-main .ap-btn.primary,
+body .admin-main .res-btn.primary {
+  background: linear-gradient(120deg, var(--admin-primary) 0%, var(--admin-primary-2) 100%);
+  box-shadow: 0 6px 16px rgba(1, 36, 101, 0.22);
+}
+body .admin-main .ap-btn.soft,
+body .admin-main .res-btn.soft,
+body .admin-main .cbtq-btn.soft,
+body .admin-main .fs-mini-btn,
+body .admin-main .toggle-password-btn {
+  background: var(--admin-soft);
+  border-color: var(--admin-link);
+  color: var(--admin-link);
+}
+body .admin-main .ap-btn.soft:hover:not(:disabled),
+body .admin-main .res-btn.soft:hover:not(:disabled),
+body .admin-main .fs-mini-btn:hover {
+  background: var(--admin-soft-2);
+  border-color: var(--admin-link);
+  color: var(--admin-heading);
+}
+body .admin-main .ap-pill,
+body .admin-main .res-pill,
+body .admin-main .fs-pill {
+  background: var(--admin-soft);
+  border-color: var(--admin-link);
+  color: var(--admin-heading);
+}
+body .admin-main .ap-pill.blue,
+body .admin-main .res-pill.alt {
+  background: var(--admin-soft-2);
+  color: var(--admin-link);
+}
+body .admin-main .ap-stat .v { color: var(--admin-heading); }
+body .admin-main .ap-stat .v.blue { color: var(--admin-link); }
+body .admin-main .ap-card-body,
+body .admin-main .res-card-body,
+body .admin-main .fs-card-body { color: var(--text-primary); }
+
+body .admin-main .ap-table thead th,
+body .admin-main .res-table thead th,
+body .admin-main .fs-table th {
+  background: linear-gradient(120deg, var(--admin-primary), var(--admin-primary-2));
+  color: #fff;
+  letter-spacing: 0.035em;
+}
+body .admin-main .ap-table tbody tr:hover,
+body .admin-main .res-table tbody tr:hover,
+body .admin-main .fs-table tbody tr:hover td {
+  background: var(--admin-soft-2);
+}
+
+/* Header icon tiles get a subtle gold rim */
+body .admin-main .ap-title-ic,
+body .admin-main .res-title-ic,
+body .admin-main .cbtq-title-ic {
+  box-shadow: 0 6px 16px rgba(1, 36, 101, 0.26), 0 0 0 1px rgba(254, 169, 25, 0.35);
+}
+
+/* Dashboard refinement */
+body .admin-main .dash-hero {
+  border-radius: 22px;
+  border-bottom: 4px solid var(--admin-gold);
+  box-shadow: 0 16px 38px rgba(1, 36, 101, 0.26);
+}
+body .admin-main .dash-hero-btn {
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+}
+body .admin-main .stat-card {
+  border-radius: 16px;
+  border-color: var(--card-border);
+  box-shadow: var(--admin-shadow);
+}
+body .admin-main .stat-card .stat-label {
+  color: var(--admin-heading) !important;
+}
+body .admin-main .stat-card .stat-icon {
+  background: var(--admin-soft) !important;
+  color: var(--admin-link) !important;
+}
+body .admin-main .stat-card:hover {
+  border-color: var(--admin-link);
+}
+body .admin-main .panel-link {
+  color: var(--admin-link);
+}
+body .admin-main .mini-avatar {
+  background: var(--admin-soft);
+  color: var(--admin-link);
+}
+body .admin-main .att-progress-fill {
+  background: linear-gradient(90deg, var(--admin-primary-2), var(--admin-gold));
+}
+
+/* Settings tabs keep the gradient active state but soften the inactive pills */
+body .admin-main .settings-tab.active {
+  background: linear-gradient(120deg, var(--admin-primary), var(--admin-primary-2));
+  color: #fff;
+  border-color: transparent;
+}
+body .admin-main .settings-tab:hover {
+  border-color: var(--admin-link);
+  color: var(--admin-link);
+}
+
+/* ---------------- Dark-mode clarity fixes ---------------- */
+:root[data-theme="dark"] body .admin-main .ap-btn.primary,
+:root[data-theme="dark"] body .admin-main .res-btn.primary,
+:root[data-theme="dark"] body .admin-main .fs-export,
+:root[data-theme="dark"] body .admin-main .fs-save,
+:root[data-theme="dark"] body .admin-main .cbtq-btn.green,
+:root[data-theme="dark"] body .admin-main .elegant-button,
+:root[data-theme="dark"] body .admin-main .settings-tab.active {
+  background: linear-gradient(135deg, #1e5aa8 0%, #4a8df0 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+:root[data-theme="dark"] body .admin-main .ap-pill,
+:root[data-theme="dark"] body .admin-main .ap-btn.soft,
+:root[data-theme="dark"] body .admin-main .ap-stat .v,
+:root[data-theme="dark"] body .admin-main .ap-stat .v.blue,
+:root[data-theme="dark"] body .admin-main .ap-badge.info,
+:root[data-theme="dark"] body .admin-main .sa-chip.on,
+:root[data-theme="dark"] body .admin-main .sa-ac-chip,
+:root[data-theme="dark"] body .admin-main .cbtq-addnew,
+:root[data-theme="dark"] body .admin-main .cbtq-pill svg,
+:root[data-theme="dark"] body .admin-main .cbtq-tpl-label svg,
+:root[data-theme="dark"] body .admin-main .tone-green,
+:root[data-theme="dark"] body .admin-main .panel-link,
+:root[data-theme="dark"] body .admin-main .stat-card .stat-label {
+  color: #9cc7ff !important;
+}
+
+:root[data-theme="dark"] body .admin-main .ap-btn.soft,
+:root[data-theme="dark"] body .admin-main .ap-pill,
+:root[data-theme="dark"] body .admin-main .res-btn.soft,
+:root[data-theme="dark"] body .admin-main .tone-green,
+:root[data-theme="dark"] body .admin-main .sa-chip.on,
+:root[data-theme="dark"] body .admin-main .sa-ac-chip {
+  background: rgba(76, 141, 245, 0.16) !important;
+  border-color: rgba(116, 169, 255, 0.42) !important;
+}
+
+:root[data-theme="dark"] body .admin-main .stat-card .stat-icon {
+  background: rgba(76, 141, 245, 0.16) !important;
+  color: #9cc7ff !important;
+}
+
+:root[data-theme="dark"] body .admin-main .ap-title,
+:root[data-theme="dark"] body .admin-main .res-title,
+:root[data-theme="dark"] body .admin-main .fs-title,
+:root[data-theme="dark"] body .admin-main .cbtq-title,
+:root[data-theme="dark"] body .admin-main .settings-heading,
+:root[data-theme="dark"] body .admin-main .attnd-title,
+:root[data-theme="dark"] body .admin-main .ap-card-head,
+:root[data-theme="dark"] body .admin-main .res-card-head,
+:root[data-theme="dark"] body .admin-main .fs-card-head,
+:root[data-theme="dark"] body .admin-main .new-payment-header h1,
+:root[data-theme="dark"] body .admin-main .new-student-form h1.text-center {
+  color: var(--admin-heading) !important;
+}
+
+:root[data-theme="dark"] body .admin-main .dash-page {
+  color: var(--text-primary);
+}
+
+/* Keep the printable result documents legible even while the app is dark. */
+:root[data-theme="dark"] body .admin-main .result-doc,
+:root[data-theme="dark"] body .admin-main .result-doc h1,
+:root[data-theme="dark"] body .admin-main .result-doc h2,
+:root[data-theme="dark"] body .admin-main .result-doc h3,
+:root[data-theme="dark"] body .admin-main .result-doc h4,
+:root[data-theme="dark"] body .admin-main .result-doc h5,
+:root[data-theme="dark"] body .admin-main .result-doc h6 {
+  color: #111827 !important;
+}
+:root[data-theme="dark"] body .admin-main .result-doc .text-primary {
+  color: #012465 !important;
+}
+
+/* ---------------- Mobile bottom dock ---------------- */
+:root {
+  --bnav-brand: #012465;
+  --bnav-brand-soft: rgba(0, 75, 181, 0.12);
+}
+:root[data-theme="dark"] {
+  --bnav-brand: #9cc7ff;
+  --bnav-brand-soft: rgba(76, 141, 245, 0.18);
+}
+body .bnav {
+  border-top-color: var(--card-border);
+  box-shadow: 0 -10px 30px rgba(1, 36, 101, 0.12);
+}
+body .bnav-item.active {
+  color: var(--bnav-brand);
+  background: var(--bnav-brand-soft);
+}
+body .bnav-item.active::before {
+  background: var(--bnav-brand);
+  width: 26px;
+  height: 3px;
+}
+:root[data-theme="dark"] body .bnav {
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.45);
+}

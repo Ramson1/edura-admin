@@ -108,18 +108,12 @@ const AdminLayout = ({ children }: { children: React.ReactNode }) => {
 
   if (loading) {
     return (
-      <div style={{ 
-        display: 'flex', 
-        justifyContent: 'center', 
-        alignItems: 'center', 
-        height: '100vh',
-        fontSize: '1.2rem',
-        flexDirection: 'column'
-      }}>
-        <div className="spinner-border" role="status" style={{ width: '3rem', height: '3rem', marginBottom: '1rem' }}>
-          <span className="visually-hidden">Loading...</span>
+      <div className="admin-boot">
+        <div className="admin-boot-logo">
+          <img src="/logo.jpg" alt="EDURA logo" />
+          <span className="admin-boot-ring" aria-hidden="true" />
         </div>
-        <div>Verifying credentials...</div>
+        <div className="admin-boot-text">Verifying credentials...</div>
       </div>
     );
   }
@@ -134,9 +128,10 @@ const AdminLayout = ({ children }: { children: React.ReactNode }) => {
     ((user.user_metadata?.email || user.email || "").toLowerCase() === OWNER_EMAIL.toLowerCase());
 
   return (
-    <div style={{ display: "flex", minHeight: "100vh" }}>
+    <div className="admin-shell" style={{ display: "flex", minHeight: "100vh" }}>
       {!isMobile && (
         <aside
+          className="admin-sidebar"
           style={{
             width: collapsed ? SIDEBAR_WIDTH_COLLAPSED : SIDEBAR_WIDTH_EXPANDED,
             // never shrink: guarantees the main content starts beside the
@@ -149,12 +144,12 @@ const AdminLayout = ({ children }: { children: React.ReactNode }) => {
         </aside>
       )}
       <main
+        className="admin-main"
         style={{
           flex: 1,
           // allow shrinking below intrinsic content width so wide children
           // (tables) scroll inside their own containers, never under the nav
           minWidth: 0,
-          padding: 24,
           transition: "margin-left 0.2s",
           minHeight: "100vh",
           marginBottom: isMobile ? 70 : 0, // space for bottom nav

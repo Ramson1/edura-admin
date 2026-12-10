@@ -176,7 +176,7 @@ margin-top: 23vh;
 
 .score-icon {
   font-size: 3em;
-  color: #004bb5;
+  color: var(--admin-link, #004bb5);
   margin-bottom: 10px;
 }
 

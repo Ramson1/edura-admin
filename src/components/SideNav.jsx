@@ -1,6 +1,6 @@
 import "bootstrap/dist/css/bootstrap.min.css";
 import React, { useEffect, useState } from "react";
-import { useRouter } from "next/router";
+import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
 import { supabase } from "../supabaseClient";
 import { DEV_EMAILS, OWNER_EMAIL } from "../utils/authUtils";
@@ -98,6 +98,14 @@ const SideNav = ({ collapsed, setCollapsed }) => {
     console.warn('NextRouter not available in this context');
   }
 
+  // next/navigation pathname is the reliable active-link source in App Router.
+  let pathname = null;
+  try {
+    pathname = usePathname();
+  } catch (error) {
+    console.warn('Pathname not available in this context');
+  }
+
   const signOutUser = async () => {
     await supabase.auth.signOut();
     if (isRouterAvailable) {
@@ -182,8 +190,8 @@ const SideNav = ({ collapsed, setCollapsed }) => {
   
   // Helper for active link styling
   const isActive = (path) => {
-    if (!isRouterAvailable) return false;
-    return router.pathname === path;
+    if (!pathname) return false;
+    return pathname === path || pathname.startsWith(`${path}/`);
   };
 
   const goHome = () => {
