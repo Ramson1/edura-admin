@@ -35,10 +35,13 @@ const fileSafe = (value) =>
   String(value || "card").replace(/[^\w\- ]+/g, "").trim().replace(/\s+/g, "-") || "card";
 
 const nameSize = (value) => {
-  const length = String(value || "").length;
-  if (length > 30) return "2.3mm";
-  if (length > 22) return "2.7mm";
-  return "3.1mm";
+  const length = String(value || "").trim().length;
+  if (length > 52) return "1.8mm";
+  if (length > 44) return "1.95mm";
+  if (length > 36) return "2.1mm";
+  if (length > 28) return "2.3mm";
+  if (length > 20) return "2.55mm";
+  return "2.85mm";
 };
 
 const pinSize = (value) => {
@@ -76,10 +79,10 @@ const styles = {
   },
   main: {
     width: "60mm",
-    padding: "2.4mm 3.2mm 1.8mm",
+    padding: "2.6mm 3.3mm 2.2mm",
     display: "flex",
     flexDirection: "column",
-    gap: "1.25mm",
+    gap: "1.8mm",
     position: "relative",
     background: "linear-gradient(180deg, #ffffff 0%, #f8fbff 100%)",
   },
@@ -171,8 +174,8 @@ const styles = {
   },
   studentRow: {
     display: "grid",
-    gridTemplateColumns: "1.65fr 1fr",
-    gap: "1.7mm",
+    gridTemplateColumns: "2fr 1fr",
+    gap: "1.6mm",
     position: "relative",
     zIndex: 1,
   },
@@ -195,16 +198,20 @@ const styles = {
   infoValue: {
     marginTop: "0.35mm",
     fontSize: "2.6mm",
-    lineHeight: 1.12,
+    lineHeight: 1.08,
     fontWeight: 800,
     color: "#012465",
     overflowWrap: "break-word",
     wordBreak: "break-word",
     whiteSpace: "normal",
+    display: "-webkit-box",
+    WebkitLineClamp: 2,
+    WebkitBoxOrient: "vertical",
+    overflow: "hidden",
   },
   pinPanel: {
-    height: "13.4mm",
-    flex: "0 0 13.4mm",
+    height: "13.8mm",
+    flex: "0 0 13.8mm",
     display: "flex",
     alignItems: "center",
     gap: "2.4mm",
@@ -406,7 +413,7 @@ const styles = {
   photoContent: {
     position: "absolute",
     inset: 0,
-    padding: "2.4mm 2mm 2.2mm",
+    padding: "2.4mm 1.8mm 2mm",
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
@@ -436,56 +443,120 @@ const styles = {
     color: "#dbeafe",
     textTransform: "uppercase",
   },
-  contact: {
-    marginTop: "auto",
+  accessBox: {
+    marginTop: "4mm",
     width: "100%",
-    padding: "1.2mm 1.1mm",
-    borderRadius: "1.5mm",
-    background: "rgba(1, 24, 58, 0.52)",
+    padding: "1.5mm 1.25mm 1.5mm",
+    borderRadius: "1.6mm",
+    background: "rgba(1, 24, 58, 0.5)",
     border: "0.18mm solid rgba(255, 255, 255, 0.16)",
-    fontSize: "1.3mm",
-    lineHeight: 1.32,
-    color: "#e4edf9",
-    overflow: "hidden",
-    display: "-webkit-box",
-    WebkitLineClamp: 6,
-    WebkitBoxOrient: "vertical",
-    wordBreak: "break-word",
+    textAlign: "left",
   },
-  contactLabel: {
-    marginBottom: "0.4mm",
-    fontSize: "1mm",
-    lineHeight: 1.1,
-    fontWeight: 800,
-    letterSpacing: "0.18mm",
+  accessTitle: {
+    marginBottom: "1.1mm",
+    fontSize: "1.05mm",
+    lineHeight: 1,
+    fontWeight: 900,
+    letterSpacing: "0.2mm",
     color: "#ffd47a",
     textTransform: "uppercase",
   },
-  contactLine: {
-    marginTop: "0.5mm",
+  accessSteps: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "1.5mm",
+  },
+  accessStep: {
+    display: "flex",
+    alignItems: "flex-start",
+    gap: "1mm",
+  },
+  accessNum: {
+    width: "3.1mm",
+    height: "3.1mm",
+    flex: "0 0 3.1mm",
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: "50%",
+    background: "#fea919",
+    color: "#012465",
+    fontSize: "1.25mm",
+    fontWeight: 900,
+  },
+  accessText: {
+    minWidth: 0,
+    fontSize: "1.02mm",
+    lineHeight: 1.25,
+    fontWeight: 600,
+    color: "#e4edf9",
+    overflowWrap: "break-word",
+  },
+  accessUrl: {
+    display: "inline-block",
+    fontSize: "0.92mm",
+    lineHeight: 1.2,
+    fontWeight: 700,
+    color: "#ffd47a",
+    wordBreak: "break-all",
+  },
+  accessBadge: {
+    marginTop: "auto",
+    padding: "0.55mm 1.4mm",
+    borderRadius: "999px",
+    border: "0.18mm solid rgba(254, 169, 25, 0.65)",
+    color: "#ffd47a",
+    fontSize: "0.9mm",
+    lineHeight: 1,
+    fontWeight: 800,
+    letterSpacing: "0.18mm",
+    textTransform: "uppercase",
   },
   footer: {
-    height: "3.9mm",
-    flex: "0 0 3.9mm",
+    height: "4.8mm",
+    flex: "0 0 4.8mm",
     display: "flex",
     alignItems: "center",
     justifyContent: "space-between",
     gap: "2mm",
-    padding: "0 3mm",
+    padding: "0 2.6mm",
     background: "linear-gradient(90deg, #012465 0%, #004bb5 100%)",
     borderTop: "0.25mm solid #fea919",
     color: "#dbeafe",
-    fontSize: "1.2mm",
+    fontSize: "1.02mm",
     lineHeight: 1,
-    letterSpacing: "0.06mm",
+    letterSpacing: "0.02mm",
+  },
+  footerContact: {
+    display: "flex",
+    alignItems: "center",
+    gap: "1.1mm",
+    minWidth: 0,
+    flex: "1 1 auto",
+    whiteSpace: "nowrap",
+    overflow: "hidden",
+  },
+  footerAddress: {
+    display: "inline-block",
+    maxWidth: "31mm",
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+    whiteSpace: "nowrap",
+  },
+  footerSep: {
+    flex: "0 0 auto",
+    color: "#ffd47a",
+    fontWeight: 900,
   },
   footerBrand: {
     display: "inline-flex",
     alignItems: "center",
-    gap: "0.8mm",
+    gap: "0.7mm",
+    flex: "0 0 auto",
     fontWeight: 700,
     color: "#ffffff",
     whiteSpace: "nowrap",
+    fontSize: "0.95mm",
   },
   footerDot: {
     width: "1.1mm",
@@ -495,11 +566,6 @@ const styles = {
     background: "#fea919",
     display: "inline-block",
   },
-  footerEmail: {
-    fontWeight: 600,
-    color: "#dbeafe",
-    whiteSpace: "nowrap",
-  },
 };
 
 function ScratchCard({ student, schoolSettings, innerRef }) {
@@ -507,7 +573,9 @@ function ScratchCard({ student, schoolSettings, innerRef }) {
   const name = student?.name || "Unnamed Student";
   const studentClass = student?.class || "—";
   const contact = schoolSettings?.contact || {};
-  const session = schoolSettings?.session || "";
+  const address = contact.address || "EDURA Learning Campus, Abuja, Nigeria.";
+  const phone = contact.phone || "+2349024787192";
+  const email = contact.email || "info@edura.online";
 
   return (
     <div style={styles.card} ref={innerRef}>
@@ -523,12 +591,6 @@ function ScratchCard({ student, schoolSettings, innerRef }) {
               <div style={styles.schoolTagline}>A smarter education era</div>
               <div style={styles.titleRow}>
                 <span style={styles.cardTitle}>Result Scratch Card</span>
-                {session && (
-                  <span style={styles.sessionBadge}>
-                    <span style={styles.sessionDot} />
-                    {session}
-                  </span>
-                )}
               </div>
             </div>
           </div>
@@ -542,7 +604,10 @@ function ScratchCard({ student, schoolSettings, innerRef }) {
             </div>
             <div style={styles.infoBlock}>
               <div style={styles.infoLabel}>Class</div>
-              <div style={styles.infoValue} title={studentClass}>
+              <div
+                style={{ ...styles.infoValue, fontSize: studentClass.length > 12 ? "2.1mm" : "2.35mm" }}
+                title={studentClass}
+              >
                 {studentClass}
               </div>
             </div>
@@ -562,7 +627,7 @@ function ScratchCard({ student, schoolSettings, innerRef }) {
                   ...styles.pinValue,
                   fontSize: pin ? pinSize(pin) : "3.9mm",
                   color: pin ? "#ffffff" : "#fecaca",
-                  letterSpacing: pin ? "0.55mm" : "0.18mm",
+                  letterSpacing: pin ? "0.45mm" : "0.18mm",
                 }}
               >
                 {pin || "NOT ASSIGNED"}
@@ -570,30 +635,9 @@ function ScratchCard({ student, schoolSettings, innerRef }) {
             </div>
           </div>
 
-          <div style={styles.howTo}>
-            <div style={styles.howToHead}>
-              <span style={styles.sectionLabel}>How to use</span>
-              <span style={styles.howToHint}>3 quick steps</span>
-            </div>
-            <div style={styles.steps}>
-              <div style={{ ...styles.step, flex: "1 1 46%" }}>
-                <span style={styles.stepNumber}>1</span>
-                <span style={styles.stepUrl}>{STUDENT_PORTAL_URL}</span>
-              </div>
-              <div style={styles.step}>
-                <span style={styles.stepNumber}>2</span>
-                <span style={styles.stepText}>Select Result</span>
-              </div>
-              <div style={styles.step}>
-                <span style={styles.stepNumber}>3</span>
-                <span style={styles.stepText}>Enter PIN</span>
-              </div>
-            </div>
-          </div>
-
           <div style={styles.note}>
             <span style={styles.noteDot} />
-            <span>This card is for the named student only. Do not share your PIN.</span>
+            <span>Keep this card safe. It is for the named student only — never share your PIN.</span>
           </div>
         </div>
 
@@ -604,23 +648,45 @@ function ScratchCard({ student, schoolSettings, innerRef }) {
           <div style={styles.photoContent}>
             <div style={styles.photoBrand}>EDURA</div>
             <div style={styles.photoBrandLine} />
-            <div style={styles.photoBrandSub}>Result Portal</div>
-            <div style={styles.contact}>
-              <div style={styles.contactLabel}>Need help?</div>
-              {contact.address && <div>{contact.address}</div>}
-              {contact.phone && <div style={styles.contactLine}>Tel: {contact.phone}</div>}
-              {contact.email && <div style={styles.contactLine}>{contact.email}</div>}
+            <div style={styles.photoBrandSub}>A smarter education era</div>
+
+            <div style={styles.accessBox}>
+              <div style={styles.accessTitle}>How to access</div>
+              <div style={styles.accessSteps}>
+                <div style={styles.accessStep}>
+                  <span style={styles.accessNum}>1</span>
+                  <span style={styles.accessText}>
+                    Visit <span style={styles.accessUrl}>student.edura.online</span>
+                  </span>
+                </div>
+                <div style={styles.accessStep}>
+                  <span style={styles.accessNum}>2</span>
+                  <span style={styles.accessText}>Select <strong>Result</strong></span>
+                </div>
+                <div style={styles.accessStep}>
+                  <span style={styles.accessNum}>3</span>
+                  <span style={styles.accessText}>Enter your <strong>PIN</strong></span>
+                </div>
+              </div>
             </div>
+
+            <div style={styles.accessBadge}>Result Portal</div>
           </div>
         </div>
       </div>
 
       <div style={styles.footer}>
+        <div style={styles.footerContact}>
+          <span style={styles.footerAddress} title={address}>{address}</span>
+          <span style={styles.footerSep}>•</span>
+          <span>Tel: {phone}</span>
+          <span style={styles.footerSep}>•</span>
+          <span>{email}</span>
+        </div>
         <span style={styles.footerBrand}>
           <span style={styles.footerDot} />
           Powered by EDURA
         </span>
-        <span style={styles.footerEmail}>{DEV_SUPPORT_EMAIL}</span>
       </div>
     </div>
   );
