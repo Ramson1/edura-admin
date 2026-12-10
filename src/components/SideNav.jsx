@@ -372,6 +372,7 @@ const SideNav = ({ collapsed, setCollapsed }) => {
 
               <SectionTitle title="Students & Payments" collapsed={collapsed} />
               <NavItem href="/payments" icon={RiMoneyDollarCircleLine} label="New Payment" active={isActive("/payments")} collapsed={collapsed} />
+              <NavItem href="/payment_requests" icon={RiBankLine} label="Payment Requests" active={isActive("/payment_requests")} collapsed={collapsed} />
               <NavItem href="/student" icon={RiUserAddLine} label="New Student" active={isActive("/student")} collapsed={collapsed} />
               <NavItem href="/termly_fees" icon={RiWallet3Line} label="Set Termly Fees" active={isActive("/termly_fees")} collapsed={collapsed} />
               <NavItem href="/receipt" icon={RiBillLine} label="Upload/View Receipts" active={isActive("/receipt")} collapsed={collapsed} />

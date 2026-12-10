@@ -82,6 +82,7 @@ const NewPayment = () => {
     const [selectedPayments, setSelectedPayments] = useState([]);
     const [paymentAmounts, setPaymentAmounts] = useState({});
     const [currentTerm, setCurrentTerm] = useState('');
+    const [currentSession, setCurrentSession] = useState('');
     const [name, setName] = useState('');
     const [newclass, setNewClass] = useState('');
     const [newSex, setNewSex] = useState('');
@@ -132,6 +133,17 @@ const NewPayment = () => {
                 if (isTeacher) {
                     router.push('/home');
                     return;
+                }
+
+                try {
+                    const { data: settingsRows } = await supabase
+                        .from('edura_settings')
+                        .select('session')
+                        .order('id', { ascending: true })
+                        .limit(1);
+                    setCurrentSession(settingsRows?.[0]?.session || '');
+                } catch (settingsError) {
+                    console.warn('Could not load current session:', settingsError?.message || settingsError);
                 }
                 
                 // Fetch students data
@@ -290,6 +302,7 @@ Date: ${paymentData.date}`;
                             date: newDate,
                             invoiceno: paymentData.invoiceno || existing.invoiceno,
                             paymentdescription: newPaymentDescription || existing.paymentdescription,
+                            session: currentSession || existing.session,
                             receiptimage: receiptImageUrl || existing.receiptimage,
                             ...(hasStudentId(paymentData.studentid) ? { studentid: paymentData.studentid } : {}),
                         })
@@ -682,6 +695,7 @@ Date: ${paymentData.date}`;
             date: newDate,
             amountpaid: amountNumber(paymentAmounts[payment]),
             paymentdescription: newPaymentDescription,
+            session: currentSession,
             user_id: user.id,
         })));
     };
@@ -742,6 +756,7 @@ Date: ${paymentData.date}`;
                     date: newDate,
                     amountpaid: row.amount,
                     paymentdescription: newPaymentDescription,
+                    session: currentSession,
                     user_id: user.id,
                 });
             }

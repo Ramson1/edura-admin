@@ -144,6 +144,7 @@ export const Home = () => {
   const [attendance, setAttendance] = useState({ studentsToday: 0, staffToday: 0, studentsTerm: 0, staffTerm: 0 });
   const [recents, setRecents] = useState({ attendance: [], students: [], cbtResults: [], cbtQuestions: [] });
   const [enquiryStats, setEnquiryStats] = useState({ newCount: 0, overdue: 0, recent: [] });
+  const [paymentRequests, setPaymentRequests] = useState({ pending: 0, amount: 0, recent: [] });
   // Recent teaching activity for the dashboard: lesson plans, notes, assignments.
   const [academic, setAcademic] = useState({ lessonPlans: [], notes: [], assignments: [] });
 
@@ -516,6 +517,65 @@ export const Home = () => {
                         </div>
                       </div>
                       <span className="mini-right">{q.created_at ? fmtDay(q.created_at) : ""}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </Panel>
+      )}
+
+      {!isTeacher && paymentRequests.pending > 0 && (
+        <Panel
+          className="mb-4"
+          title="Manual payment requests"
+          subtitle="Awaiting confirmation"
+          icon={<RiWallet3Line size={18} />}
+          tone="#9a6700"
+          chipBg="#fff4dd"
+          action={
+            <Link href="/payment_requests" className="panel-link">
+              Confirm payments <RiArrowRightLine />
+            </Link>
+          }
+        >
+          <div className="enquiry-dashboard">
+            <div className="enquiry-stats">
+              <div className="enquiry-stat">
+                <span className="enquiry-stat-ic"><RiWallet3Line /></span>
+                <div>
+                  <span className="enquiry-stat-k">Pending requests</span>
+                  <strong>{paymentRequests.pending}</strong>
+                  <span className="enquiry-stat-sub">bank transfers to confirm</span>
+                </div>
+              </div>
+              <div className="enquiry-stat">
+                <span className="enquiry-stat-ic"><RiMoneyDollarCircleLine /></span>
+                <div>
+                  <span className="enquiry-stat-k">Total value</span>
+                  <strong>₦{Number(paymentRequests.amount || 0).toLocaleString()}</strong>
+                  <span className="enquiry-stat-sub">not yet registered</span>
+                </div>
+              </div>
+            </div>
+            <div className="enquiry-recent">
+              <div className="enquiry-recent-head">
+                <span className="mini-list-title"><RiHistoryLine /> Latest requests</span>
+                <span className="enquiry-recent-count">{paymentRequests.recent.length} recent</span>
+              </div>
+              {paymentRequests.recent.length === 0 ? (
+                <EmptyNote>No pending transfer requests.</EmptyNote>
+              ) : (
+                <div className="enquiry-list">
+                  {paymentRequests.recent.map((row) => (
+                    <div className="enquiry-row" key={row.id}>
+                      <span className="mini-avatar">{initials(row.student_name)}</span>
+                      <div className="mini-text">
+                        <div className="mini-name">{row.student_name}</div>
+                        <div className="mini-sub">{row.class || "—"} · {row.reference || row.description || "Transfer"}</div>
+                      </div>
+                      <span className="mini-right">₦{Number(row.amount || 0).toLocaleString()}</span>
                     </div>
                   ))}
                 </div>

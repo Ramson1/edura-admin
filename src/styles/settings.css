@@ -865,3 +865,8 @@ html[data-theme="dark"] .settings-avatar {
 html[data-theme="dark"] .profile-divider {
   background: #2a2f3a;
 }
+
+/* Parent payments visibility uses a green ON state (not the red result-lock state). */
+.lock-toggle.pay-toggle .lock-toggle-input:checked ~ .lock-toggle-track { background: #14805e; }
+.lock-toggle.pay-toggle .lock-toggle-input:checked ~ .lock-toggle-track .lock-toggle-thumb { color: #14805e; }
+.lock-toggle.pay-toggle .lock-toggle-state.on { color: #14805e; }

@@ -49,6 +49,7 @@ const MAIN_NAV = [
   { path: "/enquiries", icon: RiCustomerService2Line, label: "Enquiries" },
   { path: "/messages", icon: RiMessage2Line, label: "Messages" },
   { path: "/payments", icon: RiMoneyDollarCircleLine, label: "New Payment" },
+  { path: "/payment_requests", icon: RiBankLine, label: "Payment Requests" },
   { path: "/student", icon: RiUserAddLine, label: "New Student" },
   { path: "/termly_fees", icon: RiWallet3Line, label: "Termly Fees" },
   { path: "/receipt", icon: RiBillLine, label: "Receipts" },

@@ -95,8 +95,6 @@ NEXT_PUBLIC_SUPABASE_URL=https://btnatydmfunhwgoeguus.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ0bmF0eWRtZnVuaHdnb2VndXVzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzY0NDE4NDQsImV4cCI6MjA1MjAxNzg0NH0.1A5SkIt0Ztr289V5SKw0_R86-6uw7z9XBIVOZwsmIEU
 GMAIL_USER=onyevid@gmail.com
 GMAIL_APP_PASSWORD=kraxhveycapmptvv
-PAYSTACK_PUBLIC_KEY=your-paystack-key
-FLUTTERWAVE_PUBLIC_KEY=your-flutterwave-key
 ```
 
 ⚠️ **IMPORTANT**: 

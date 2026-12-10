@@ -16,6 +16,7 @@ const TABLES = [
   "edura_result",
   "edura_result_history",
   "edura_paymentsinfo",
+  "edura_payment_requests",
   "edura_settings",
   "edura_classfees",
   "edura_class_specific_fees",

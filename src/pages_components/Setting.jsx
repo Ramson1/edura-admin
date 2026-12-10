@@ -72,6 +72,12 @@ const [newDetailContent, setNewDetailContent] = useState('');
   const isRouterAvailable = Boolean(router?.push);
   const [devAuth, setDevAuth] = useState([]);
   const [lockResult, setLockResult] = useState(false); // Default to false
+  const [settingsId, setSettingsId] = useState(null);
+  const [parentPaymentsEnabled, setParentPaymentsEnabled] = useState(false);
+  const [paymentBankName, setPaymentBankName] = useState('');
+  const [paymentAccountName, setPaymentAccountName] = useState('');
+  const [paymentAccountNumber, setPaymentAccountNumber] = useState('');
+  const [paymentInstructions, setPaymentInstructions] = useState('');
 
   // Developer check: DEV_EMAILS list or edura_devauth table (same logic as FullStudent).
   // The auth email is the fallback when user_metadata is empty.
@@ -106,12 +112,15 @@ const [newDetailContent, setNewDetailContent] = useState('');
 
     const fetchData = async () => {
       try {
-        const { data: settings } = await supabase
+        const { data: settingsRows } = await supabase
         .from('edura_settings')
         .select('*')
-        .single();
+        .order('id', { ascending: true })
+        .limit(1);
 
+      const settings = settingsRows?.[0];
       if (settings) {
+        setSettingsId(settings.id);
         setSession(settings.session || '');
         setTerm(settings.term || '');
         setNextTermBegins(settings.nextTermBegins || '');
@@ -132,6 +141,11 @@ const [newDetailContent, setNewDetailContent] = useState('');
         setAdminEmail(settings.adminEmail || ''); // Set admin email
         setCbtPassword(settings.cbtPassword || '');
         setLockResult(settings.lockResult || false); // Fetch lockResult value
+        setParentPaymentsEnabled(!!settings.parent_payments_enabled);
+        setPaymentBankName(settings.payment_bank_name || '');
+        setPaymentAccountName(settings.payment_account_name || '');
+        setPaymentAccountNumber(settings.payment_account_number || '');
+        setPaymentInstructions(settings.payment_instructions || '');
       }
       
       // Fetch class-specific fees
@@ -262,22 +276,28 @@ const processImages = async (contentArray) => {
         contactContent,
         adminEmail,
         cbtPassword,
+        parent_payments_enabled: parentPaymentsEnabled,
+        payment_bank_name: paymentBankName,
+        payment_account_name: paymentAccountName,
+        payment_account_number: paymentAccountNumber,
+        payment_instructions: paymentInstructions,
         use_class_specific_fees: true, // Enable class-specific fees
         user_id: user.id,
       };
     // Check if settings for the user already exist
-    const { data: existingSettingsData, error: fetchError } = await supabase.from('edura_settings').select('*').eq('user_id', user.id);
+    const { data: existingSettingsData, error: fetchError } = await supabase.from('edura_settings').select('id').order('id', { ascending: true }).limit(1);
     
     if (fetchError) {
       console.error('Error fetching existing settings:', fetchError);
       throw fetchError;
     }
     
-    // Use the first row if data exists, otherwise null
+    // Use the canonical settings row (the same row the public site and portals read).
     const existingSettings = existingSettingsData && existingSettingsData.length > 0 ? existingSettingsData[0] : null;
+    const canonicalId = settingsId || existingSettings?.id || null;
     
-    const query = existingSettings
-      ? supabase.from('edura_settings').update(settingsData).eq('user_id', user.id) // Update existing settings
+    const query = canonicalId
+      ? supabase.from('edura_settings').update(settingsData).eq('id', canonicalId) // Update existing settings
       : supabase.from('edura_settings').insert([settingsData]); // Insert new settings if none exist
 
           const { error: saveError } = await query;
@@ -285,6 +305,7 @@ const processImages = async (contentArray) => {
         console.error('Error saving settings:', saveError);
         throw saveError;
       }
+      if (!settingsId && canonicalId) setSettingsId(canonicalId);
       
       // Update existing classes and insert new ones atomically. A separate
       // lookup followed by insert can race with the unique class_name index.
@@ -690,6 +711,7 @@ const handleRemoveDetail = (index) => {
                       checked={lockResult}
                       onChange={async () => {
                         try {
+                          if (!settingsId) throw new Error('Settings row not loaded yet. Refresh and try again.');
                           const newLockResult = !lockResult; // Toggle the value
                           setLockResult(newLockResult); // Update state
 
@@ -697,7 +719,7 @@ const handleRemoveDetail = (index) => {
                           const { error } = await supabase
                             .from('edura_settings')
                             .update({ lockResult: newLockResult })
-                            .eq('user_id', user.id);
+                            .eq('id', settingsId);
 
                           if (error) throw error;
 
@@ -735,7 +757,93 @@ const handleRemoveDetail = (index) => {
               {/* Class-Specific Fees Section */}
               {activeTab === 'fees' && (
               <div className="settings-section">
-                <h2 className="settings-subheading">Class-Specific Next Term Fees</h2>
+                <h2 className="settings-subheading">Parent Payments</h2>
+                <p>Control the Payments page in the student portal and the bank details parents see for manual transfers.</p>
+
+                <div className="lock-result-group" style={{ marginBottom: 18 }}>
+                  <div className="lock-result-text">
+                    <span className="lock-result-title">Show payments page to parents</span>
+                    <span className="lock-result-desc">When enabled, parents see the Fees &amp; Payments screen in the student dashboard.</span>
+                  </div>
+                  <label className="lock-toggle pay-toggle" htmlFor="parentPaymentsSwitch" title={parentPaymentsEnabled ? 'Payments page is visible to parents' : 'Payments page is hidden from parents'}>
+                    <input
+                      type="checkbox"
+                      id="parentPaymentsSwitch"
+                      className="lock-toggle-input"
+                      checked={parentPaymentsEnabled}
+                      onChange={async () => {
+                        const next = !parentPaymentsEnabled;
+                        setParentPaymentsEnabled(next);
+                        if (!settingsId) {
+                          setParentPaymentsEnabled(!next);
+                          toast.error('Settings row is still loading. Try again.');
+                          return;
+                        }
+                        try {
+                          const { error } = await supabase
+                            .from('edura_settings')
+                            .update({ parent_payments_enabled: next })
+                            .eq('id', settingsId);
+                          if (error) throw error;
+                          toast.success(next ? 'Payments page is now visible to parents.' : 'Payments page hidden from parents.');
+                        } catch (error) {
+                          setParentPaymentsEnabled(!next);
+                          toast.error(error.message || 'Could not update parent payment visibility.');
+                        }
+                      }}
+                    />
+                    <span className="lock-toggle-track" aria-hidden="true">
+                      <span className="lock-toggle-thumb">{parentPaymentsEnabled ? <RiLockUnlockLine /> : <RiLockLine />}</span>
+                    </span>
+                    <span className={`lock-toggle-state ${parentPaymentsEnabled ? 'on' : 'off'}`}>
+                      {parentPaymentsEnabled ? 'Visible' : 'Hidden'}
+                    </span>
+                  </label>
+                </div>
+
+                <div className="settings-input-group">
+                  <label>Bank Name:</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Zenith Bank"
+                    value={paymentBankName}
+                    onChange={(e) => setPaymentBankName(e.target.value)}
+                    className="settings-input"
+                  />
+                </div>
+                <div className="settings-input-group">
+                  <label>Account Name:</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. EDURA International School"
+                    value={paymentAccountName}
+                    onChange={(e) => setPaymentAccountName(e.target.value)}
+                    className="settings-input"
+                  />
+                </div>
+                <div className="settings-input-group">
+                  <label>Account Number:</label>
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    placeholder="School bank account number"
+                    value={paymentAccountNumber}
+                    onChange={(e) => setPaymentAccountNumber(e.target.value)}
+                    className="settings-input"
+                  />
+                </div>
+                <div className="settings-input-group">
+                  <label>Transfer Instructions:</label>
+                  <textarea
+                    rows={3}
+                    placeholder="e.g. Use your child's full name as the transfer narration, then upload the receipt below."
+                    value={paymentInstructions}
+                    onChange={(e) => setPaymentInstructions(e.target.value)}
+                    className="settings-input"
+                  />
+                </div>
+
+                <h2 className="settings-subheading" style={{ marginTop: 28 }}>Class-Specific Next Term Fees</h2>
                 <p>Set different fees for each class level (Creche to Year 6 only):</p>
                 <div className="class-fees-container">
                   {classFees && classFees.length > 0 ? (
