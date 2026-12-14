@@ -1430,3 +1430,223 @@ html[data-theme="dark"] .sa-ac-adder { background: #1b1f2a; border-color: #3a415
 html[data-theme="dark"] .sa-ac-chips { background: #1b1f2a; border-color: #3a4150; }
 html[data-theme="dark"] .sa-ac-chip { background: rgba(0, 75, 181, 0.22); border-color: #004bb5; color: #86efac; }
 html[data-theme="dark"] .sa-ac-chip.form { background: rgba(224, 168, 0, 0.18); border-color: #e0a800; color: #fbbf24; }
+
+/* ============================================================
+   Admin Accounts (developer-only admin management)
+   ============================================================ */
+
+.aa-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 13px 15px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(0, 75, 181, 0.18);
+  border-radius: 12px;
+  background: rgba(0, 75, 181, 0.07);
+  color: var(--text-secondary, #4b5563);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.aa-note > svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  font-size: 1rem;
+  color: var(--admin-link-strong, #0152a8);
+}
+
+.aa-note strong {
+  color: var(--text-primary, #1f2937);
+}
+
+.aa-admin-cell {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 210px;
+}
+
+.aa-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  border-radius: 10px;
+  background: linear-gradient(120deg, #012465, #004bb5);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  box-shadow: 0 4px 10px rgba(1, 36, 101, 0.2);
+}
+
+.aa-name {
+  font-weight: 700;
+  color: var(--text-primary, #1f2937);
+  line-height: 1.3;
+}
+
+.aa-sub {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+  color: var(--text-secondary, #6b7280);
+  font-size: 0.78rem;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.aa-sub svg {
+  flex: 0 0 auto;
+  font-size: 0.8rem;
+}
+
+.aa-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: var(--text-secondary, #6b7280);
+  white-space: nowrap;
+}
+
+.aa-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.aa-modal-lead {
+  margin: 0 0 14px;
+  color: var(--text-secondary, #4b5563);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.aa-password {
+  position: relative;
+}
+
+.aa-password .ap-input {
+  padding-right: 44px;
+}
+
+.aa-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary, #6b7280);
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+
+.aa-password-toggle:hover {
+  background: rgba(0, 75, 181, 0.1);
+  color: var(--admin-link-strong, #0152a8);
+}
+
+.aa-form-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: rgba(217, 83, 79, 0.1);
+  border: 1px solid rgba(217, 83, 79, 0.22);
+  color: #a13834;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.aa-form-error svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+.aa-danger-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(217, 83, 79, 0.08);
+  border: 1px solid rgba(217, 83, 79, 0.2);
+  color: #8f2f2a;
+  font-size: 0.83rem;
+  line-height: 1.55;
+}
+
+.aa-danger-note svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+html[data-theme="dark"] .aa-note {
+  background: rgba(0, 75, 181, 0.16);
+  border-color: rgba(45, 137, 239, 0.28);
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] .aa-note strong,
+html[data-theme="dark"] .aa-name {
+  color: #e5e7eb;
+}
+
+html[data-theme="dark"] .aa-sub,
+html[data-theme="dark"] .aa-date,
+html[data-theme="dark"] .aa-modal-lead {
+  color: #9aa4b2;
+}
+
+html[data-theme="dark"] .aa-password-toggle:hover {
+  background: rgba(45, 137, 239, 0.18);
+  color: #93c5fd;
+}
+
+html[data-theme="dark"] .aa-form-error {
+  background: rgba(217, 83, 79, 0.18);
+  color: #f1a9a6;
+}
+
+html[data-theme="dark"] .aa-danger-note {
+  background: rgba(217, 83, 79, 0.16);
+  border-color: rgba(217, 83, 79, 0.28);
+  color: #f1a9a6;
+}
+
+/* Keep the administrator + actions visible on narrower screens; the date and
+   status columns are supporting detail and would force a sideways scroll. */
+@media (max-width: 900px) {
+  .aa-col-created,
+  .aa-col-last {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .aa-col-status {
+    display: none;
+  }
+
+  .aa-admin-cell {
+    min-width: 170px;
+  }
+
+  .aa-row-actions .ap-btn {
+    padding: 6px 9px;
+  }
+}
