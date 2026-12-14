@@ -174,7 +174,7 @@ const SideNav = ({ collapsed, setCollapsed }) => {
   }, []);
 
   // Single normalised identity for every role check (metadata email or auth email).
-  const userEmail = String(user?.user_metadata?.email || user?.email || "").trim().toLowerCase();
+  const userEmail = String(user?.email || user?.user_metadata?.email || "").trim().toLowerCase();
   const sameEmail = (value) => String(value || "").trim().toLowerCase() === userEmail;
   const isAdminUser = !!userEmail && !!(userauth && userauth.some && userauth.some((auth) => sameEmail(auth.email)));
   const isDevUser = !!userEmail && (

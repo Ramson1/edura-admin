@@ -264,7 +264,7 @@ export async function POST(request: Request) {
       email,
       password,
       email_confirm: true,
-      user_metadata: { full_name: name, role: 'admin' },
+      user_metadata: { email, full_name: name, role: 'admin' },
     });
 
     if (created.error || !created.data?.user) {
@@ -412,6 +412,7 @@ export async function PATCH(request: Request) {
 
     const metadata: Record<string, any> = {
       ...(authUser.user_metadata || {}),
+      email,
       full_name: name,
       role: 'admin',
     };

@@ -45,21 +45,45 @@ export default function Login() {
     const { data: authListener } = supabase.auth.onAuthStateChange(async (event, session) => {
       if (event === "SIGNED_IN" && session?.user) {
         try {
-          const mail = session.user.user_metadata?.email || session.user.email;
-          const roles = await fetchAuthRoles(supabase);
-          const disabled = (roles.disabledEmails || []).map((e) => (e || "").toLowerCase());
-          const isSuspended = mail && disabled.includes((mail || "").toLowerCase());
+          // The auth email is authoritative. user_metadata.email can be stale
+          // after an admin changes their login email.
+          const mail = String(session.user.email || session.user.user_metadata?.email || "")
+            .trim()
+            .toLowerCase();
+          const evaluate = (roles) => {
+            const disabled = (roles.disabledEmails || []).map((value) => String(value || "").toLowerCase());
+            const suspended = !!mail && disabled.includes(mail);
+            const allowedAdmin = !suspended && (
+              isAdmin(mail, roles.adminEmails, disabled) ||
+              isDev(mail, roles.devEmails, disabled)
+            );
+            const allowedSecretary = !suspended && !allowedAdmin && isSecretary(
+              mail,
+              roles.secretaryEmails || [],
+              disabled,
+            );
+            return { disabled, suspended, allowedAdmin, allowedSecretary };
+          };
+
+          let roles = await fetchAuthRoles(supabase);
+          let access = evaluate(roles);
+          // A newly-created admin may race a role-table read in a browser that
+          // signs in immediately. Give it one short retry before rejecting.
+          if (!access.allowedAdmin && !access.allowedSecretary) {
+            await new Promise((resolve) => setTimeout(resolve, 700));
+            roles = await fetchAuthRoles(supabase);
+            access = evaluate(roles);
+          }
+
           // A suspended account has every role revoked — block before routing.
-          if (isSuspended) {
+          if (access.suspended) {
             await supabase.auth.signOut();
             toast.error("Your account access has been disabled. Please contact the system administrator.");
             return;
           }
-          const allowedAdmin = isAdmin(mail, roles.adminEmails, disabled) || isDev(mail, roles.devEmails, disabled);
-          const allowedSecretary = !allowedAdmin && isSecretary(mail, roles.secretaryEmails || [], disabled);
 
-          if (allowedAdmin) { go("/home"); return; }
-          if (allowedSecretary) { go("/secretary"); return; }
+          if (access.allowedAdmin) { go("/home"); return; }
+          if (access.allowedSecretary) { go("/secretary"); return; }
 
           // Staff/teacher users: redirect to the staff portal (separate project)
           await supabase.auth.signOut();

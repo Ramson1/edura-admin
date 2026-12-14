@@ -6,7 +6,7 @@ import SideNav from "../src/components/SideNav";
 import BottomNav from "../src/components/BottomNav";
 import { supabase } from "../src/supabaseClient";
 import UnauthorizedModal from "../src/components/UnauthorizedModal";
-import { fetchAuthRoles, isAdmin, isDev, isSecretary, OWNER_EMAIL } from "../src/utils/authUtils";
+import { fetchAuthRoles, isAdmin, isDev, isSecretary, isTeacher as hasTeacherRole, OWNER_EMAIL } from "../src/utils/authUtils";
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 const SIDEBAR_WIDTH_EXPANDED = 252; // keep in sync with SideNav.jsx
@@ -72,20 +72,48 @@ const AdminLayout = ({ children }: { children: React.ReactNode }) => {
         // may enter. Teachers are no longer admitted — the Staff Portal
         // (separate project) is their home. fetchAuthRoles tolerates the
         // secretary table missing until the SQL migration has been run.
-        const email = currentUser?.user_metadata?.email || currentUser?.email;
-        const roles = await fetchAuthRoles(supabase);
+        // The auth email is authoritative; user_metadata.email can be stale
+        // after an admin changes their login email.
+        const email = String(currentUser.email || currentUser.user_metadata?.email || "")
+          .trim()
+          .toLowerCase();
+        let roles = await fetchAuthRoles(supabase);
+        const evaluate = (currentRoles: any) => {
+          const disabled = (currentRoles.disabledEmails || [])
+            .map((value: string) => String(value || "").toLowerCase());
+          const admin =
+            isAdmin(email, currentRoles.adminEmails, disabled) ||
+            isDev(email, currentRoles.devEmails, disabled);
+          const dev = isDev(email, currentRoles.devEmails, disabled);
+          const secretary = !admin && isSecretary(
+            email,
+            currentRoles.secretaryEmails,
+            disabled,
+          );
+          return { disabled, admin, dev, secretary };
+        };
+
+        let access = evaluate(roles);
+        // Give a just-created role a second chance before showing the denial
+        // screen. This also covers a slow role-table read on a fresh sign-in.
+        if (!access.admin && !access.secretary) {
+          await new Promise((resolve) => setTimeout(resolve, 700));
+          roles = await fetchAuthRoles(supabase);
+          access = evaluate(roles);
+        }
+
         setUserAuth(roles.adminEmails.map((e: string) => ({ email: e })));
         setTeacherAuth(roles.teacherEmails.map((e: string) => ({ email: e })));
 
-        const admin = isAdmin(email, roles.adminEmails) || isDev(email, roles.devEmails);
-        const dev = isDev(email, roles.devEmails);
-        const secretary = !admin && isSecretary(email, roles.secretaryEmails);
-
-        setIsTeacher(admin || secretary ? false : !!email && roles.teacherEmails.includes(email));
-        setIsAdminUser(admin);
-        setIsDevUser(dev);
-        setIsSecretaryUser(secretary);
-        setIsAuthorized(admin || secretary);
+        setIsTeacher(
+          access.admin || access.secretary
+            ? false
+            : hasTeacherRole(email, roles.teacherEmails, access.disabled),
+        );
+        setIsAdminUser(access.admin);
+        setIsDevUser(access.dev);
+        setIsSecretaryUser(access.secretary);
+        setIsAuthorized(access.admin || access.secretary);
       } catch (error) {
         console.error('Error checking authorization:', error);
         setIsAuthorized(false);

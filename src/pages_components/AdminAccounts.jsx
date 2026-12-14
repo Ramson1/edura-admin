@@ -90,7 +90,7 @@ export default function AdminAccounts() {
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [deleting, setDeleting] = useState(false);
 
-  const email = user?.user_metadata?.email || user?.email;
+  const email = String(user?.email || user?.user_metadata?.email || "").trim().toLowerCase();
   const allowed = isDev(email, roles.devEmails);
 
   useEffect(() => {
