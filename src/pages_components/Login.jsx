@@ -23,6 +23,16 @@ import "../styles/Login.css";
 
 const logo = "/logo.jpg";
 
+// Reject after `ms` so a stalled network/auth request can never leave the
+// login form stuck on "Signing in…". The original promise is left alone.
+const withTimeout = (promise, ms, message) => {
+  let timeoutId;
+  const timeout = new Promise((_, reject) => {
+    timeoutId = setTimeout(() => reject(new Error(message)), ms);
+  });
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timeoutId));
+};
+
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -39,71 +49,85 @@ export default function Login() {
 
   // Admin dashboard lockdown: only admin / super_admin (developer) and the
   // secretary may enter. Teachers and other staff are signed back out — the
-  // Staff Portal (separate project) is their home. This also drives the redirect
-  // after a successful custom sign-in below.
-  useEffect(() => {
-    const { data: authListener } = supabase.auth.onAuthStateChange(async (event, session) => {
-      if (event === "SIGNED_IN" && session?.user) {
-        try {
-          // The auth email is authoritative. user_metadata.email can be stale
-          // after an admin changes their login email.
-          const mail = String(session.user.email || session.user.user_metadata?.email || "")
-            .trim()
-            .toLowerCase();
-          const evaluate = (roles) => {
-            const disabled = (roles.disabledEmails || []).map((value) => String(value || "").toLowerCase());
-            const suspended = !!mail && disabled.includes(mail);
-            const allowedAdmin = !suspended && (
-              isAdmin(mail, roles.adminEmails, disabled) ||
-              isDev(mail, roles.devEmails, disabled)
-            );
-            const allowedSecretary = !suspended && !allowedAdmin && isSecretary(
-              mail,
-              roles.secretaryEmails || [],
-              disabled,
-            );
-            return { disabled, suspended, allowedAdmin, allowedSecretary };
-          };
+  // Staff Portal (separate project) is their home.
+  //
+  // IMPORTANT: never call Supabase queries inside onAuthStateChange. The auth
+  // client holds its internal lock while running listeners, so an async
+  // listener that awaits fetchAuthRoles() can deadlock and leave the login
+  // stuck on "Signing in…". We run this check directly after signInWithPassword
+  // resolves instead, when the auth lock is already released.
+  const completeSignIn = async (session) => {
+    const user = session?.user;
+    if (!user) {
+      toast.error("Sign-in did not return a session. Please try again.");
+      return;
+    }
 
-          let roles = await fetchAuthRoles(supabase);
-          let access = evaluate(roles);
-          // A newly-created admin may race a role-table read in a browser that
-          // signs in immediately. Give it one short retry before rejecting.
-          if (!access.allowedAdmin && !access.allowedSecretary) {
-            await new Promise((resolve) => setTimeout(resolve, 700));
-            roles = await fetchAuthRoles(supabase);
-            access = evaluate(roles);
-          }
+    try {
+      // The auth email is authoritative. user_metadata.email can be stale
+      // after an admin changes their login email.
+      const mail = String(user.email || user.user_metadata?.email || "")
+        .trim()
+        .toLowerCase();
+      const evaluate = (roles) => {
+        const disabled = (roles.disabledEmails || []).map((value) => String(value || "").toLowerCase());
+        const suspended = !!mail && disabled.includes(mail);
+        const allowedAdmin = !suspended && (
+          isAdmin(mail, roles.adminEmails, disabled) ||
+          isDev(mail, roles.devEmails, disabled)
+        );
+        const allowedSecretary = !suspended && !allowedAdmin && isSecretary(
+          mail,
+          roles.secretaryEmails || [],
+          disabled,
+        );
+        return { disabled, suspended, allowedAdmin, allowedSecretary };
+      };
 
-          // A suspended account has every role revoked — block before routing.
-          if (access.suspended) {
-            await supabase.auth.signOut();
-            toast.error("Your account access has been disabled. Please contact the system administrator.");
-            return;
-          }
-
-          if (access.allowedAdmin) { go("/home"); return; }
-          if (access.allowedSecretary) { go("/secretary"); return; }
-
-          // Staff/teacher users: redirect to the staff portal (separate project)
-          await supabase.auth.signOut();
-          const staffPortalUrl = process.env.NEXT_PUBLIC_STAFF_PORTAL_URL;
-          if (staffPortalUrl) {
-            go(staffPortalUrl);
-            return;
-          }
-          toast.error(
-            "Admin access only. Staff and teachers please use the Staff Portal."
-          );
-        } catch (err) {
-          console.error("Role check failed after sign-in:", err);
-          await supabase.auth.signOut();
-          toast.error("Could not verify your role. Please check your internet connection and try again.");
-        }
+      let roles = await withTimeout(
+        fetchAuthRoles(supabase),
+        10000,
+        "Role check timed out. Please check your connection and try again.",
+      );
+      let access = evaluate(roles);
+      // A newly-created admin may race a role-table read in a browser that
+      // signs in immediately. Give it one short retry before rejecting.
+      if (!access.allowedAdmin && !access.allowedSecretary) {
+        await new Promise((resolve) => setTimeout(resolve, 700));
+        roles = await withTimeout(
+          fetchAuthRoles(supabase),
+          10000,
+          "Role check timed out. Please check your connection and try again.",
+        );
+        access = evaluate(roles);
       }
-    });
-    return () => { if (typeof authListener === "function") authListener(); };
-  }, []);
+
+      // A suspended account has every role revoked — block before routing.
+      if (access.suspended) {
+        await supabase.auth.signOut();
+        toast.error("Your account access has been disabled. Please contact the system administrator.");
+        return;
+      }
+
+      if (access.allowedAdmin) { go("/home"); return; }
+      if (access.allowedSecretary) { go("/secretary"); return; }
+
+      // Staff/teacher users: redirect to the staff portal (separate project)
+      await supabase.auth.signOut();
+      const staffPortalUrl = process.env.NEXT_PUBLIC_STAFF_PORTAL_URL;
+      if (staffPortalUrl) {
+        go(staffPortalUrl);
+        return;
+      }
+      toast.error(
+        "Admin access only. Staff and teachers please use the Staff Portal."
+      );
+    } catch (err) {
+      console.error("Role check failed after sign-in:", err);
+      await supabase.auth.signOut();
+      toast.error("Could not verify your role. Please check your internet connection and try again.");
+    }
+  };
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -111,13 +135,33 @@ export default function Login() {
     const mail = email.trim();
     if (!mail || !password) { toast.warn("Enter your email and password."); return; }
     setSubmitting(true);
-    const { error } = await supabase.auth.signInWithPassword({ email: mail, password });
-    setSubmitting(false);
-    if (error) {
-      toast.error(error.message || "Invalid email or password.");
-      return;
+
+    try {
+      // Never let the button sit on "Signing in…" forever if the network or
+      // auth service stalls. The request gets 20 seconds, then we surface a
+      // clear error and re-enable the form.
+      const result = await withTimeout(
+        supabase.auth.signInWithPassword({ email: mail, password }),
+        20000,
+        "Sign-in timed out. Check your connection and try again.",
+      );
+
+      const { data, error } = result || {};
+      if (error) {
+        toast.error(error.message || "Invalid email or password.");
+        return;
+      }
+      if (!data?.session) {
+        toast.error("Sign-in did not return a session. Please try again.");
+        return;
+      }
+      await completeSignIn(data.session);
+    } catch (err) {
+      console.error("Sign-in failed:", err);
+      toast.error(err?.message || "Could not sign in. Please try again.");
+    } finally {
+      setSubmitting(false);
     }
-    // Success: the onAuthStateChange listener above performs the role check + redirect.
   };
 
   return (
