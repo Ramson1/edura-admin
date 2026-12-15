@@ -27,15 +27,19 @@ import "../styles/FullStudent.css";
 // EMAIL FUNCTIONALITY COMMENTED OUT FOR VERCEL DEPLOYMENT
 
 const PASSPORT_PLACEHOLDER = "placeholder.png";
-const passportUrl = "https://btnatydmfunhwgoeguus.supabase.co/storage/v1/object/public/passport/";
+const PASSPORT_BUCKET = "edura_passport";
 
-// Resolve a stored passport value to a display URL. The value is normally a
-// bare filename (older/other viewers may hold a full URL), so tolerate both.
+// Resolve a stored passport value to a display URL using the same Supabase
+// client/project the app is currently connected to. A hardcoded URL breaks
+// after a project/environment change and makes fresh uploads appear missing.
 const studentPassportSrc = (raw) => {
-  const p = String(raw || "").trim();
-  if (!p) return `${passportUrl}${PASSPORT_PLACEHOLDER}`;
+  const p = String(raw || "").trim() || PASSPORT_PLACEHOLDER;
   if (/^https?:\/\//i.test(p)) return p;
-  return `${passportUrl}${p}`;
+  try {
+    return supabase.storage.from(PASSPORT_BUCKET).getPublicUrl(p).data.publicUrl;
+  } catch {
+    return "";
+  }
 };
 
 const genderBadge = (sex) => {
@@ -303,13 +307,20 @@ export default function FullStudent() {
     );
   };
 
-  // F2: upload a new passport image to the 'passport' bucket, returns filename
+  // F2: upload a new passport image to the public edura_passport bucket and
+  // return the BARE filename stored in edura_student.passport.
   const uploadNewPassport = async (file, studentId) => {
-    const fileExt = file.name.split('.').pop();
+    const rawExt = String(file.name || "").split(".").pop().toLowerCase();
+    const fileExt = /^[a-z0-9]+$/.test(rawExt) ? rawExt : "jpg";
     const fileName = `${Date.now()}_${studentId}.${fileExt}`;
-    const { error } = await supabase.storage.from('edura_passport').upload(fileName, file);
-    if (error) throw error;
-    return fileName; // store filename only (display prepends passportUrl)
+    const { error } = await supabase.storage
+      .from(PASSPORT_BUCKET)
+      .upload(fileName, file, {
+        upsert: false,
+        ...(file.type ? { contentType: file.type } : {}),
+      });
+    if (error) throw new Error("Passport upload failed: " + error.message);
+    return fileName;
   };
 
   const handleSaveClick = async () => { 
@@ -323,35 +334,56 @@ export default function FullStudent() {
         passportValue = PASSPORT_PLACEHOLDER;
       }
 
-      // Update edura_student (token + per-student token budget)
-      const { error: studentError } = await supabase
+      const studentFields = {
+        name: updatedData.name,
+        admission_number: updatedData.admission_number?.trim() || null,
+        class: updatedData.class,
+        sex: updatedData.sex,
+        parentcontact: updatedData.parentcontact,
+        token: updatedData.token,
+        tokenCount: updatedData.tokenCount,
+        // A new photo invalidates the old ID-card crop.
+        ...(passportValue !== undefined && { passport: passportValue, passport_frame: null }),
+      };
+
+      // Update and read the row back. Supabase returns no error for an UPDATE
+      // that matches zero rows, so without .select() a blocked/missing update
+      // looked like a successful save while the old photo stayed on screen.
+      const { data: updatedRows, error: studentError } = await supabase
         .from('edura_student')
-        .update({ 
-          name: updatedData.name, 
-          admission_number: updatedData.admission_number?.trim() || null,
-          class: updatedData.class, 
-          sex: updatedData.sex, 
-          parentcontact: updatedData.parentcontact,
-          token: updatedData.token,
-          tokenCount: updatedData.tokenCount,
-          ...(passportValue !== undefined && { passport: passportValue })
-        })
-        .eq('id', updatedData.id);
+        .update(studentFields)
+        .eq('id', updatedData.id)
+        .select('id, passport');
 
       if (studentError) throw studentError;
+      if (!updatedRows || updatedRows.length === 0) {
+        throw new Error("Student record was not updated — check that you are signed in as an admin.");
+      }
+      if (passportValue !== undefined && updatedRows[0].passport !== passportValue) {
+        throw new Error("Passport image was uploaded but the student photo could not be saved.");
+      }
 
-      // Keep the access token in sync on any existing result row.
-      // tokenCount is intentionally NOT written here anymore: it lives on
-      // edura_student, and the old per-result update was a silent 0-row no-op
-      // for students without a result row (which left the counter stuck at 0).
+      // Reflect the saved values immediately; the re-fetch below confirms them.
+      setStudents((current) =>
+        current.map((student) =>
+          String(student.id) === String(updatedData.id)
+            ? { ...student, ...studentFields }
+            : student,
+        ),
+      );
+
+      // Keep the access token in sync on any existing result row. This is
+      // secondary to the student record, so a result-table hiccup must not
+      // turn a completed student/passport save into a failure.
       const { error: resultError } = await supabase
         .from('edura_result')
         .update({ 
           token: updatedData.token
         })
         .eq('studentId', updatedData.id);
-
-      if (resultError) throw resultError;
+      if (resultError) {
+        console.warn("Token sync on edura_result failed:", resultError);
+      }
 
       // Send email notification for student info update
       try {
@@ -391,18 +423,28 @@ Token Count: ${updatedData.tokenCount || 0}`;
         },
       });
 
-      // Re-fetch data to get updated values
-      const [newStudentData, newResultData] = await Promise.all([
-        supabase.from('edura_student').select('*'),
-        supabase.from('edura_result').select('studentId, token, tokenCount')
-      ]);
-      
-      setStudents(newStudentData.data || []);
-      setStudentResults(newResultData.data || []);
-      toast.success('Student info updated successfully');
+      // Re-fetch data to get updated values, but never discard the optimistic
+      // update if the follow-up read fails.
+      try {
+        const [newStudentData, newResultData] = await Promise.all([
+          supabase.from('edura_student').select('*'),
+          supabase.from('edura_result').select('studentId, token, tokenCount')
+        ]);
+        if (!newStudentData.error && newStudentData.data) {
+          setStudents(newStudentData.data);
+        } else if (newStudentData.error) {
+          console.warn("Student list refresh failed:", newStudentData.error);
+        }
+        if (!newResultData.error && newResultData.data) {
+          setStudentResults(newResultData.data);
+        }
+      } catch (refreshError) {
+        console.warn("Student list refresh failed:", refreshError);
+      }
+      toast.success(passportValue !== undefined ? 'Student info and passport updated successfully' : 'Student info updated successfully');
     } catch (error) {
       console.error('Error saving student info:', error);
-      toast.error('Failed to update student info');
+      toast.error(error?.message || 'Failed to update student info');
     } finally {
       setSaving(false);
     }
