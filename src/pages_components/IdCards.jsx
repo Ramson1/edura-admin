@@ -357,8 +357,9 @@ const IdCards = () => {
     const f = String(file || "").trim();
     if (!f) return "/logo.png";
     // Students' passports are stored as a bare filename; tolerate legacy full
-    // URLs so any older row still renders instead of breaking.
-    if (/^https?:\/\//i.test(f)) return f;
+    // URLs and bundled /site/... assets so every row still renders.
+    if (/^https?:\/\//i.test(f) || f.startsWith("data:")) return f;
+    if (f.startsWith("/")) return f;
     return supabase.storage.from("edura_passport").getPublicUrl(f).data.publicUrl;
   };
 

@@ -34,7 +34,9 @@ const PASSPORT_BUCKET = "edura_passport";
 // after a project/environment change and makes fresh uploads appear missing.
 const studentPassportSrc = (raw) => {
   const p = String(raw || "").trim() || PASSPORT_PLACEHOLDER;
-  if (/^https?:\/\//i.test(p)) return p;
+  if (/^https?:\/\//i.test(p) || p.startsWith("data:")) return p;
+  // Demo/legacy rows may point at a bundled asset such as /site/portrait-pupil.jpg.
+  if (p.startsWith("/")) return p;
   try {
     return supabase.storage.from(PASSPORT_BUCKET).getPublicUrl(p).data.publicUrl;
   } catch {
