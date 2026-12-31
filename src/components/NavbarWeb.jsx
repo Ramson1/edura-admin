@@ -366,7 +366,7 @@ export const NavbarWeb = () => {
       >
         {lock ? <div>
           <Modal.Header closeButton>
-            <Modal.Title>Contact RHEMA EXPERT SOLUTION to ratify your result</Modal.Title>
+            <Modal.Title>Contact EDURA Support to ratify your result</Modal.Title>
           </Modal.Header>
         </div> :
           <div>

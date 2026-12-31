@@ -6,6 +6,7 @@ export const dynamic = 'force-dynamic';
 export const fetchCache = 'force-no-store';
 export const revalidate = 0;
 
-export default function ExamPage({ searchParams }) {
-  return <ExamClientComponent searchParams={searchParams} />;
+export default async function ExamPage({ searchParams }) {
+  const resolved = await searchParams;
+  return <ExamClientComponent searchParams={resolved} />;
 }

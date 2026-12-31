@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 import { createClient } from '@supabase/supabase-js';
 
+const DEFAULT_SCHOOL_NAME = 'EDURA';
+
 // Create transporter with Gmail SMTP
 const createTransporter = () => {
   return nodemailer.createTransport({
@@ -20,29 +22,52 @@ export async function GET() {
   return NextResponse.json({ message: 'Email API is running' });
 }
 
-// Function to get admin email from Supabase settings
-async function getAdminEmail() {
+// Read the school identity + fallback inbox from the shared settings row.
+async function getSchoolSettings(): Promise<{ adminEmail: string | null; schoolName: string }> {
   try {
-    // Initialize Supabase client
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
     const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
     const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
     const { data: settings, error } = await supabase
       .from('edura_settings')
-      .select('adminEmail')
+      .select('adminEmail, schoolname')
       .limit(1);
 
     if (error) {
-      console.error('Error fetching admin email from settings:', error);
-      return null;
+      console.error('Error fetching settings:', error);
+      return { adminEmail: null, schoolName: DEFAULT_SCHOOL_NAME };
     }
 
-    return settings && settings.length > 0 ? settings[0].adminEmail : null;
+    const row = settings && settings.length > 0 ? settings[0] : null;
+    const schoolName = String(row?.schoolname || '').trim() || DEFAULT_SCHOOL_NAME;
+    return { adminEmail: row?.adminEmail || null, schoolName };
   } catch (error) {
-    console.error('Error getting admin email:', error);
-    return null;
+    console.error('Error getting settings:', error);
+    return { adminEmail: null, schoolName: DEFAULT_SCHOOL_NAME };
   }
+}
+
+// Every outgoing mail carries the school name in the subject, the sender
+// display name and the body footer so recipients can tell which school sent it.
+function brandEmail(
+  schoolName: string,
+  subject: string,
+  message: string
+): { subject: string; message: string } {
+  const name = String(schoolName || '').trim() || DEFAULT_SCHOOL_NAME;
+  const hasNameInSubject = new RegExp(
+    name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
+    'i'
+  ).test(String(subject || ''));
+  const brandedSubject = hasNameInSubject ? subject : `[${name}] ${subject}`;
+  const brandedMessage = new RegExp(
+    name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
+    'i'
+  ).test(String(message || ''))
+    ? message
+    : `${message}\n\n— ${name}`;
+  return { subject: brandedSubject, message: brandedMessage };
 }
 
 // POST method to send emails
@@ -70,6 +95,8 @@ export async function POST(request: Request) {
       );
     }
 
+    const { adminEmail, schoolName } = await getSchoolSettings();
+
     let toAddress: string | string[];
 
     if (recipients && Array.isArray(recipients) && recipients.length > 0) {
@@ -77,8 +104,6 @@ export async function POST(request: Request) {
     } else if (recipients && typeof recipients === 'string') {
       toAddress = recipients;
     } else {
-      // Get admin email from Supabase settings
-      const adminEmail = await getAdminEmail();
       if (!adminEmail) {
         console.error('❌ [API] No recipients configured');
         return NextResponse.json(
@@ -89,6 +114,8 @@ export async function POST(request: Request) {
       toAddress = adminEmail;
     }
 
+    const branded = brandEmail(schoolName, subject, message);
+
     console.log('📧 [API] Sending email to:', toAddress);
 
     // Create transporter
@@ -96,20 +123,23 @@ export async function POST(request: Request) {
 
     // Define email options
     const mailOptions = {
-      from: process.env.GMAIL_USER, // Sender address from environment variable
+      from: {
+        name: schoolName,
+        address: process.env.GMAIL_USER as string,
+      },
       to: toAddress,                // Recipient address
-      subject: subject,             // Subject line
-      text: message                 // Plain text body
+      subject: branded.subject,     // Subject line (always carries the school name)
+      text: branded.message         // Plain text body
     };
 
     // Send email
     const info = await transporter.sendMail(mailOptions);
-    
+
     console.log('✅ [API] Email sent successfully:', info.messageId);
-    
-    return NextResponse.json({ 
-      message: 'Email sent successfully', 
-      messageId: info.messageId 
+
+    return NextResponse.json({
+      message: 'Email sent successfully',
+      messageId: info.messageId
     });
   } catch (error: any) {
     console.error('❌ [API] Error sending email:', error);

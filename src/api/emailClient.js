@@ -12,42 +12,6 @@
  * @param {string} html - HTML content (optional)
  * @returns {Promise<Object>} - Response from the email service
  */
-/*
-export const sendEmailNotification = async (subject, text, html = null) => {
-  try {
-    // Prepare the request payload
-    const payload = {
-      subject,
-      text
-    };
-    
-    // Add HTML content if provided
-    if (html) {
-      payload.html = html;
-    }
-    
-    // Send request to our email service
-    // EMAIL FUNCTIONALITY COMMENTED OUT FOR VERCEL DEPLOYMENT
-    /*
-    // const response = await axios.post(`${EMAIL_SERVICE_BASE_URL}/api/email/sendEmail`, payload, {
-    //   headers: {
-    //     'Content-Type': 'application/json'
-    //   }
-    // });
-    */
-    
-    // Return a mock response for compatibility
-    const response = { data: { message: 'Email functionality is disabled', messageId: 'disabled' } };
-    
-    console.log('Email sent successfully:', response.data);
-    return response.data;
-  } catch (error) {
-    console.error('Error sending email notification:', error.response?.data || error.message);
-    throw error;
-  }
-};
-*/
-
 // Mock implementation for sendEmailNotification
 export const sendEmailNotification = async (subject, text, html = null) => {
   console.log('Email functionality is disabled for Vercel deployment');

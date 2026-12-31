@@ -241,11 +241,13 @@ const MidtermResultCardComponent: React.FC<{ studentData?: ExtendedStudentData; 
     }
   };
 
-  // Function to fetch the payments table
+  // Function to fetch this student's payment records
   const fetchPaymentsTable = async () => {
     try {
-      // Query the 'payments' table
-      const { data, error } = await supabase.from('edura_payments').select('*');
+      const { data, error } = await supabase
+        .from('edura_paymentsinfo')
+        .select('*')
+        .eq('name', studentData?.studentName);
 
       // Handle errors if any occur
       if (error) {
@@ -260,21 +262,28 @@ const MidtermResultCardComponent: React.FC<{ studentData?: ExtendedStudentData; 
     }
   };
 
-  // Function to fetch the class balance table
+  // Derive the student's paid balance for the selected term from edura_paymentsinfo
   const fetchClassBalTable = async () => {
     try {
-      // Query the 'class_bal' table
-      const { data, error } = await supabase.from('edura_class_bal').select('*');
+      const { data, error } = await supabase
+        .from('edura_paymentsinfo')
+        .select('amountpaid, currentterm')
+        .eq('name', studentData?.studentName);
 
       // Handle errors if any occur
       if (error) {
         throw error;
       }
 
-      // Update state with the fetched data
-      setClassBal(data || []);
+      const term = (selectedTerm || '').trim().toLowerCase();
+      const rows = term
+        ? (data || []).filter((row: any) => String(row.currentterm || '').toLowerCase().includes(term))
+        : (data || []);
+      const totalPaid = rows.reduce((sum: number, row: any) => sum + Number(row.amountpaid || 0), 0);
+
+      setClassBal([{ class: studentData?.studentClass, balance: totalPaid }]);
     } catch (err: any) {
-      console.error('Error fetching class balance table:', err.message || err);
+      console.error('Error fetching class balance:', err.message || err);
       setClassBal([]); // Set empty array on error
     }
   };
@@ -321,7 +330,7 @@ const MidtermResultCardComponent: React.FC<{ studentData?: ExtendedStudentData; 
       fetchClassBalTable();
       fetchClassFeesTable();
     }
-  }, [studentData]);
+  }, [studentData, selectedTerm]);
 
   // Calculate position in class based on total scores
   const calculatePositionUsingSubjectScores = () => {
@@ -408,7 +417,7 @@ const MidtermResultCardComponent: React.FC<{ studentData?: ExtendedStudentData; 
   };
 
   // Get image URL for passport
-  const imgUrl = 'https://btnatydmfunhwgoeguus.supabase.co/storage/v1/object/public/passports//';
+  const imgUrl = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/edura_passport/`;
 
   return (
     // (uploadResult || hasResultData || hasStudentDataWithResults) ? (

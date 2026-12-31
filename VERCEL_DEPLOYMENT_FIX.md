@@ -91,10 +91,10 @@ Make sure these are set in your Vercel project settings:
 Add these variables:
 
 ```
-NEXT_PUBLIC_SUPABASE_URL=https://btnatydmfunhwgoeguus.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ0bmF0eWRtZnVuaHdnb2VndXVzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzY0NDE4NDQsImV4cCI6MjA1MjAxNzg0NH0.1A5SkIt0Ztr289V5SKw0_R86-6uw7z9XBIVOZwsmIEU
+NEXT_PUBLIC_SUPABASE_URL=https://lppvrvtifbnwjbmqpmac.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<your-anon-key>
 GMAIL_USER=onyevid@gmail.com
-GMAIL_APP_PASSWORD=kraxhveycapmptvv
+GMAIL_APP_PASSWORD=<your-16-character-app-password>
 ```
 
 ⚠️ **IMPORTANT**: 

@@ -521,7 +521,7 @@ Date: ${paymentData.date}`;
                 return null;
             } else {
                 // Get the public URL of the uploaded image using the correct CDN URL
-                const publicUrl = `https://btnatydmfunhwgoeguus.supabase.co/storage/v1/object/public/images/${filePath}`;
+                const publicUrl = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/edura_images/${filePath}`;
                 
                 setReceiptImageUrl(publicUrl);
                 toast.success('Image uploaded successfully!');

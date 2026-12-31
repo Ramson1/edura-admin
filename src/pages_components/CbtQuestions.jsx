@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { useRouter } from 'next/router';
+import { useRouter } from 'next/navigation';
 import { supabase } from '../supabaseClient';
 import { isDevAccount } from "../utils/authUtils";
 import { ToastContainer, toast } from 'react-toastify';
@@ -1005,7 +1005,7 @@ ${questionsList}`;
     setQuestionsData(updatedQuestions);
   };
 
-  const subjectImage = 'https://btnatydmfunhwgoeguus.supabase.co/storage/v1/object/public/cbt//';
+  const subjectImage = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/edura_cbt/`;
 
   const formatDuration = (duration) => {
     if (duration < 60) {

@@ -11,7 +11,7 @@
 import { supabase } from "../supabaseClient.js";
 
 export const MAX_ATTACHMENT_BYTES = 2 * 1024 * 1024; // 2 MB per file
-const BUCKET = "passport"; // existing public bucket; chat files live under chat/
+const BUCKET = "edura_passport"; // existing public bucket; chat files live under chat/
 const PREFIX = "chat";
 
 export const fmtSize = (bytes) => {

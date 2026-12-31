@@ -19,7 +19,7 @@ import {
 } from 'react-icons/ri';
 import '../styles/AdminPages.css';
 
-const CBTCdnUrl = 'https://btnatydmfunhwgoeguus.supabase.co/storage/v1/object/public/cbt/';
+const CBTCdnUrl = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/edura_cbt/`;
 const SHARED_FOLDER = '59426b4b-18cc-48d4-aac5-400c4276e688';
 
 export default function Receipt() {

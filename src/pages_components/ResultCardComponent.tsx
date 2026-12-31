@@ -696,7 +696,7 @@ const uploadResult = studentData?.uploadResult;
   //   return "low-score"; // Red for low scores
   // };
 
-  const imgUrl = 'https://btnatydmfunhwgoeguus.supabase.co/storage/v1/object/public/passport/';
+  const imgUrl = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/edura_passport/`;
 
   useEffect(() => {
     const updateTokenCount = async () => {

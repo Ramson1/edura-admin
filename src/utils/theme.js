@@ -1,9 +1,9 @@
 // Theme (dark/light) helpers.
 // The active theme is stored as a data-theme="light|dark" attribute on <html>
-// plus localStorage ("jmis-theme"). When no attribute is set (e.g. JS disabled)
+// plus localStorage ("edura-theme"). When no attribute is set (e.g. JS disabled)
 // the CSS media-query rules fall back to the OS preference automatically.
 
-export const THEME_KEY = "jmis-theme";
+export const THEME_KEY = "edura-theme";
 
 export function getStoredTheme() {
   try {

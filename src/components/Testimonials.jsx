@@ -31,7 +31,7 @@ export const Testimonials = () => {
         if (!file) return '';
         const value = String(file);
       if (value.startsWith('/') || /^https?:\/\//i.test(value)) return value;
-        return 'https://btnatydmfunhwgoeguus.supabase.co/storage/v1/object/public/setting/'.replace(/\/+$/, '/') + value;
+        return `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/edura_setting/`.replace(/\/+$/, '/') + value;
       };
   return (
     <section className="testimonials-section">

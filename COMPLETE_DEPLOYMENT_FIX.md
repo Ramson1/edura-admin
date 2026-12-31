@@ -290,11 +290,11 @@ While deployment is now fixed, don't forget the **exposed credentials**:
 
 1. **Revoke Compromised Password**
    - Go to: https://myaccount.google.com/apppasswords
-   - Delete password: `kraxhveycapmptvv`
+   - Delete the previously exposed app password
 
 2. **Generate New Password**
    - Create new Gmail app password
-   - Name it: "SpringSchool Production 2026"
+   - Name it: "EDURA Production 2026"
 
 3. **Update Vercel**
    - Settings → Environment Variables

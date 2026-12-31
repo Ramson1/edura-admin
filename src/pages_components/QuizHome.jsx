@@ -246,8 +246,8 @@ const QuizHome = () => {
     return updatedDate < twoMonthsAgo;
   }).length;
 
-  const imgUrl = 'https://btnatydmfunhwgoeguus.supabase.co/storage/v1/object/public/passport/';
-  const subjectImage = 'https://btnatydmfunhwgoeguus.supabase.co/storage/v1/object/public/cbt/';
+  const imgUrl = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/edura_passport/`;
+  const subjectImage = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/edura_cbt/`;
 
   const formatDuration = (duration) => {
     if (duration < 60) {

@@ -52,7 +52,7 @@ export default function RootLayout({
             seeding the OS preference when nothing was chosen yet — prevents a
             theme flash on load. Toggled from the sidebar (src/utils/theme.js). */}
         <Script id="theme-init" strategy="beforeInteractive">
-          {`(function(){try{var t=localStorage.getItem('jmis-theme');if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`}
+          {`(function(){try{var t=localStorage.getItem('edura-theme');if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`}
         </Script>
         {/* External scripts via next/script (afterInteractive) instead of raw <head>
             tags: third-party scripts that rewrite their own tag before hydration

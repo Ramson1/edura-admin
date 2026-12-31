@@ -155,7 +155,7 @@ const sendEmailNotification = async (supabase, subject, message, recipients = nu
   }
 };
 
-module.exports = {
+export {
   sendEmailNotification,
   getEmailRecipients,
   getAdminEmail

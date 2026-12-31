@@ -266,12 +266,12 @@ Don't forget to address the exposed Gmail credentials:
 1. **Revoke Compromised Password**
    ```
    URL: https://myaccount.google.com/apppasswords
-   Password to revoke: kraxhveycapmptvv
+   Password to revoke: the previously committed app password
    ```
 
 2. **Generate New App Password**
    - Create new 16-character password
-   - Name it: "SpringSchool Production 2026"
+   - Name it: "EDURA Production 2026"
 
 3. **Update Vercel Environment Variables**
    ```
@@ -335,7 +335,7 @@ git push origin main
 
 ### Monitor Deployment
 1. Go to: https://vercel.com/dashboard
-2. Click on your SpringSchool project
+2. Click on your EDURA project
 3. Watch latest deployment progress
 4. Should complete successfully ✅
 

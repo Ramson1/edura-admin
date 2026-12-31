@@ -327,7 +327,7 @@ npm run build
 
 Don't forget to also address the exposed credentials:
 
-1. Revoke Gmail password: `kraxhveycapmptvv`
+1. Revoke the previously committed Gmail app password
 2. Generate new app password
 3. Update in Vercel
 4. Clean Git history

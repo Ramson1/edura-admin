@@ -41,15 +41,15 @@ const NotificationDropdown = () => {
         // Enquiries & Admissions
         supabase.from('edura_enquiries').select('id, name, email, phone, message, created_at').eq('status', 'pending').limit(20),
         // Messages
-        supabase.from('edura_messages').select('id, sender, content, created_at').eq('read', false).limit(20),
+        supabase.from('edura_chat_messages').select('id, sender_name, body, created_at').eq('deleted', false).order('created_at', { ascending: false }).limit(20),
         // Attendance
         supabase.from('edura_staff_attendance').select('id, staff_name, date, created_at').order('created_at', { ascending: false }).limit(20),
         // Payments
-        supabase.from('edura_payments').select('id, student_name, amount, status, created_at').eq('status', 'pending').limit(20),
+        supabase.from('edura_paymentsinfo').select('id, name, amountpaid, status, date').eq('status', 'pending').limit(20),
         // CBT Questions
-        supabase.from('edura_cbt_questions').select('id, title, status, created_at').eq('status', 'pending').limit(20),
+        supabase.from('edura_cbtQuestions').select('id, subject, class, active, created_at').order('created_at', { ascending: false }).limit(20),
         // Results
-        supabase.from('edura_result_history').select('id, student_name, class, subject, score, created_at').order('created_at', { ascending: false }).limit(20),
+        supabase.from('edura_result_history').select('id, "studentName", "studentClass", uploadmidtermresult').limit(20),
         // Lesson Plans
         supabase.from('edura_lesson_plans').select('id, class, subject, week, created_at').order('created_at', { ascending: false }).limit(20),
         // Notes
@@ -81,8 +81,8 @@ const NotificationDropdown = () => {
         newCounts.messages = results[1].value.data.length;
         results[1].value.data.forEach(item => processed.push({
           type: 'messages',
-          title: `New message from ${item.sender}`,
-          subtitle: item.content.substring(0, 50) + (item.content.length > 50 ? '...' : ''),
+          title: `New message from ${item.sender_name}`,
+          subtitle: String(item.body || '').substring(0, 50) + (String(item.body || '').length > 50 ? '...' : ''),
           path: '/messages',
           id: item.id,
           icon: 'messages'
@@ -107,8 +107,8 @@ const NotificationDropdown = () => {
         newCounts.payments = results[3].value.data.length;
         results[3].value.data.forEach(item => processed.push({
           type: 'payments',
-          title: `Payment pending: ${item.student_name}`,
-          subtitle: `Amount: $${item.amount} - ${item.status}`,
+          title: `Payment pending: ${item.name}`,
+          subtitle: `Amount: ₦${Number(item.amountpaid || 0).toLocaleString()} - ${item.status}`,
           path: '/payments',
           id: item.id,
           icon: 'payments'
@@ -120,8 +120,8 @@ const NotificationDropdown = () => {
         newCounts.cbt = results[4].value.data.length;
         results[4].value.data.forEach(item => processed.push({
           type: 'cbt',
-          title: `New CBT question: ${item.title}`,
-          subtitle: `Status: ${item.status}`,
+          title: `New CBT question: ${item.subject} ${item.class}`,
+          subtitle: `Active: ${item.active ? 'Yes' : 'No'}`,
           path: '/CBTQuestions',
           id: item.id,
           icon: 'cbt'
@@ -133,8 +133,8 @@ const NotificationDropdown = () => {
         newCounts.results = results[5].value.data.length;
         results[5].value.data.forEach(item => processed.push({
           type: 'results',
-          title: `${item.student_name} - ${item.subject} result`,
-          subtitle: `Class: ${item.class} - Score: ${item.score}%`,
+          title: `${item.studentName} - ${item.studentClass} result`,
+          subtitle: `Midterm upload: ${item.uploadmidtermresult ? 'Yes' : 'No'}`,
           path: '/result',
           id: item.id,
           icon: 'results'
